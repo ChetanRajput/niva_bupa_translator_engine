@@ -1,0 +1,10 @@
+{
+  "_comment": "Paths are relative to this repo's root. All source data stays outside git.",
+  "export_zip": "../talend jobs_without_lib.zip",
+  "clean_repo": "../talend_repo_clean",
+  "output_root": "../translated_databricks_artifacts",
+  "common_artifacts": "../translated_databricks_artifacts/common_artifacts",
+  "inventory_xlsx": "../Talend_Jobs_Inventory_v2.xlsx",
+  "metadata": "metadata",
+  "gemini_channel": "gemini"
+}

@@ -1,0 +1,665 @@
+{
+ "total": 1878,
+ "ok": 1778,
+ "pct": 94.68,
+ "reasons": [
+  [
+   "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   36
+  ],
+  [
+   "schema comes from context.targetdbmainschema, which has no value in the context file",
+   23
+  ],
+  [
+   "expected one statement, got 3",
+   9
+  ],
+  [
+   "expected one statement, got 2",
+   7
+  ],
+  [
+   "postgres-only statement: REFRESH",
+   6
+  ],
+  [
+   "schema comes from context.schema_name, which has no value in the context file",
+   6
+  ],
+  [
+   "sql parse: Invalid expression / Unexpected token. ..., ....",
+   3
+  ],
+  [
+   "expected one statement, got 6",
+   2
+  ],
+  [
+   "postgres-only statement: CALL",
+   2
+  ],
+  [
+   "expected one statement, got 5",
+   2
+  ],
+  [
+   "schema comes from context.targetdblogschema, which has no value in the context file",
+   1
+  ],
+  [
+   "sql parse: Error tokenizing '_NUMBER",
+   1
+  ],
+  [
+   "sql parse: Expecting ). ..., ....",
+   1
+  ],
+  [
+   "expected one statement, got 7",
+   1
+  ]
+ ],
+ "failures": [
+  {
+   "job": "claims_cashless_main_mv/process/claims_cashless_main_mv_0.2.item",
+   "node": "tDBRow_1",
+   "reason": "expected one statement, got 6",
+   "sql": "\r\ntruncate table cur_claims.preauth1_temp;\r\n\r\ntruncate table cur_claims.deductions_temp;\r\n\r\ntruncate table cur_claims.claims_final_payment_temp;\r\n\r\ntruncate table cur_claims.claims_payment_reference_temp;\r\n\r\ntruncate table cur_claims.claims_processing_detail_temp;\r\n\r\ntruncate table cur_claims.claims_processing_payment_temp;\r\n"
+  },
+  {
+   "job": "claims_cashless_main_mv/process/claims_cashless_main_mv_0.2.item",
+   "node": "tDBRow_2",
+   "reason": "expected one statement, got 6",
+   "sql": "\r\ninsert into cur_claims.preauth1_temp \r\nSELECT max(claims_preauth.episode_order) AS episode_order,\r\n            sum(claims_preauth.preauth_reqeust_amt) AS preauth_reqeust_amt,\r\n            sum(\r\n                CASE\r\n                    WHEN claims_preauth.cashless_reimbursement_status::text <> ALL (ARRAY['R'::character varying::text, 'K'::character varying::text]) THEN claims_preauth.preauth_discharge_approved_amt\r\n                    ELSE NULL::numeric\r\n                END) AS preauth_approved_amt,\r\n            sum(\r\n                CASE\r\n                    WHEN claims_preauth.cashless_reimbursement_status::text <> ALL (ARRAY['R'::character varying::text, 'K'::character varying::text]) THEN claims_preauth.preauth_reqeust_amt\r\n                    ELSE NULL::numeric\r\n                END) AS preauth_present_amt,\r\n            sum(\r\n                CASE\r\n                    WHEN claims_preauth.work_type_description::text <> 'Discharge Pre-Auth'::text AND (claims_preauth.cashless_reimbursement_status::text <> ALL (ARRAY['R'::character varying::text, 'K'::character varying::text])) THEN claims_preauth.preauth_discharge_approved_amt\r\n                    ELSE NULL::numeric\r\n                END) AS preauth_initial_approved_amt,\r\n            sum(\r\n                CASE\r\n                    WHEN claims_preauth.work_type_description::text = 'Discharge Pre-Auth'::text AND (claims_preauth.cashless_reimbursement_status::text <> ALL (ARRAY['R'::character varying::text, 'K'::character varying::text])) THEN claims_preauth.preauth_discharge_approved_amt\r\n                    ELSE NULL::numeric\r\n                END) AS preauth_discharge_approved_amt,\r\n            sum(\r\n                CASE\r\n                    WHEN claims_preauth.work_type_description::text <> 'Discharge Pre-Auth'::text AND (claims_preauth.cashless_reimbursement_status::text <> ALL (ARRAY['R'::character varying::text, 'K'::character varying::text])) THEN claims_preauth.preauth_reqeust_amt\r\n                    ELSE NUL"
+  },
+  {
+   "job": "claims_cashless_main_mv/process/claims_cashless_main_mv_0.2.item",
+   "node": "tDBRow_3",
+   "reason": "postgres-only statement: REFRESH",
+   "sql": "\r\nREFRESH MATERIALIZED VIEW {context.schemaname}.{context.viewname}\r\nWITH DATA\r\n\r\n"
+  },
+  {
+   "job": "customer_master_infinity/process/customer_master_infinity_0.13.item",
+   "node": "tDBRow_2",
+   "reason": "expected one statement, got 3",
+   "sql": "\r\nCREATE TABLE IF NOT EXISTS log_db.customer_master_infinity_delta\r\n(\r\n    application_number character varying(100) COLLATE pg_catalog.\"default\",\r\n    insert_datetime timestamp without time zone\r\n)\r\n\r\nTABLESPACE pg_default;\r\n\r\nALTER TABLE IF EXISTS log_db.customer_master_infinity_delta\r\n    OWNER to nivadmin;\r\n-- Index: customer_master_infinity_delta_idx\r\n\r\n-- DROP INDEX IF EXISTS log_db.customer_master_infinity_delta_idx;\r\n\r\nCREATE INDEX IF NOT EXISTS customer_master_infinity_delta_idx\r\n    ON log_db.customer_master_infinity_delta USING btree\r\n    (application_number COLLATE pg_catalog.\"default\" ASC NULLS LAST)\r\n    TABLESPACE pg_default;\r\n\r\n\r\n"
+  },
+  {
+   "job": "customer_master_infinity/process/customer_master_infinity_0.13.item",
+   "node": "tDBRow_3",
+   "reason": "expected one statement, got 3",
+   "sql": "\r\nCREATE TABLE IF NOT EXISTS log_db.{context.delta_table_name}\r\n(\r\n    application_number character varying(100) COLLATE pg_catalog.\"default\",\r\n    insert_datetime timestamp without time zone\r\n)\r\n\r\nTABLESPACE pg_default;\r\n\r\nALTER TABLE IF EXISTS log_db.customer_master_infinity_delta\r\n    OWNER to nivadmin;\r\n-- Index: customer_master_infinity_delta_idx\r\n\r\n-- DROP INDEX IF EXISTS log_db.customer_master_infinity_delta_idx;\r\n\r\nCREATE INDEX IF NOT EXISTS customer_master_infinity_delta_idx\r\n    ON log_db.customer_master_infinity_delta USING btree\r\n    (application_number COLLATE pg_catalog.\"default\" ASC NULLS LAST)\r\n    TABLESPACE pg_default;\r\n\r\n\r\n"
+  },
+  {
+   "job": "fact_claims/process/fact_claims_0.8.item",
+   "node": "tDBRow_1",
+   "reason": "postgres-only statement: CALL",
+   "sql": "CALL \"{context.targetdbmainschema}\".\"{context.source_table_name}\"()"
+  },
+  {
+   "job": "group_manual_issuance_b2o/process/group_manual_issuance_b2o_0.1.item",
+   "node": "tDBRow_1",
+   "reason": "expected one statement, got 2",
+   "sql": "\r\ndrop table log_db.group_manual_issuance_b2o_temp;\r\n\r\ncreate table log_db.group_manual_issuance_b2o_temp as\t\r\n (   SELECT \r\n           distinct coi_number\r\n    FROM cur_sales.application_master_infinity\r\n    UNION ALL\r\n    SELECT\r\n           distinct coi_number\r\n    FROM cur_sales.application_master_cypher\r\n\t);\r\n"
+  },
+  {
+   "job": "iib_15_input_data/process/iib_15_input_data_0.4.item",
+   "node": "tDBRow_2",
+   "reason": "expected one statement, got 3",
+   "sql": "\r\n\r\ninsert into \"{context.sourcedbmainschema3}\".iib_input_data_hist (document_no, amount, document_type, policy_proposal)\r\n\tselect  document_no, amount, document_type, policy_proposal from \"{context.sourcedbmainschema3}\".iib_input_data ;\r\n\r\n\r\n\r\n\r\n\r\ntruncate table \"{context.sourcedbmainschema3}\".\"{context.delta_table_name}\" ;\r\ntruncate table \"{context.sourcedbmainschema3}\".iib_input_data;\r\n\r\n\r\n\r\n"
+  },
+  {
+   "job": "iib_15_input_data/process/iib_15_input_data_0.4.item",
+   "node": "tDBRow_3",
+   "reason": "expected one statement, got 3",
+   "sql": "\r\n\r\ntruncate table \"{context.sourcedbmainschema3}\".iib_input_data ;\r\n\r\ninsert into \"{context.sourcedbmainschema3}\".iib_input_data \r\n\tselect  * from \"{context.sourcedbmainschema3}\".\"{context.delta_table_name}\";\r\n\r\n\r\ndelete from  \"{context.sourcedbmainschema3}\".iib_input_data where trim(document_no) ='' ;\r\n\r\n"
+  },
+  {
+   "job": "iib_15_input_data/process/iib_15_input_data_0.4.item",
+   "node": "tDBRow_4",
+   "reason": "expected one statement, got 2",
+   "sql": "\r\n\r\ntruncate table \"{context.sourcedbmainschema3}\".\"{context.delta_table_name}\" ;\r\n\r\n\r\n\r\n--SET max_parallel_workers = 24; \r\n--SET max_parallel_workers_per_gather = 8; \r\n--SET work_mem = '2GB'; \r\n\r\n\r\n--truncate table \"{context.targetdblogschema}\".bt_plan_benefit_delta_phoenix_table;\r\n\r\n--truncate table \"{context.targetdblogschema}\".bt_plan_limit_delta_phoenix_table;\r\n\r\n--truncate table \"{context.targetdblogschema}\".bt_plan_delta_phoenix_table;\r\n\r\n--truncate table \"{context.targetdblogschema}\".policy_master_delta_plan_id_phoenix;\r\n\r\n\r\n\r\n--truncate table \"{context.targetdblogschema}\".policy_member_premium_master_doc_no_delta_table;\r\n\r\n\r\n\r\n\r\n\r\n"
+  },
+  {
+   "job": "infinity_app_merged_tbl_function_call_hourly/process/infinity_app_merged_tbl_function_call_hourly_0.1.item",
+   "node": "tDBRow_2",
+   "reason": "expected one statement, got 3",
+   "sql": "\r\n--SET max_parallel_workers = '{context.max_parallel_workers}';\r\n\r\n--SET max_parallel_workers_per_gather =  '{context.max_parallel_workers_per_gather}';\r\n\r\n--SET work_mem = '{context.work_mem}';\r\n\r\nSET max_parallel_workers = '16';\r\n\r\nSET max_parallel_workers_per_gather =  '5';\r\n\r\nSET work_mem = '1GB';\r\n\r\n\r\n"
+  },
+  {
+   "job": "main_policy_master_phoenix_global/process/main_policy_master_phoenix_global_0.27.item",
+   "node": "tDBInput_5",
+   "reason": "sql parse: Invalid expression / Unexpected token. Line 37, Col: 5.",
+   "sql": "\r\nSELECT \r\n  -- Base Table: MR_CONTRACT\r\n  \"MR_CONTRACT\".\"CONT_NO\", \r\n  \"MR_CONTRACT\".\"CONT_YYMM\", \r\n  \"MR_CONTRACT\".\"EFF_DATE\", \r\n  \"MR_CONTRACT\".\"END_DATE\", \r\n  \"MR_CONTRACT\".\"AGT_BRK_CODE\", \r\n  \"MR_CONTRACT\".\"CRT_DATE\", \r\n  \"MR_CONTRACT\".\"UPD_DATE\", \r\n  \"MR_CONTRACT\".\"REPLICATIONDATETIME\", \r\n  \"MR_CONTRACT\".\"RENEW_YEAR_NO\", \r\n  \"MR_CONTRACT\".\"PIVOTAL_APP_ID\", \r\n  \"MR_CONTRACT\".\"APP_NO\", \r\n  \"MR_CONTRACT\".\"EFF_PERIOD\", \r\n  \"MR_CONTRACT\".\"STATUS\", \r\n  \"MR_CONTRACT\".\"PROD_TYPE\", \r\n  \"MR_CONTRACT\".\"TERM_REINST_PROC_DATE\", \r\n  \"MR_CONTRACT\".\"TERM_DATE\",  \r\n  \"MR_CONTRACT\".\"TERM_REASON\",\r\n  \"MR_CONTRACT\".\"CONT_NO\" || substring(\"MR_CONTRACT\".\"CONT_YYMM\", 1, 4) || \"MR_CONTRACT\".\"RENEW_YEAR_NO\" AS concat_key,\r\n  -- Lookup Table 1: MR_CUSTOMER_TBL\r\n  CASE \r\n    WHEN \"MR_CUSTOMER_TBL\".\"IS_MASTER_POLICY_CONCEPT\" IN ('2', '4') THEN 'B2O'\r\n    WHEN \"MR_CUSTOMER_TBL\".\"IS_MASTER_POLICY_CONCEPT\" IS NULL THEN 'B2B'\r\n  END AS business_model_s002,\r\n  \"MR_CUSTOMER_TBL\".\"PIVOTAL_ID\",\r\n  \"MR_CUSTOMER_TBL\".\"IS_MASTER_POLICY_CONCEPT\",\r\n  \"MR_CUSTOMER_TBL\".\"CUST_NAME\",\r\n  -- Lookup Table 2: BF_TXN_TYPE_GL\r\n  \"BF_TXN_TYPE_GL\".\"TXN_TYPE\",\r\n\t\"MR_CONTRACT\".\"AGT_BRK_CHANNEL\" ,\r\n\t\"MR_CONTRACT\".\"BIZ_TYPE\",\r\n   \"MR_CONTRACT\".\"BILL_CYCLE\",\r\n \"MR_CONTRACT\".\"RENEW_YEAR_NO\" ::int-1 as renew_year_no_upd\r\nFROM \r\n  \"\"+context.sourcedbmainschema2+\"\".\"MR_CONTRACT\" AS \"MR_CONTRACT\"\r\n  -- Join with MR_CUSTOMER_TBL\r\n  LEFT JOIN (\r\n    SELECT \"CONT_NO\", \"IS_MASTER_POLICY_CONCEPT\", \"CUST_NAME\", \"PIVOTAL_ID\"\r\n    FROM \"\"+context.sourcedbmainschema2+\"\".\"MR_CUSTOMER_TBL\"\r\n  ) AS \"MR_CUSTOMER_TBL\"\r\n  ON \"MR_CONTRACT\".\"CONT_NO\" = \"MR_CUSTOMER_TBL\".\"CONT_NO\"\r\n  -- Join with BF_TXN_TYPE_GL\r\n  LEFT JOIN \"\"+context.sourcedbmainschema2+\"\".\"BF_TXN_TYPE_GL\" AS \"BF_TXN_TYPE_GL\"\r\n  ON \"MR_CONTRACT\".\"TERM_REASON\" = \"BF_TXN_TYPE_GL\".\"TXN_TYPE_CODE\"\r\nWHERE \r\n  \"MR_CONTRACT\".\"CONT_NO\" NOT LIKE '3%' \r\n  AND \"MR_CONTRACT\".\"CRT_DATE\" >= '2020-04-01'\r\n\r\n"
+  },
+  {
+   "job": "member_benefit_limit/process/member_benefit_limit_1.4.item",
+   "node": "tDBInput_17",
+   "reason": "schema comes from context.schema_name, which has no value in the context file",
+   "sql": "\r\nSELECT \r\nltrim(rtrim('{context.benefit_name}')) as \"benefit_name\",\r\nltrim(rtrim('{context.schema_name}')) as \"schema_name\",\r\nltrim(rtrim('{context.p_table_name}')) as \"table_name\",\r\nltrim(rtrim('{context.column_name}')) as \"column_name\",\r\ncast(\"{context.column_name}\" as varchar) as \"M1\",\r\n \"PLAN_ID\" as \"key1\",\r\n\"MBR_TYPE\" as \"key2\"\r\nfrom \"{context.schema_name}\".\"{context.p_table_name}\" a\r\nwhere  a.\"{context.column_name}\" is not null\r\n\r\n"
+  },
+  {
+   "job": "member_benefit_limit/process/member_benefit_limit_1.4.item",
+   "node": "tDBInput_20",
+   "reason": "schema comes from context.schema_name, which has no value in the context file",
+   "sql": "\r\nSELECT \r\nltrim(rtrim('{context.benefit_name}')) as \"benefit_name\",\r\nltrim(rtrim('{context.schema_name}')) as \"schema_name\",\r\nltrim(rtrim('{context.p_table_name}')) as \"table_name\",\r\nltrim(rtrim('{context.column_name}')) as \"column_name\",\r\ncast(\"{context.column_name}\" as varchar) as \"M1\",\r\n \"CONT_NO\" as \"key1\",\r\n\"CONT_YYMM\" as \"key2\"\r\nfrom \"{context.schema_name}\".\"{context.p_table_name}\" a\r\nwhere  a.\"{context.column_name}\" is not null\r\n\r\n"
+  },
+  {
+   "job": "member_benefit_limit/process/member_benefit_limit_1.4.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdblogschema, which has no value in the context file",
+   "sql": "\r\nselect min(last_load_date) as last_load_date from (\t\r\nselect max(created_date) as last_load_date from \"{context.targetdblogschema}\".\"{context.control_table}\" \r\nwhere \"job_name\" = '{jobName}'  and \"status\" = 'success'\r\nunion all\r\nselect max(last_load_date) as last_load_date from \"{context.targetdblogschema}\".\"{context.control_table}\" \r\nwhere \"job_name\" = '{jobName}'  and \"status\" = 'success'\r\n) ab\r\n\r\n--select '2026-04-20 00:00:00' as last_load_date\r\n\r\n"
+  },
+  {
+   "job": "member_benefit_premium2/process/member_benefit_premium2_1.8.item",
+   "node": "tDBInput_11",
+   "reason": "sql parse: Error tokenizing '_NUMBER",
+   "sql": "\r\n\r\n\r\nWITH SummaryData AS (   SELECT \"CONT_NO\", \"CONT_YYMM\",     'NA' as transaction_id,     \"MBR_NO\" as member_no,     \"SEQ_NO\" as seq_no,     \"BENEFIT\" as benefit_code,     SUM({(\r\n       \"BH_40 + BH_41 + BH_42+ BH_43 + BH_44 + BH_45 + BH_46 + BH_47 + BH_48 + BH_49\"\r\n       .equals((String)globalMap.get(\"row10.parameter\"))\r\n       ? \"(\\\"BH_40\\\" + \\\"BH_41\\\" + \\\"BH_42\\\" + \\\"BH_43\\\" + \\\"BH_44\\\" + \\\"BH_45\\\" + \\\"BH_46\\\" + \\\"BH_47\\\" + \\\"BH_48\\\" + \\\"BH_49\\\")\"\r\n       : \"SUM OF  BH_02 TO BH_11\".equals((String)globalMap.get(\"row10.parameter\"))\r\n       ? \"(\\\"BH_02\\\" + \\\"BH_03\\\" + \\\"BH_04\\\" + \\\"BH_05\\\" + \\\"BH_06\\\" + \\\"BH_07\\\" + \\\"BH_08\\\" + \\\"BH_09\\\" + \\\"BH_10\\\" + \\\"BH_11\\\")\"\r\n       : \"SUM OF BH_12 TO BH_32\".equals((String)globalMap.get(\"row10.parameter\"))\r\n       ? \"(\\\"BH_12\\\" + \\\"BH_13\\\" + \\\"BH_14\\\" + \\\"BH_15\\\" + \\\"BH_16\\\" + \\\"BH_17\\\" + \\\"BH_18\\\" + \\\"BH_19\\\" + \\\"BH_20\\\" + \\\"BH_21\\\" + \" +\r\n         \"\\\"BH_22\\\" + \\\"BH_23\\\" + \\\"BH_24\\\" + \\\"BH_25\\\" + \\\"BH_26\\\" + \\\"BH_27\\\" + \\\"BH_28\\\" + \\\"BH_29\\\" + \\\"BH_30\\\" + \\\"BH_31\\\" + \\\"BH_32\\\")\"\r\n       : \"\\\"\" + (String)globalMap.get(\"row10.parameter\") + \"\\\"\"\r\n   )}) AS AMT,     MIN(\"CRT_DATE\") AS MIN_CRT_DATE,     MIN(\"UPD_DATE\") AS MIN_UPD_DATE,     MIN(\"REPLICATIONDATETIME\") AS MIN_REPLICATIONDATETIME   FROM \"{context.sourcedbmainschema}\".\"BF_MBR_WRITTEN_UNNAMED\"   WHERE ({(\r\n       \"BH_40 + BH_41 + BH_42+ BH_43 + BH_44 + BH_45 + BH_46 + BH_47 + BH_48 + BH_49\"\r\n       .equals((String)globalMap.get(\"row10.parameter\"))\r\n       ? \"(\\\"BH_40\\\" + \\\"BH_41\\\" + \\\"BH_42\\\" + \\\"BH_43\\\" + \\\"BH_44\\\" + \\\"BH_45\\\" + \\\"BH_46\\\" + \\\"BH_47\\\" + \\\"BH_48\\\" + \\\"BH_49\\\")\"\r\n       : \"SUM OF  BH_02 TO BH_11\".equals((String)globalMap.get(\"row10.parameter\"))\r\n       ? \"(\\\"BH_02\\\" + \\\"BH_03\\\" + \\\"BH_04\\\" + \\\"BH_05\\\" + \\\"BH_06\\\" + \\\"BH_07\\\" + \\\"BH_08\\\" + \\\"BH_09\\\" + \\\"BH_10\\\" + \\\"BH_11\\\")\"\r\n       : \"SUM OF BH_12 TO BH_32\".equals((String)globalMap.get(\"row10.parameter\"))\r\n       ? \"(\\\"BH_12\\\" + \\\"BH_13\\\" + \\\"BH_14\\\" + \\\"BH_15\\\" + \\\"BH_16\\\" + \\\"BH_17\\\" + \\\"BH_18\\\" + \\\"B"
+  },
+  {
+   "job": "mv_refresh/process/mv_refresh_0.5.item",
+   "node": "tDBRow_2",
+   "reason": "postgres-only statement: REFRESH",
+   "sql": "\r\nREFRESH MATERIALIZED VIEW {context.schemaname}.{context.viewname}\r\nWITH DATA\r\n\r\n"
+  },
+  {
+   "job": "NIVA_BEACON_AP_SUPPLIERS_STAGING/process/NIVA_BEACON_AP_SUPPLIERS_STAGING_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"LAST_UPDATE_DATE\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_BEACON_GL_JE_BATCHES_STAGING/process/NIVA_BEACON_GL_JE_BATCHES_STAGING_0.2.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"LAST_UPDATE_DATE\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_BEACON_GL_JE_HEADERS_STAGING/process/NIVA_BEACON_GL_JE_HEADERS_STAGING_0.3.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT  max( \"LAST_UPDATE_DATE\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_BEACON_GL_JE_LINES_STAGING/process/NIVA_BEACON_GL_JE_LINES_STAGING_0.5.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"LAST_UPDATE_DATE\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_BEACON_XXNB_MAXIMUS_CLAIM_LOG_MV_STAGING/process/NIVA_BEACON_XXNB_MAXIMUS_CLAIM_LOG_MV_STAGING_0.2.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"etl_load_date\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_CRM_MBH_BRANCHBASE_/process/NIVA_CRM_MBH_BRANCHBASE__0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"ModifiedOn\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_CRM_MBH_EMPLOYEEBASE/process/NIVA_CRM_MBH_EMPLOYEEBASE_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"ModifiedOn\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_AGENCY_UPLOADER_STAGING/process/NIVA_GODSEYE_AGENCY_UPLOADER_STAGING_0.2.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_AGENCY_UPLOADER_STAGING/process/NIVA_GODSEYE_AGENCY_UPLOADER_STAGING_0.2.item",
+   "node": "tDBInput_3",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"is_active\", \r\n  \"file_id\", \r\n  \"HRIS_Code\", \r\n  \"Employee_Name\", \r\n  \"Status\", \r\n  \"Date_of_joining\", \r\n  \"Designation\", \r\n  \"Channel\", \r\n  \"Branch\", \r\n  \"Area\", \r\n  \"Region\", \r\n  \"Zone\", \r\n  \"Markets\", \r\n  \"Type\", \r\n  \"NOP_Target\", \r\n  \"Activation_Target\", \r\n  \"GWP_Target\", \r\n  \"Month\"\r\n  FROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_AGENCY_UPLOADER_STAGING/process/NIVA_GODSEYE_AGENCY_UPLOADER_STAGING_0.2.item",
+   "node": "tDBInput_4",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"is_active\", \r\n  \"file_id\", \r\n  \"HRIS_Code\", \r\n  \"Employee_Name\", \r\n  \"Status\", \r\n  \"Date_of_joining\", \r\n  \"Designation\", \r\n  \"Channel\", \r\n  \"Branch\", \r\n  \"Area\", \r\n  \"Region\", \r\n  \"Zone\", \r\n  \"Markets\", \r\n  \"Type\", \r\n  \"NOP_Target\", \r\n  \"Activation_Target\", \r\n  \"GWP_Target\", \r\n  \"Month\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_AGENCY_UPLOADER_STAGING/process/NIVA_GODSEYE_AGENCY_UPLOADER_STAGING_0.2.item",
+   "node": "tDBInput_5",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"is_active\", \r\n  \"file_id\", \r\n  \"HRIS_Code\", \r\n  \"Employee_Name\", \r\n  \"Status\", \r\n  \"Date_of_joining\", \r\n  \"Designation\", \r\n  \"Channel\", \r\n  \"Branch\", \r\n  \"Area\", \r\n  \"Region\", \r\n  \"Zone\", \r\n  \"Markets\", \r\n  \"Type\", \r\n  \"NOP_Target\", \r\n  \"Activation_Target\", \r\n  \"GWP_Target\", \r\n  \"Month\"\r\n  FROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_AGENCY_UPLOADER_STAGING/process/NIVA_GODSEYE_AGENCY_UPLOADER_STAGING_0.2.item",
+   "node": "tDBInput_6",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"is_active\", \r\n  \"file_id\", \r\n  \"HRIS_Code\", \r\n  \"Employee_Name\", \r\n  \"Status\", \r\n  \"Date_of_joining\", \r\n  \"Designation\", \r\n  \"Channel\", \r\n  \"Branch\", \r\n  \"Area\", \r\n  \"Region\", \r\n  \"Zone\", \r\n  \"Markets\", \r\n  \"Type\", \r\n  \"NOP_Target\", \r\n  \"Activation_Target\", \r\n  \"GWP_Target\", \r\n  \"Month\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_CALLBACK_LEAD_MAPPING/process/NIVA_GODSEYE_CALLBACK_LEAD_MAPPING_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_CALLBACK_LEAD_MAPPING/process/NIVA_GODSEYE_CALLBACK_LEAD_MAPPING_0.1.item",
+   "node": "tDBInput_3",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  id, \r\n  created_at, \r\n  updated_at, \r\n  is_active, \r\n  agent_id, \r\n  callback_id, \r\n  lead_id\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_CALLBACK_LEAD_MAPPING/process/NIVA_GODSEYE_CALLBACK_LEAD_MAPPING_0.1.item",
+   "node": "tDBInput_4",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  id, \r\n  created_at, \r\n  updated_at, \r\n  is_active, \r\n  agent_id, \r\n  callback_id, \r\n  lead_id\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_CALLBACK_LEAD_MAPPING/process/NIVA_GODSEYE_CALLBACK_LEAD_MAPPING_0.1.item",
+   "node": "tDBInput_5",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  id, \r\n  created_at, \r\n  updated_at, \r\n  is_active, \r\n  agent_id, \r\n  callback_id, \r\n  lead_id\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_CALLBACK_LEAD_MAPPING/process/NIVA_GODSEYE_CALLBACK_LEAD_MAPPING_0.1.item",
+   "node": "tDBInput_6",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  id, \r\n  created_at, \r\n  updated_at, \r\n  is_active, \r\n  agent_id, \r\n  callback_id, \r\n  lead_id\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_CITY_STAGING_/process/NIVA_GODSEYE_CITY_STAGING__0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_CITY_STAGING_/process/NIVA_GODSEYE_CITY_STAGING__0.1.item",
+   "node": "tDBInput_3",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"name\", \r\n  \"code\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_CITY_STAGING_/process/NIVA_GODSEYE_CITY_STAGING__0.1.item",
+   "node": "tDBInput_4",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"name\", \r\n  \"code\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_CITY_STAGING_/process/NIVA_GODSEYE_CITY_STAGING__0.1.item",
+   "node": "tDBInput_5",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"name\", \r\n  \"code\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_CITY_STAGING_/process/NIVA_GODSEYE_CITY_STAGING__0.1.item",
+   "node": "tDBInput_6",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"name\", \r\n  \"code\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_EMPLOYEE_TARGET/process/NIVA_GODSEYE_EMPLOYEE_TARGET_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_GROUP_AGENT_MAPPING/process/NIVA_GODSEYE_GROUP_AGENT_MAPPING_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_GROUP_AGENT_MAPPING/process/NIVA_GODSEYE_GROUP_AGENT_MAPPING_0.1.item",
+   "node": "tDBInput_3",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n \"id\", \r\n \"created_at\", \r\n \"updated_at\", \r\n \"is_active\", \r\n \"agent_id\", \r\n \"group_id\", \r\n \"priority\", \r\n \"is_primary\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_GROUP_AGENT_MAPPING/process/NIVA_GODSEYE_GROUP_AGENT_MAPPING_0.1.item",
+   "node": "tDBInput_4",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n \"id\", \r\n \"created_at\", \r\n \"updated_at\", \r\n \"is_active\", \r\n \"agent_id\", \r\n \"group_id\", \r\n \"priority\", \r\n \"is_primary\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_GROUP_AGENT_MAPPING/process/NIVA_GODSEYE_GROUP_AGENT_MAPPING_0.1.item",
+   "node": "tDBInput_5",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n \"id\", \r\n \"created_at\", \r\n \"updated_at\", \r\n \"is_active\", \r\n \"agent_id\", \r\n \"group_id\", \r\n \"priority\", \r\n \"is_primary\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_GROUP_AGENT_MAPPING/process/NIVA_GODSEYE_GROUP_AGENT_MAPPING_0.1.item",
+   "node": "tDBInput_6",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n \"id\", \r\n \"created_at\", \r\n \"updated_at\", \r\n \"is_active\", \r\n \"agent_id\", \r\n \"group_id\", \r\n \"priority\", \r\n \"is_primary\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_GROUP_MASTER_STAGING__/process/NIVA_GODSEYE_GROUP_MASTER_STAGING___0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_GROUP_MASTER_STAGING__/process/NIVA_GODSEYE_GROUP_MASTER_STAGING___0.1.item",
+   "node": "tDBInput_3",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"name\", \r\n  \"description\", \r\n  \"is_active\", \r\n  \"shift_end_time\", \r\n  \"shift_start_time\", \r\n  \"assignment_factor\", \r\n  \"assignment_type\", \r\n  \"call_type\", \r\n  \"business_id\", \r\n  \"call_method\", \r\n  \"priority\", \r\n  \"activate_masking\", \r\n  \"call_via_gsm\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_GROUP_MASTER_STAGING__/process/NIVA_GODSEYE_GROUP_MASTER_STAGING___0.1.item",
+   "node": "tDBInput_4",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"name\", \r\n  \"description\", \r\n  \"is_active\", \r\n  \"shift_end_time\", \r\n  \"shift_start_time\", \r\n  \"assignment_factor\", \r\n  \"assignment_type\", \r\n  \"call_type\", \r\n  \"business_id\", \r\n  \"call_method\", \r\n  \"priority\", \r\n  \"activate_masking\", \r\n  \"call_via_gsm\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_GROUP_MASTER_STAGING__/process/NIVA_GODSEYE_GROUP_MASTER_STAGING___0.1.item",
+   "node": "tDBInput_5",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"name\", \r\n  \"description\", \r\n  \"is_active\", \r\n  \"shift_end_time\", \r\n  \"shift_start_time\", \r\n  \"assignment_factor\", \r\n  \"assignment_type\", \r\n  \"call_type\", \r\n  \"business_id\", \r\n  \"call_method\", \r\n  \"priority\", \r\n  \"activate_masking\", \r\n  \"call_via_gsm\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_GROUP_MASTER_STAGING__/process/NIVA_GODSEYE_GROUP_MASTER_STAGING___0.1.item",
+   "node": "tDBInput_6",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"name\", \r\n  \"description\", \r\n  \"is_active\", \r\n  \"shift_end_time\", \r\n  \"shift_start_time\", \r\n  \"assignment_factor\", \r\n  \"assignment_type\", \r\n  \"call_type\", \r\n  \"business_id\", \r\n  \"call_method\", \r\n  \"priority\", \r\n  \"activate_masking\", \r\n  \"call_via_gsm\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_LEAD_COMMENTS/process/NIVA_GODSEYE_LEAD_COMMENTS_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_LEAD_FORM_GLOBAL/process/NIVA_GODSEYE_LEAD_FORM_GLOBAL_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_LEAD_SOURCE_CATEGORY/process/NIVA_GODSEYE_LEAD_SOURCE_CATEGORY_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_LEAD_SOURCE_MASTER/process/NIVA_GODSEYE_LEAD_SOURCE_MASTER_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_LG_MASTER_STAGING/process/NIVA_GODSEYE_LG_MASTER_STAGING_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_LG_RA_STAGING_/process/NIVA_GODSEYE_LG_RA_STAGING__0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_LG_RA_STAGING_/process/NIVA_GODSEYE_LG_RA_STAGING__0.1.item",
+   "node": "tDBInput_3",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"From_Date\", \r\n  \"To_Date\", \r\n  \"Bank_Name\", \r\n  \"Sub_Bank\", \r\n  \"Category\", \r\n  \"Emp_Code\", \r\n  \"Emp_Name\", \r\n  \"CH_Code\", \r\n  \"CH_Name\", \r\n  \"CRM_Code\", \r\n  \"CRM_Name\", \r\n  \"RSM_Code\", \r\n  \"RSM_Name\", \r\n  \"ZH_Code\", \r\n  \"ZH_Name\", \r\n  \"NH_Code\", \r\n  \"NH_Name\", \r\n  \"is_active\", \r\n  \"file_id\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_LG_RA_STAGING_/process/NIVA_GODSEYE_LG_RA_STAGING__0.1.item",
+   "node": "tDBInput_4",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"From_Date\", \r\n  \"To_Date\", \r\n  \"Bank_Name\", \r\n  \"Sub_Bank\", \r\n  \"Category\", \r\n  \"Emp_Code\", \r\n  \"Emp_Name\", \r\n  \"CH_Code\", \r\n  \"CH_Name\", \r\n  \"CRM_Code\", \r\n  \"CRM_Name\", \r\n  \"RSM_Code\", \r\n  \"RSM_Name\", \r\n  \"ZH_Code\", \r\n  \"ZH_Name\", \r\n  \"NH_Code\", \r\n  \"NH_Name\", \r\n  \"is_active\", \r\n  \"file_id\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_LG_RA_STAGING_/process/NIVA_GODSEYE_LG_RA_STAGING__0.1.item",
+   "node": "tDBInput_5",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"From_Date\", \r\n  \"To_Date\", \r\n  \"Bank_Name\", \r\n  \"Sub_Bank\", \r\n  \"Category\", \r\n  \"Emp_Code\", \r\n  \"Emp_Name\", \r\n  \"CH_Code\", \r\n  \"CH_Name\", \r\n  \"CRM_Code\", \r\n  \"CRM_Name\", \r\n  \"RSM_Code\", \r\n  \"RSM_Name\", \r\n  \"ZH_Code\", \r\n  \"ZH_Name\", \r\n  \"NH_Code\", \r\n  \"NH_Name\", \r\n  \"is_active\", \r\n  \"file_id\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_LG_RA_STAGING_/process/NIVA_GODSEYE_LG_RA_STAGING__0.1.item",
+   "node": "tDBInput_6",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"From_Date\", \r\n  \"To_Date\", \r\n  \"Bank_Name\", \r\n  \"Sub_Bank\", \r\n  \"Category\", \r\n  \"Emp_Code\", \r\n  \"Emp_Name\", \r\n  \"CH_Code\", \r\n  \"CH_Name\", \r\n  \"CRM_Code\", \r\n  \"CRM_Name\", \r\n  \"RSM_Code\", \r\n  \"RSM_Name\", \r\n  \"ZH_Code\", \r\n  \"ZH_Name\", \r\n  \"NH_Code\", \r\n  \"NH_Name\", \r\n  \"is_active\", \r\n  \"file_id\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_OLD_DIALER_LEAD_DATA_STAGING/process/NIVA_GODSEYE_OLD_DIALER_LEAD_DATA_STAGING_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_STATE_STAGING/process/NIVA_GODSEYE_STATE_STAGING_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_STATE_STAGING/process/NIVA_GODSEYE_STATE_STAGING_0.1.item",
+   "node": "tDBInput_3",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"name\", \r\n  \"code\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_STATE_STAGING/process/NIVA_GODSEYE_STATE_STAGING_0.1.item",
+   "node": "tDBInput_4",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"name\", \r\n  \"code\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_STATE_STAGING/process/NIVA_GODSEYE_STATE_STAGING_0.1.item",
+   "node": "tDBInput_5",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"name\", \r\n  \"code\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_STATE_STAGING/process/NIVA_GODSEYE_STATE_STAGING_0.1.item",
+   "node": "tDBInput_6",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"name\", \r\n  \"code\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_USER_BUSINESS_MAPPING_STAGING/process/NIVA_GODSEYE_USER_BUSINESS_MAPPING_STAGING_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_USER_BUSINESS_MAPPING_STAGING/process/NIVA_GODSEYE_USER_BUSINESS_MAPPING_STAGING_0.1.item",
+   "node": "tDBInput_3",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"is_active\", \r\n  \"agent_id\", \r\n  \"business_id\"\r\n   FROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_USER_BUSINESS_MAPPING_STAGING/process/NIVA_GODSEYE_USER_BUSINESS_MAPPING_STAGING_0.1.item",
+   "node": "tDBInput_4",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"is_active\", \r\n  \"agent_id\", \r\n  \"business_id\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_USER_BUSINESS_MAPPING_STAGING/process/NIVA_GODSEYE_USER_BUSINESS_MAPPING_STAGING_0.1.item",
+   "node": "tDBInput_5",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"is_active\", \r\n  \"agent_id\", \r\n  \"business_id\"\r\n   FROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_USER_BUSINESS_MAPPING_STAGING/process/NIVA_GODSEYE_USER_BUSINESS_MAPPING_STAGING_0.1.item",
+   "node": "tDBInput_6",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"is_active\", \r\n  \"agent_id\", \r\n  \"business_id\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_USER_TEAM_MAPPING_STAGING/process/NIVA_GODSEYE_USER_TEAM_MAPPING_STAGING_0.1.item",
+   "node": "tDBInput_2",
+   "reason": "schema comes from context.targetdbmainschema, which has no value in the context file",
+   "sql": "SELECT max( \"updated_at\") as last_load_date FROM \"{context.targetdbmainschema}\".\"{context.targettablename}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_USER_TEAM_MAPPING_STAGING/process/NIVA_GODSEYE_USER_TEAM_MAPPING_STAGING_0.1.item",
+   "node": "tDBInput_3",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  {context.source_table_name}.\"id\", \r\n  {context.source_table_name}.\"created_at\", \r\n  {context.source_table_name}.\"updated_at\", \r\n  {context.source_table_name}.\"is_active\", \r\n  {context.source_table_name}.\"user_id\", \r\n  {context.source_table_name}.\"team_id\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_USER_TEAM_MAPPING_STAGING/process/NIVA_GODSEYE_USER_TEAM_MAPPING_STAGING_0.1.item",
+   "node": "tDBInput_4",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"is_active\", \r\n  \"user_id\", \r\n  \"team_id\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "NIVA_GODSEYE_USER_TEAM_MAPPING_STAGING/process/NIVA_GODSEYE_USER_TEAM_MAPPING_STAGING_0.1.item",
+   "node": "tDBInput_5",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  {context.source_table_name}.\"id\", \r\n  {context.source_table_name}.\"created_at\", \r\n  {context.source_table_name}.\"updated_at\", \r\n  {context.source_table_name}.\"is_active\", \r\n  {context.source_table_name}.\"user_id\", \r\n  {context.source_table_name}.\"team_id\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\""
+  },
+  {
+   "job": "NIVA_GODSEYE_USER_TEAM_MAPPING_STAGING/process/NIVA_GODSEYE_USER_TEAM_MAPPING_STAGING_0.1.item",
+   "node": "tDBInput_6",
+   "reason": "schema comes from context.sourcedbmainschema, which has no value in the context file",
+   "sql": "SELECT \r\n  \"id\", \r\n  \"created_at\", \r\n  \"updated_at\", \r\n  \"is_active\", \r\n  \"user_id\", \r\n  \"team_id\"\r\nFROM \"{context.sourcedbmainschema}\".\"{context.source_table_name}\" where \"updated_at\" > '{context.last_load_date}'"
+  },
+  {
+   "job": "OHI JOBS/customer_master_ohi/process/customer_master_ohi_2.8.item",
+   "node": "tDBInput_2",
+   "reason": "sql parse: Invalid expression / Unexpected token. Line 15, Col: 37.",
+   "sql": "\r\nSELECT a.\"POLI_ID\"\r\n,b.\"CODE\"::character varying as membership_id\r\n,b.\"CODE\"::character varying as member_no\r\n,b.\"CODE\"::character varying as customer_id\r\n,a.\"AGE\"::numeric as age\r\n,case when c.\"ID\"=d.\"RELA_ID_PERS\" then 'Y' else 'N' end as is_proposer\r\n,c.\"INITIALS\"\tas\ttitle\r\n,concat(c.\"FIRST_NAME\",' ',\"MIDDLE_NAME\",' ',\"NAME\")\tas\tname\r\n,c.\"FIRST_NAME\"\tas\tfirst_name\r\n,c.\"MIDDLE_NAME\"\tas\tmiddle_name\r\n,c.\"NAME\"\tas\tlast_name\r\n,c.\"DATE_OF_BIRTH\"\tas\tdob\r\n,c.\"GENDER\"\tas\tgender\r\n,c.\"INSURED_HEIGHT_INCH\"\tas\t::numeric height\r\n,c.\"INSURED_WEIGHT\"::numeric\tas\tweight\r\n,c.\"NATIONALITY_DESCR\"\tas\tnationality\r\n,c.\"PHONE_NUMBER_MOBILE\"\tas\tmobile_number\r\n,c.\"EMAIL_ADDRESS_1\"\tas\temail_id\r\n,c.\"MB_GROSS_ANNUAL_INCOME\"::numeric \tas\tannual_income\r\n,c.\"OCCUPATION_DESCR\"\tas\toccupation\r\n,c.\"EDUCATIONAL_QUALIFICATION_DESCR\"\tas\teducation_details\r\n,c.\"CITIZENSHIP_COUNTRY_DESCR\"\tas\tcitizenship\r\n,c.\"IS_PEP\"\tas\tpep\t\r\n,case when c.\"ID\"=d.\"RELA_ID_PERS\" then 'Y' else 'N' end as is_proposer_insured\r\n,a.\"ID\"   as pol_policy_enrollments_bv_id\r\nFROM  \"OHI_POLICY\".\"POL_POLICY_ENROLLMENTS_BV\" a\t\r\nLEFT JOIN \"OHI_POLICY\".\"POL_POLICYHOLDERS_BV\" d on d.\"POLI_ID\"=a.\"POLI_ID\" and d.is_deleted='N'\r\nLEFT JOIN \"OHI_POLICY\".\"OHI_INSURABLE_ENTITIES_BV\" b on a.\"INSE_ID\"=b.\"ID\" and b.is_deleted='N'\r\nLEFT JOIN \"OHI_POLICY\".\"REL_RELATIONS_BV\" c on b.\"CODE\"=c.\"CODE\" and c.is_deleted='N'\tand c.\"ID\"!='1191816799094'\r\nwhere a.is_deleted='N'\r\n\r\n"
+  },
+  {
+   "job": "OHI JOBS/ohi_policy_report/process/ohi_policy_report_1.2.item",
+   "node": "tDBRow_1",
+   "reason": "postgres-only statement: REFRESH",
+   "sql": "\r\nREFRESH MATERIALIZED VIEW cur_ohi.ohi_policy_report_1_vw\r\nWITH DATA;\r\n\r\n"
+  },
+  {
+   "job": "OHI JOBS/ohi_policy_report/process/ohi_policy_report_1.2.item",
+   "node": "tDBRow_2",
+   "reason": "postgres-only statement: REFRESH",
+   "sql": "\r\nREFRESH MATERIALIZED VIEW cur_ohi.ohi_policy_report_vw\r\nWITH DATA;\r\n\r\n"
+  },
+  {
+   "job": "OHI JOBS/ohi_policy_report/process/ohi_policy_report_1.2.item",
+   "node": "tDBRow_3",
+   "reason": "expected one statement, got 2",
+   "sql": "\r\ndelete from cur_ohi.ohi_policy_report;\r\ninsert into cur_ohi.ohi_policy_report\r\nWITH keys AS (\r\n    SELECT policy_number AS policy_no, member_no\r\n    FROM cur_sales.policy_member_master\r\n    WHERE source_application = 'OHI'\r\n),\r\npa_prem AS (\r\n    SELECT mbp.policy_number, mbp.member_no,\r\n           SUM(mbp.benefit_premium) AS sum_pa\r\n    FROM cur_sales.member_benefit_premium mbp\r\n    JOIN keys k ON mbp.policy_number = k.policy_no\r\n               AND mbp.member_no = k.member_no\r\n    WHERE mbp.benefit_name = 'Personal Accident'\r\n    GROUP BY mbp.policy_number, mbp.member_no\r\n),\r\npa_lim AS (\r\n    SELECT mbl.policy_number, mbl.member_no,\r\n           MAX(NULLIF(TRIM(mbl.benefit_limit), '')::numeric) AS pa_benefit_limit\r\n    FROM cur_sales.member_benefit_limit mbl\r\n    JOIN keys k ON mbl.policy_number = k.policy_no\r\n               AND mbl.member_no = k.member_no\r\n    WHERE mbl.benefit_name = 'Personal Accident'\r\n    GROUP BY mbl.policy_number, mbl.member_no\r\n)\r\nSELECT\r\n    pmm.policy_number                                   AS \"POLICYNO\",\r\n    pmm.member_no                                       AS \"MEMBERSHIPNO\",\r\n    CASE bill_cycle\r\n        WHEN '1' THEN 'Yearly'\r\n        WHEN '2' THEN '2Yrs'\r\n        WHEN '3' THEN '3Yrs'\r\n        WHEN '4' THEN '4Yrs'\r\n        WHEN '5' THEN '5Yrs'\r\n        ELSE bill_cycle\r\n    END AS \"BILLCYCLE\",\r\n    pm.policy_start_date                                AS p_st_date,\r\n    CASE WHEN upper(pm.policy_status) = 'CANCELLED'\r\n         THEN pm.policy_cancellation_effective_date\r\n         ELSE policy_end_date END                       AS p_end_date,\r\n    pm.policy_start_date                                AS \"RCD\",\r\n    COALESCE(pmm.member_end_date, policy_end_date)      AS m_end_date_adj,\r\n    c.product_name_desc                                 AS \"PRODUCT\",\r\n    c.name_of_the_product                               AS \"PLAN_SGP\",\r\n    CASE WHEN EXTRACT(MONTH FROM pm.policy_start_date) > 3\r\n         THEN TO_CHAR(pm.policy_start_date, 'YY') || '-"
+  },
+  {
+   "job": "OHI JOBS/policy_benefit_limit_login_ohi/process/policy_benefit_limit_login_ohi_1.5.item",
+   "node": "tDBRow_1",
+   "reason": "expected one statement, got 3",
+   "sql": "\r\nSET work_mem = '512MB';\r\nSET enable_nestloop = off;\r\nSET max_parallel_workers_per_gather = 4;\r\n"
+  },
+  {
+   "job": "OHI JOBS/retail_hourly_elt/process/retail_hourly_elt_0.5.item",
+   "node": "tDBInput_6",
+   "reason": "sql parse: Expecting ). Line 7, Col: 11.",
+   "sql": "select \r\n\"MaxAppNo\",\"lead_created_by\",\"bankleadid\",\"lead_id\"\r\n\tfrom(\r\nselect\r\n \"MaxAppNo\",\"LEADOWNERID\" as lead_created_by,\r\n\"BankLeadId\" as bankleadid,\"LeadID\" as lead_id\r\n\trow_number()over(partition by \"MaxAppNo\" order by \"MaxAppNo\",\"CreatedDate\" desc ) rk\r\n\tfrom  \"{context.sourcedbmainschema2}\".\"BANCA_COM_Client_Lead\"\r\n where \"MaxAppNo\" is not null\r\n )kk\r\nwhere \"rk\"=1\r\n"
+  },
+  {
+   "job": "ohi_policy_report/process/ohi_policy_report_1.2.item",
+   "node": "tDBRow_1",
+   "reason": "postgres-only statement: REFRESH",
+   "sql": "\r\nREFRESH MATERIALIZED VIEW cur_ohi.ohi_policy_report_1_vw\r\nWITH DATA;\r\n\r\n"
+  },
+  {
+   "job": "ohi_policy_report/process/ohi_policy_report_1.2.item",
+   "node": "tDBRow_2",
+   "reason": "postgres-only statement: REFRESH",
+   "sql": "\r\nREFRESH MATERIALIZED VIEW cur_ohi.ohi_policy_report_vw\r\nWITH DATA;\r\n\r\n"
+  },
+  {
+   "job": "ohi_policy_report/process/ohi_policy_report_1.2.item",
+   "node": "tDBRow_3",
+   "reason": "expected one statement, got 2",
+   "sql": "\r\ndelete from cur_ohi.ohi_policy_report;\r\ninsert into cur_ohi.ohi_policy_report\r\nWITH keys AS (\r\n    SELECT policy_number AS policy_no, member_no\r\n    FROM cur_sales.policy_member_master\r\n    WHERE source_application = 'OHI'\r\n),\r\npa_prem AS (\r\n    SELECT mbp.policy_number, mbp.member_no,\r\n           SUM(mbp.benefit_premium) AS sum_pa\r\n    FROM cur_sales.member_benefit_premium mbp\r\n    JOIN keys k ON mbp.policy_number = k.policy_no\r\n               AND mbp.member_no = k.member_no\r\n    WHERE mbp.benefit_name = 'Personal Accident'\r\n    GROUP BY mbp.policy_number, mbp.member_no\r\n),\r\npa_lim AS (\r\n    SELECT mbl.policy_number, mbl.member_no,\r\n           MAX(NULLIF(TRIM(mbl.benefit_limit), '')::numeric) AS pa_benefit_limit\r\n    FROM cur_sales.member_benefit_limit mbl\r\n    JOIN keys k ON mbl.policy_number = k.policy_no\r\n               AND mbl.member_no = k.member_no\r\n    WHERE mbl.benefit_name = 'Personal Accident'\r\n    GROUP BY mbl.policy_number, mbl.member_no\r\n)\r\nSELECT\r\n    pmm.policy_number                                   AS \"POLICYNO\",\r\n    pmm.member_no                                       AS \"MEMBERSHIPNO\",\r\n    CASE bill_cycle\r\n        WHEN '1' THEN 'Yearly'\r\n        WHEN '2' THEN '2Yrs'\r\n        WHEN '3' THEN '3Yrs'\r\n        WHEN '4' THEN '4Yrs'\r\n        WHEN '5' THEN '5Yrs'\r\n        ELSE bill_cycle\r\n    END AS \"BILLCYCLE\",\r\n    pm.policy_start_date                                AS p_st_date,\r\n    CASE WHEN upper(pm.policy_status) = 'CANCELLED'\r\n         THEN pm.policy_cancellation_effective_date\r\n         ELSE policy_end_date END                       AS p_end_date,\r\n    pm.policy_start_date                                AS \"RCD\",\r\n    COALESCE(pmm.member_end_date, policy_end_date)      AS m_end_date_adj,\r\n    c.product_name_desc                                 AS \"PRODUCT\",\r\n    c.name_of_the_product                               AS \"PLAN_SGP\",\r\n    CASE WHEN EXTRACT(MONTH FROM pm.policy_start_date) > 3\r\n         THEN TO_CHAR(pm.policy_start_date, 'YY') || '-"
+  },
+  {
+   "job": "opex_upgrade/process/opex_upgrade_0.4.item",
+   "node": "tDBRow_1",
+   "reason": "expected one statement, got 5",
+   "sql": "\r\nDrop table beacon.staging_gl_lines;\r\nCREATE TABLE  beacon.staging_gl_lines AS\r\nSELECT\r\n  a.\"JE_HEADER_ID\",\r\n  a.\"SUBLEDGER_DOC_SEQUENCE_VALUE\",\r\n  a.\"CODE_COMBINATION_ID\"\r\n ,a.\"JE_LINE_NUM\" \r\n ,a.\"ACCOUNTED_DR\"\r\n ,a.\"ACCOUNTED_CR\" \r\n ,a.\"DESCRIPTION\"\r\n ,a.\"CREATION_DATE\" as create_date_src\r\n ,a.etl_load_date\r\n ,a.\"IGNORE_RATE_FLAG\"\r\n,a.\"STATUS\"\r\nFROM beacon.\"GL_JE_LINES\" a\r\nwhere \"CREATION_DATE\" >= '2025-07-01' and \"CREATION_DATE\" <= '2025-09-09'\r\nand a.\"IGNORE_RATE_FLAG\" is null;\r\n\r\nCREATE INDEX ON beacon.staging_gl_lines(\"JE_HEADER_ID\");\r\nCREATE INDEX ON beacon.staging_gl_lines(\"SUBLEDGER_DOC_SEQUENCE_VALUE\");\r\nANALYZE beacon.staging_gl_lines;\r\n\r\n"
+  },
+  {
+   "job": "opex_upgrade/process/opex_upgrade_0.4.item",
+   "node": "tDBRow_2",
+   "reason": "expected one statement, got 5",
+   "sql": "\r\nDrop table beacon.staging_gl_lines;\r\nCREATE TABLE  beacon.staging_gl_lines AS\r\nSELECT\r\n  a.\"JE_HEADER_ID\",\r\n  a.\"SUBLEDGER_DOC_SEQUENCE_VALUE\",\r\n  a.\"CODE_COMBINATION_ID\"\r\n ,a.\"JE_LINE_NUM\" \r\n ,a.\"ACCOUNTED_DR\"\r\n ,a.\"ACCOUNTED_CR\" \r\n ,a.\"DESCRIPTION\"\r\n ,a.\"CREATION_DATE\" as create_date_src\r\n ,a.etl_load_date\r\n,a.\"IGNORE_RATE_FLAG\"\r\n,a.\"STATUS\"\r\nFROM beacon.\"GL_JE_LINES\" a\r\nleft join beacon.\"GL_JE_HEADERS\" b\r\non a.\"JE_HEADER_ID\" = b.\"JE_HEADER_ID\"\r\nwhere  a.\"IGNORE_RATE_FLAG\" is null and\r\n\r\n\r\n (a.\"CREATION_DATE\" :: date between '{context.last_load_date}' and '{context.incremental_end_datetime}'\r\n           OR a.\"etl_load_date\" :: date between '{context.last_load_date}' and '{context.incremental_end_datetime}'\r\nOR b.\"etl_load_date\" :: date between '{context.last_load_date}' and '{context.incremental_end_datetime}')\r\n\r\n\r\n/*(a.\"CREATION_DATE\" :: date between '2025-11-24 00:00:00' and '{context.incremental_end_datetime}'\r\n           OR a.\"etl_load_date\" :: date between '2025-11-24 00:00:00' and '{context.incremental_end_datetime}'\r\nOR b.\"etl_load_date\" :: date between '2025-11-24 00:00:00' and '{context.incremental_end_datetime}') \r\n*/\r\n;\r\n\r\nCREATE INDEX ON beacon.staging_gl_lines(\"JE_HEADER_ID\");\r\nCREATE INDEX ON beacon.staging_gl_lines(\"SUBLEDGER_DOC_SEQUENCE_VALUE\");\r\nANALYZE beacon.staging_gl_lines;\r\n\r\n"
+  },
+  {
+   "job": "policy_benefit_limit_issuance/process/policy_benefit_limit_issuance_1.9.item",
+   "node": "tDBRow_1",
+   "reason": "expected one statement, got 2",
+   "sql": "\r\ndelete from \"{context.targetdblogschema}\".\"{context.issuance_temp_table_name1}\" where 1=1;\r\n\r\ntruncate table \"{context.targetdblogschema}\".\"{context.issuance_delta_tbl}\";\r\n\r\n"
+  },
+  {
+   "job": "policy_benefit_limit_issuance/process/policy_benefit_limit_issuance_1.9.item",
+   "node": "tDBInput_6",
+   "reason": "schema comes from context.schema_name, which has no value in the context file",
+   "sql": "\r\nSELECT \r\nltrim(rtrim('{context.benefit_name}')) as \"benefit_name\",\r\nltrim(rtrim('{context.schema_name}')) as \"schema_name\",\r\nltrim(rtrim('{context.p_table_name}')) as \"table_name\",\r\nltrim(rtrim('{context.column_name}')) as \"column_name\",\r\ncast(\"{context.column_name}\" as varchar) as \"M1\",\r\n'{context.name}',\r\n'' as \"key1\",\r\nCONCAT(\"CONT_NO\",left(\"CONT_YYMM\",4))  as \"key2\"\r\nfrom \"{context.schema_name}\".\"{context.p_table_name}\"\r\nwhere  \"{context.column_name}\" is not null\r\nand \"CONT_NO\" like '3%'\r\n--and CONCAT(\"CONT_NO\",left(\"CONT_YYMM\",4)) in ('34578506202500')\r\n--and \"CRT_DATE\" >='2019-01-01 00:00:00'\r\n--limit 50\r\n\r\n"
+  },
+  {
+   "job": "policy_benefit_limit_issuance/process/policy_benefit_limit_issuance_1.9.item",
+   "node": "tDBInput_20",
+   "reason": "schema comes from context.schema_name, which has no value in the context file",
+   "sql": "\r\nSELECT \r\nltrim(rtrim('{context.benefit_name}')) as \"benefit_name\",\r\nltrim(rtrim('{context.schema_name}')) as \"schema_name\",\r\nltrim(rtrim('{context.p_table_name}')) as \"table_name\",\r\nltrim(rtrim('{context.column_name}')) as \"column_name\",\r\ncast(\"{context.column_name}\" as varchar) as \"M1\",\r\n'{context.name}',\r\n'' as \"key1\",\r\nCONCAT(\"CONT_NO\",left(\"CONT_YYMM\",4))  as \"key2\"\r\nfrom \"{context.schema_name}\".\"{context.p_table_name}\" a\r\ninner join \"{context.sourcedblogschema}\".\"{context.issuance_delta_table_name}\" b \r\non CONCAT(a.\"CONT_NO\",substring(a.\"CONT_YYMM\", 1, 4),a.\"RENEW_YEAR_NO\")=b.policy_number\r\n\r\n--where  a.\"{context.column_name}\" is not null\r\n\r\n--and \"UPD_DATE\" >='2025-01-01 00:00:00'\r\n--and \"UPD_DATE\">= '{context.last_load_date3}'\r\n--AND CONCAT(\"CONT_NO\",left(\"CONT_YYMM\",4))='30075797202513'\r\n--and   \"CONT_NO\" || substring(\"CONT_YYMM\", 1, 4) || \"RENEW_YEAR_NO\" in (select policy_number from \"{context.sourcedblogschema}\".\"{context.issuance_delta_table_name}\")\r\n"
+  },
+  {
+   "job": "policy_benefit_limit_issuance/process/policy_benefit_limit_issuance_1.9.item",
+   "node": "tDBRow_3",
+   "reason": "expected one statement, got 3",
+   "sql": "\r\nDROP TABLE IF EXISTS log_db.tmp_delta_pp;\r\n\r\n\r\nCREATE TABLE  log_db.tmp_delta_pp AS\r\nSELECT\r\n    pp.policy_number,\r\n    pp.application_id,\r\n    pp.plan_id,\r\n    pp.product_code,\r\n    pp.create_datetime_src,\r\n    pp.upd_datetime_src,\r\n    pp.replicationdatetime\r\nFROM log_db.policy_benefit_limit_issuance_delta pbid\r\nINNER JOIN cur_sales.policy_product pp\r\n    ON pp.policy_number = pbid.policy_number;\r\n\r\nCREATE INDEX idx_tmp_delta_pp ON  log_db.tmp_delta_pp (plan_id, product_code);\r\n"
+  },
+  {
+   "job": "policy_benefit_limit_login/process/policy_benefit_limit_login_1.3.item",
+   "node": "tDBRow_1",
+   "reason": "expected one statement, got 2",
+   "sql": "\r\ndelete from \"{context.targetdblogschema}\".\"{context.login_temp_table_name1}\" where 1=1;\r\n\r\ntruncate table \"{context.targetdblogschema}\".\"{context.login_delta_tbl}\";\r\n\r\n"
+  },
+  {
+   "job": "policy_benefit_limit_login/process/policy_benefit_limit_login_1.3.item",
+   "node": "tDBInput_6",
+   "reason": "schema comes from context.schema_name, which has no value in the context file",
+   "sql": "\r\nSELECT \r\nltrim(rtrim('{context.benefit_name}')) as \"benefit_name\",\r\nltrim(rtrim('{context.schema_name}')) as \"schema_name\",\r\nltrim(rtrim('{context.p_table_name}')) as \"table_name\",\r\nltrim(rtrim('{context.column_name}')) as \"column_name\",\r\ncast(\"{context.column_name}\" as varchar) as \"M1\",\r\n'{context.name}',\r\n'' as \"key1\",\r\nB.\"W_NB_AppID\"  as \"key2\"\r\n\r\nfrom (select * from (\r\nselect \"W_NB_AppID\",\"W_NB_WIName\",\r\nrow_number() over(partition by  \"W_NB_AppID\" order by \"W_NB_Update_DATETIME\"  desc) rwn\t\r\n\t from \"{context.sourcedbmainschema}\".\"W_NB_EXT_Table\" \r\n\t) ab where rwn=1) B\r\ninner join \"{context.schema_name}\".\"{context.p_table_name}\" A on A.\"W_NB_WIName\"=B.\"W_NB_WIName\"\r\nwhere  length(\"{context.column_name}\")>0\r\n--and B.\"W_NB_AppID\"='12025084'\r\n--and A.\"W_NB_Update_DATETIME\" >='2021-04-01 00:00:00'\r\n"
+  },
+  {
+   "job": "policy_benefit_limit_login/process/policy_benefit_limit_login_1.3.item",
+   "node": "tDBInput_18",
+   "reason": "schema comes from context.schema_name, which has no value in the context file",
+   "sql": "\r\nSELECT \r\nltrim(rtrim('{context.benefit_name}')) as \"benefit_name\",\r\nltrim(rtrim('{context.schema_name}')) as \"schema_name\",\r\nltrim(rtrim('{context.p_table_name}')) as \"table_name\",\r\nltrim(rtrim('{context.column_name}')) as \"column_name\",\r\ncast(\"{context.column_name}\" as varchar) as \"M1\",\r\n'{context.name}',\r\n'' as \"key1\",\r\nB.\"W_NB_AppID\"  as \"key2\"\r\n\r\nfrom (select * from (\r\nselect \"W_NB_AppID\",\"W_NB_WIName\",\r\nrow_number() over(partition by  \"W_NB_AppID\" order by \"W_NB_Update_DATETIME\"  desc) rwn\t\r\n\t from \"{context.sourcedbmainschema}\".\"W_NB_EXT_Table\" \r\n\t) ab where rwn=1) B\r\ninner join \"{context.schema_name}\".\"{context.p_table_name}\" A on A.\"W_NB_WIName\"=B.\"W_NB_WIName\"\r\nwhere  --length(\"{context.column_name}\")>0 and\r\n--and B.\"W_NB_AppID\"='13204171'\r\n\r\n B.\"W_NB_AppID\" in (select application_id from \"{context.sourcedblogschema}\".\"{context.login_delta_table_name}\")\r\n\r\n--and A.\"W_NB_Update_DATETIME\" >= '{context.last_load_date3}'\r\n--and A.\"W_NB_Update_DATETIME\" > '2024-10-01 00:00:00'\r\n\r\n"
+  },
+  {
+   "job": "policy_member_master_phoenix/process/policy_member_master_phoenix_2.19.item",
+   "node": "tDBRow_2",
+   "reason": "expected one statement, got 3",
+   "sql": "\r\n\r\ndrop table if exists log_db.status_map;\r\ncreate table log_db.status_map as\r\n ( SELECT policy_no, member_no, \r\n            CASE WHEN bool_or(COALESCE(transaction_status, 'F') = 'F') THEN 'F'\r\n        ELSE MAX(transaction_status)\r\n    END AS resolved_status\r\n \r\n FROM cur_sales.policy_member_premium where source_application='Phoenix' \r\n GROUP BY policy_no, member_no );\r\n\r\ncreate index idx_policy_no_member_no ON log_db.status_map(policy_no,member_no);\r\n"
+  },
+  {
+   "job": "policy_member_master_phoenix/process/policy_member_master_phoenix_2.19.item",
+   "node": "tDBRow_4",
+   "reason": "expected one statement, got 7",
+   "sql": "\r\n\r\ndrop table if exists log_db.all_column_rwn;\r\ncreate table log_db.all_column_rwn as\r\n SELECT p.membership_id, p.transaction_id, p.member_no, p.mbr_risk_startdate, p.mbr_risk_enddate,\r\n\r\np.policy_no, p.cont_no, p.cont_yymm, p.create_date_src, p.upd_date_src, p.replicationdatetime, p.last_upd_date, \r\n\r\nCASE WHEN LENGTH(p.member_no) < 10 THEN p.cont_no||CAST(SUBSTRING(LPAD(p.member_no, 10, '0'), 1, 7) AS VARCHAR) \r\n ELSE p.cont_no||CAST(SUBSTRING(p.member_no, 1, 7) AS VARCHAR)\r\n        END AS family_id,\r\n\r\nSUM(p.policy_gwp) OVER (\r\n            PARTITION BY p.policy_no, p.member_no\r\n        ) AS net_premium,\r\n\r\n        p.transaction_status,\r\ns.resolved_status AS transaction_status_upd,\r\n\r\n        ROW_NUMBER() OVER (\r\n            PARTITION BY p.policy_no, p.member_no \r\n            ORDER BY p.create_date_src DESC, p.upd_date_src DESC, p.last_upd_date DESC\r\n        ) AS rwn\r\n\r\n    FROM cur_sales.policy_member_premium  p\r\n    JOIN log_db.status_map s\r\n        ON p.policy_no = s.policy_no \r\n       AND p.member_no = s.member_no\r\n       and p.source_application='Phoenix'\r\nand coalesce(p.deletion_status,'no') <> 'Y';\r\n\r\nCREATE INDEX IF NOT EXISTS idx_acr_rwn1 ON log_db.all_column_rwn (rwn);\r\nCREATE INDEX IF NOT EXISTS idx_acr_cont_member_concat1 ON log_db.all_column_rwn (cont_no,member_no);\r\nCREATE INDEX idx_acr_upd_date_src        ON log_db.all_column_rwn (upd_date_src);\r\nCREATE INDEX idx_acr_replication_dt      ON log_db.all_column_rwn (replicationdatetime);\r\nCREATE INDEX idx_acr_last_upd_date       ON log_db.all_column_rwn (last_upd_date);\r\n\r\n"
+  },
+  {
+   "job": "policy_member_master_phoenix/process/policy_member_master_phoenix_2.19.item",
+   "node": "tDBRow_5",
+   "reason": "expected one statement, got 2",
+   "sql": "\r\ndrop table if exists log_db.final_policy_member_master_ph;\r\ncreate table  log_db.final_policy_member_master_ph as\r\nSELECT * \r\nFROM log_db.all_column_rwn \r\nWHERE rwn = 1\r\n\r\nand (\"upd_date_src\" between '{context.last_load_date}' and '{context.incremental_end_datetime}'\r\nor \"replicationdatetime\" between '{context.last_load_date}' and '{context.incremental_end_datetime}'\r\nor \"last_upd_date\" between '{context.last_load_date}' and '{context.incremental_end_datetime}' \r\nor concat(cont_no,member_no) in (select key1 from \"{context.targetdblogschema}\".\"{context.lookup_table2}\")\r\n);\r\n\r\n"
+  },
+  {
+   "job": "policy_member_master_phoenix/process/policy_member_master_phoenix_2.19.item",
+   "node": "tDBRow_6",
+   "reason": "expected one statement, got 3",
+   "sql": "\r\ndrop table if exists log_db.status_map;\r\ndrop table if exists log_db.all_column_rwn;\r\ndrop table if exists log_db.final_policy_member_master_ph;\r\n\r\n"
+  },
+  {
+   "job": "policy_member_master_phoenix/process/policy_member_master_phoenix_2.19.item",
+   "node": "tDBRow_8",
+   "reason": "sql parse: Invalid expression / Unexpected token. Line 6, Col: 21.",
+   "sql": "\r\n\r\ndrop FOREIGN TABLE if exists log_db.final_policy_member_master_ph_FT;\r\ndrop TABLE if exists log_db.final_policy_member_master_ph;\r\n\r\nimport foreign schema log_db limit to \r\n(final_policy_member_master_ph) \r\nfrom server ods into log_db;\r\n\r\n--rename table name\r\nALTER FOREIGN TABLE IF EXISTS log_db.final_policy_member_master_ph RENAME TO final_policy_member_master_ph_FT;\r\n \r\n--dumb data into patch table \r\nselect * into log_db.final_policy_member_master_ph from log_db.final_policy_member_master_ph_FT;\r\n\r\n\r\n\r\n\r\n"
+  },
+  {
+   "job": "procedure_call_monthly_snap/process/procedure_call_monthly_snap_0.1.item",
+   "node": "tDBRow_1",
+   "reason": "postgres-only statement: CALL",
+   "sql": "CALL \"{context.targetdbmainschema}\".\"{context.prod_procedure}\"()"
+  }
+ ]
+}

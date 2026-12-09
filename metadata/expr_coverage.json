@@ -1,0 +1,824 @@
+{
+ "total": 33033,
+ "ok": 32948,
+ "pct": 99.74,
+ "reasons": [
+  {
+   "kind": "var",
+   "reason": "static Numeric.sequence in a column expression",
+   "count": 45
+  },
+  {
+   "kind": "key",
+   "reason": "method .replaceFirst() in a column expression",
+   "count": 7
+  },
+  {
+   "kind": "var",
+   "reason": "unexpected ...",
+   "count": 4
+  },
+  {
+   "kind": "col",
+   "reason": "argument must be a constant here",
+   "count": 2
+  },
+  {
+   "kind": "var",
+   "reason": "argument must be a constant here",
+   "count": 2
+  },
+  {
+   "kind": "col",
+   "reason": "new Date",
+   "count": 2
+  },
+  {
+   "kind": "var",
+   "reason": "static Mathematical.NUM in a column expression",
+   "count": 2
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name java.util.Arrays",
+   "count": 2
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.employe_name",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.employee_code",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.employee_exit_date",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.employee_joining_date",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.employee_resignation_date",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.employee_role",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.employee_status",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.direct_manager_employee_id",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.emp_branch_code",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.i_branch_name",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.logical_unit_code",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.logical_unit_name",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.sub_channel_id",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.employee_type",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.entity_id",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.insert_dt",
+   "count": 1
+  },
+  {
+   "kind": "col",
+   "reason": "unknown name row34.emp_h_level",
+   "count": 1
+  },
+  {
+   "kind": "filter",
+   "reason": "unknown name row34.employee_code",
+   "count": 1
+  },
+  {
+   "kind": "var",
+   "reason": "unknown name row9",
+   "count": 1
+  }
+ ],
+ "failures": [
+  {
+   "job": "application_product_cypher/process/application_product_cypher_0.7.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "application_product_cypher/process/application_product_cypher_0.7.item",
+   "node": "tMap_7",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "application_product_infinity/process/application_product_infinity_1.8.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "application_product_infinity/process/application_product_infinity_1.8.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "claims_preauth/process/claims_preauth_maximus_1.4.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "rep",
+   "reason": "unexpected ';'",
+   "expr": "new Date(Math.max(\r\n    row12.REPLICATIONDATETIME != null ? row12.REPLICATIONDATETIME.getTime() : 0,\r\n    Math.max(\r\n        row12.rep1 != null ? row12.rep1.getTime() : 0,\r\n        Math.max(\r\n            row12.rep2 != null ? row12.rep2.getTime() : 0,\r\n            Math.max(\r\n                row12.rep3 != null ? row12.rep3.getTime() : 0,\r\n                Math.max(\r\n                    row12.rep4 != null ? row12.rep4.getTime() : 0,\r\n                    row12.rep5 != null ? row12.rep5.getTime() : 0\r\n                )\r\n            )\r\n        )\r\n    )\r\n));"
+  },
+  {
+   "job": "claims_preauth/process/claims_preauth_maximus_1.4.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rep",
+   "reason": "unexpected ';'",
+   "expr": "new Date(Math.max(\r\n    row5.REPLICATIONDATETIME != null ? row5.REPLICATIONDATETIME.getTime() : 0,\r\n    Math.max(\r\n        row5.rep1 != null ? row5.rep1.getTime() : 0,\r\n        Math.max(\r\n            row5.rep2 != null ? row5.rep2.getTime() : 0,\r\n            Math.max(\r\n                row5.rep3 != null ? row5.rep3.getTime() : 0,\r\n                Math.max(\r\n                    row5.rep4 != null ? row5.rep4.getTime() : 0,\r\n                    row5.rep5 != null ? row5.rep5.getTime() : 0\r\n                )\r\n            )\r\n        )\r\n    )\r\n));"
+  },
+  {
+   "job": "claims_preauth/process/claims_preauth_phoenix_1.4.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rep",
+   "reason": "unexpected ';'",
+   "expr": "new Date(Math.max(\r\n    row1.REPLICATIONDATETIME != null ? row1.REPLICATIONDATETIME.getTime() : 0,\r\n    Math.max(\r\n        row1.rep1 != null ? row1.rep1.getTime() : 0,\r\n        Math.max(\r\n            row1.rep2 != null ? row1.rep2.getTime() : 0,\r\n            Math.max(\r\n                row1.rep3 != null ? row1.rep3.getTime() : 0,\r\n                row1.rep4 != null ? row1.rep4.getTime() : 0\r\n            )\r\n        )\r\n    )\r\n));"
+  },
+  {
+   "job": "claims_preauth/process/claims_preauth_phoenix_1.4.item",
+   "node": "tMap_3",
+   "kind": "var",
+   "where": "rep",
+   "reason": "unexpected ';'",
+   "expr": "new Date(Math.max(\r\n    row5.REPLICATIONDATETIME != null ? row5.REPLICATIONDATETIME.getTime() : 0,\r\n    Math.max(\r\n        row5.rep1 != null ? row5.rep1.getTime() : 0,\r\n        Math.max(\r\n            row5.rep2 != null ? row5.rep2.getTime() : 0,\r\n            Math.max(\r\n                row5.rep3 != null ? row5.rep3.getTime() : 0,\r\n                row5.rep4 != null ? row5.rep4.getTime() : 0\r\n            )\r\n        )\r\n    )\r\n));"
+  },
+  {
+   "job": "dfr_info/process/dfr_info_2.9.item",
+   "node": "tMap_4",
+   "kind": "col",
+   "where": "main.Due_Policy_Tenure",
+   "reason": "argument must be a constant here",
+   "expr": "row2.BILL_CYCLE.equals(\"Yearly\") ? 12 : \r\nrow2.BILL_CYCLE.endsWith(\"Yrs\") ? Integer.parseInt(row2.BILL_CYCLE.substring(0, row2.BILL_CYCLE.indexOf(\"Yrs\"))) * 12 : null"
+  },
+  {
+   "job": "dfr_info/process/dfr_info_2.9.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "dfr_info/process/dfr_info_2.9.item",
+   "node": "tMap_11",
+   "kind": "col",
+   "where": "copyOfmain.Due_Policy_Tenure",
+   "reason": "argument must be a constant here",
+   "expr": "row23.BILL_CYCLE.equals(\"Yearly\") ? 12 : \r\nrow23.BILL_CYCLE.endsWith(\"Yrs\") ? Integer.parseInt(row23.BILL_CYCLE.substring(0, row23.BILL_CYCLE.indexOf(\"Yrs\"))) * 12 : null"
+  },
+  {
+   "job": "dfr_offering/process/dfr_offering_0.8.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.employe_name",
+   "reason": "unknown name row34.employe_name",
+   "expr": "row34.employe_name"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.employee_code",
+   "reason": "unknown name row34.employee_code",
+   "expr": "row34.employee_code"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.employee_exit_date",
+   "reason": "unknown name row34.employee_exit_date",
+   "expr": "row34.employee_exit_date"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.employee_joining_date",
+   "reason": "unknown name row34.employee_joining_date",
+   "expr": "row34.employee_joining_date"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.employee_resignation_date",
+   "reason": "unknown name row34.employee_resignation_date",
+   "expr": "row34.employee_resignation_date"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.employee_role",
+   "reason": "unknown name row34.employee_role",
+   "expr": "row34.employee_role"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.employee_status",
+   "reason": "unknown name row34.employee_status",
+   "expr": "row34.employee_status"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.direct_manager_employee_id",
+   "reason": "unknown name row34.direct_manager_employee_id",
+   "expr": "row34.direct_manager_employee_id"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.emp_branch_code",
+   "reason": "unknown name row34.emp_branch_code",
+   "expr": "row34.emp_branch_code"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.i_branch_name",
+   "reason": "unknown name row34.i_branch_name",
+   "expr": "row34.i_branch_name"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.logical_unit_code",
+   "reason": "unknown name row34.logical_unit_code",
+   "expr": "row34.logical_unit_code"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.logical_unit_name",
+   "reason": "unknown name row34.logical_unit_name",
+   "expr": "row34.logical_unit_name"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.sub_channel_id",
+   "reason": "unknown name row34.sub_channel_id",
+   "expr": "row34.sub_channel_id"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.employee_type",
+   "reason": "unknown name row34.employee_type",
+   "expr": "row34.employee_type"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.entity_id",
+   "reason": "unknown name row34.entity_id",
+   "expr": "row34.entity_id"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.insert_dt",
+   "reason": "unknown name row34.insert_dt",
+   "expr": "row34.insert_dt"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "col",
+   "where": "out9.emp_h_level",
+   "reason": "unknown name row34.emp_h_level",
+   "expr": "row34.emp_h_level"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_9",
+   "kind": "filter",
+   "where": "out9",
+   "reason": "unknown name row34.employee_code",
+   "expr": "row34.employee_code !=null"
+  },
+  {
+   "job": "employee__master_3/process/genius_master_ods_0.4.item",
+   "node": "tMap_17",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "employee_hierarchy/process/employee_hierarchy_1.0.item",
+   "node": "tMap_2",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "employee_hierarchy/process/employee_hierarchy_1.0.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "employee_master_1/process/employee_master_ods_0.4.item",
+   "node": "tMap_2",
+   "kind": "var",
+   "where": "var1",
+   "reason": "argument must be a constant here",
+   "expr": "Relational.ISNULL(row1.Base_Location_Code )?null:StringHandling.INDEX(row1.Base_Location_Code ,\"-\")==-1?StringHandling.TRIM(row1.Base_Location_Code):StringHandling.LEFT(row1.Base_Location_Code,StringHandling.INDEX(row1.Base_Location_Code ,\"-\") )"
+  },
+  {
+   "job": "employee_master_1/process/employee_master_ods_0.4.item",
+   "node": "tMap_2",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "employee_master_1/process/employee_master_ods_0.4.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "var1",
+   "reason": "argument must be a constant here",
+   "expr": "Relational.ISNULL(row9.Base_Location_Code )?null:StringHandling.INDEX(row9.Base_Location_Code ,\"-\")==-1?StringHandling.TRIM(row9.Base_Location_Code):StringHandling.LEFT(row9.Base_Location_Code,StringHandling.INDEX(row9.Base_Location_Code ,\"-\") )"
+  },
+  {
+   "job": "employee_master_1/process/employee_master_ods_0.4.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "direct_mang_flg",
+   "reason": "unknown name row9",
+   "expr": "row9.equals(\"MD & CEO\")?true:Relational.ISNULL(row9.Direct_Manager_Employee_Id)?false:true"
+  },
+  {
+   "job": "employee_master_1/process/employee_master_ods_0.4.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "employee_master_2/process/ado_master_ods_0.3.item",
+   "node": "tMap_8",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "employee_master_2/process/ado_master_ods_0.3.item",
+   "node": "tMap_14",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "employee_master_2/process/ado_master_stg_0.4.item",
+   "node": "tMap_3",
+   "kind": "col",
+   "where": "copyOfout2.DOJ",
+   "reason": "new Date",
+   "expr": "row9.DOJ != null && !row9.DOJ.isEmpty() && StringHandling.LEN(StringHandling.TRIM(row9.DOJ)) > 8 ?\r\n\t\t\t\t\t    (\r\n\t\t\t\t\t        StringHandling.TRIM(row9.DOJ).matches(\"\\\\d{5}\") ?\r\n\t\t\t\t\t            TalendDate.parseDate(\"yyyy-MM-dd\",\r\n\t\t\t\t\t                TalendDate.formatDate(\"yyyy-MM-dd\",\r\n\t\t\t\t\t                    new java.util.Date((long)(Integer.parseInt(StringHandling.TRIM(row9.DOJ)) - 25569) * 86400 * 1000))) :\r\n\t\t\t\t\t        StringHandling.TRIM(row9.DOJ).matches(\"\\\\d{1,2}-[A-Za-z]{3}-\\\\d{4}\") ?\r\n\t\t\t\t\t            TalendDate.parseDate(\"dd-MMM-yyyy\", StringHandling.TRIM(row9.DOJ)) :\r\n\t\t\t\t\t        StringHandling.TRIM(row9.DOJ).matches(\"\\\\d{1,2}-[A-Za-z]{3}-\\\\d{2}\") ?\r\n\t\t\t\t\t            TalendDate.parseDate(\"dd-MMM-yy\", StringHandling.TRIM(row9.DOJ)) :\r\n\t\t\t\t\t        StringHandling.TRIM(row9.DOJ).matches(\"\\\\d{1,2}/\\\\d{1,2}/\\\\d{4}\") ?\r\n\t\t\t\t\t            TalendDate.parseDate(\"M/d/yyyy\", StringHandling.TRIM(row9.DOJ)) :\r\n\t\t\t\t\t        StringHandling.TRIM(row9.DOJ).matches(\"[A-Za-z]{3}\\\\s[A-Za-z]{3}\\\\s\\\\d{1,2}\\\\s\\\\d{2}:\\\\d{2}:\\\\d{2}\\\\s[A-Z]{3}\\\\s\\\\d{4}\") ?\r\n\t\t\t\t\t            TalendDate.parseDate(\"EEE MMM dd HH:mm:ss zzz yyyy\", StringHandling.TRIM(row9.DOJ)) :\r\n\t\t\t\t\t        null\r\n\t\t\t\t\t    )\r\n\t\t\t\t\t    : null"
+  },
+  {
+   "job": "employee_master_2/process/ado_master_stg_0.4.item",
+   "node": "tMap_3",
+   "kind": "col",
+   "where": "copyOfout2.LWD",
+   "reason": "new Date",
+   "expr": "row9.LWD != null && !row9.LWD.isEmpty() && StringHandling.LEN(StringHandling.TRIM(row9.LWD)) > 8 ?\r\n\t\t\t\t\t\t(\r\n\t\t\t\t\t\t    StringHandling.TRIM(row9.LWD).matches(\"\\\\d{5}\") ? \r\n\t\t\t\t\t\t        TalendDate.parseDate(\"yyyy-MM-dd\", \r\n\t\t\t\t\t\t            TalendDate.formatDate(\"yyyy-MM-dd\",\r\n\t\t\t\t\t\t                new java.util.Date((long)(Integer.parseInt(StringHandling.TRIM(row9.LWD)) - 25569) * 86400 * 1000))) :\r\n\t\t\t\t\t\t    StringHandling.TRIM(row9.LWD).matches(\"\\\\d{1,2}-[A-Za-z]{3}-\\\\d{4}\") ?\r\n\t\t\t\t\t\t        TalendDate.parseDate(\"dd-MMM-yyyy\", StringHandling.TRIM(row9.LWD)) :\r\n\t\t\t\t\t\t    StringHandling.TRIM(row9.LWD).matches(\"\\\\d{1,2}-[A-Za-z]{3}-\\\\d{2}\") ?\r\n\t\t\t\t\t\t        TalendDate.parseDate(\"dd-MMM-yy\", StringHandling.TRIM(row9.LWD)) :\r\n\t\t\t\t\t\t    StringHandling.TRIM(row9.LWD).matches(\"\\\\d{1,2}/\\\\d{1,2}/\\\\d{4}\") ?\r\n\t\t\t\t\t\t        TalendDate.parseDate(\"M/d/yyyy\", StringHandling.TRIM(row9.LWD)) :\r\n\t\t\t\t\t\t    null\r\n\t\t\t\t\t\t)\r\n\t\t\t\t\t\t: null"
+  },
+  {
+   "job": "entity_bank_master_cypher/process/entity_bank_master_cypher_0.1.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "Var.identifier==false?Numeric.sequence(\"s1\",context.max_rejection_id+1,1) :0"
+  },
+  {
+   "job": "entity_bank_master_cypher/process/entity_bank_master_cypher_0.1.item",
+   "node": "tMap_3",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "Var.identifier==false?Numeric.sequence(\"s1\",context.max_rejection_id+1,1) :0"
+  },
+  {
+   "job": "entity_bank_master_infinity/process/entity_bank_master_infinity_0.8.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "entity_bank_master_infinity/process/entity_bank_master_infinity_0.8.item",
+   "node": "tMap_3",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "entity_kyc/process/entity_kyc_2.7.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "aadhar_no_numeric_Flg",
+   "reason": "static Mathematical.NUM in a column expression",
+   "expr": "Relational.ISNULL(row1.AADHAR_NO)?true:(Mathematical.NUM(row1.AADHAR_NO)==1?true:false \r\n)"
+  },
+  {
+   "job": "entity_kyc/process/entity_kyc_2.7.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false || Var.identifier2==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "entity_kyc/process/entity_kyc_2.7.item",
+   "node": "tMap_4",
+   "kind": "var",
+   "where": "aadhar_no_numeric_Flg",
+   "reason": "static Mathematical.NUM in a column expression",
+   "expr": "Relational.ISNULL(row5.AADHAR_NO)?true:(Mathematical.NUM(row5.AADHAR_NO)==1?true:false \r\n)"
+  },
+  {
+   "job": "entity_kyc/process/entity_kyc_2.7.item",
+   "node": "tMap_4",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false || Var.identifier2==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "external_employee_hierarchy/process/external_emp_hierarchy_ods_0.2.item",
+   "node": "tMap_4",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==true)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "fact_agent_activity/process/fact_agent_activity_0.3.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "main_policy_master_maximus_global/process/main_policy_master_maximus_global_0.28.item",
+   "node": "tMap_1",
+   "kind": "key",
+   "where": "channel_master_f.sub_channel_id",
+   "reason": "method .replaceFirst() in a column expression",
+   "expr": "//(!Relational.ISNULL(excel.sub_channel_id) && !\"\".equals(excel.sub_channel_id)) ? (excel.sub_channel_id.matches(\"^0+\\\\d+$\") ? excel.sub_channel_id.replaceFirst(\"^0+\", \"\") : excel.sub_channel_id)\r\n//:(row1.AGT_BRK_CHANNEL != null ||row1.AGT_BRK_CHANNEL.trim() !=\"\")?  ( row1.AGT_BRK_CHANNEL.matches(\"^0+\\\\d+$\") ? row1.AGT_BRK_CHANNEL.replaceFirst(\"^0+\", \"\") : row1.AGT_BRK_CHANNEL)\r\n//:(!Relational.ISNULL(employee_master_f.sub_channel_id) && !\"\".equals(employee_master_f.sub_channel_id))? (employee_master_f.sub_channel_id.matches(\"^0+\\\\d+$\") ? employee_master_f.sub_channel_id.replaceFirst(\"^0+\", \"\") : employee_master_f.sub_channel_id )\r\n//:null \n\n/*(!Relational.ISNULL(excel.sub_channel_id) && !\"\".equals(excel.sub_channel_id)) ?excel.sub_channel_id\n:(!Relational.ISNULL(row1.AGT_BRK_CHANNEL) && !\"\".equals(row1.AGT_BRK_CHANNEL)) ?row1.AGT_BRK_CHANNEL\n:(!Relational.ISNULL(employee_master_f.sub_channel_id) && !\"\".equals(employee_master_f.sub_channel_id)) ?employee_master_f.sub_channel_id:null*/\n\n\n\n(!Relational.ISNULL(excel.sub_channel_id) && !\"\".equals(excel.sub_channel_id)) ? (excel.sub_channel_id.matches(\"^0+\\\\d+$\") ? excel.sub_channel_id.replaceFirst(\"^0+\", \"\") : excel.sub_channel_id)\n:((row1.AGT_BRK_CHANNEL != null && row1.AGT_BRK_CHANNEL.trim().length() !=0) &&  \n(Relational.ISNULL(row2.agent_supervisor) || \"\".equals(row2.agent_supervisor)))\n?(row1.AGT_BRK_CHANNEL.matches(\"^0+\\\\d+$\") ? row1.AGT_BRK_CHANNEL.replaceFirst(\"^0+\", \"\") : row1.AGT_BRK_CHANNEL)\n:(!Relational.ISNULL(employee_master_f.sub_channel_id) && !\"\".equals(employee_master_f.sub_channel_id))? (employee_master_f.sub_channel_id.matches(\"^0+\\\\d+$\") ? employee_master_f.sub_channel_id.replaceFirst(\"^0+\", \"\") :  employee_master_f.sub_channel_id) :null"
+  },
+  {
+   "job": "main_policy_master_maximus_global/process/main_policy_master_maximus_global_0.28.item",
+   "node": "tMap_1",
+   "kind": "key",
+   "where": "row27.sub_channel_id",
+   "reason": "method .replaceFirst() in a column expression",
+   "expr": "(row1.AGT_BRK_CHANNEL != null && row1.AGT_BRK_CHANNEL.trim().length() !=0) ?( row1.AGT_BRK_CHANNEL.matches(\"^0+\\\\d+$\") ? row1.AGT_BRK_CHANNEL.replaceFirst(\"^0+\", \"\") : row1.AGT_BRK_CHANNEL) : row1.AGT_BRK_CHANNEL"
+  },
+  {
+   "job": "main_policy_master_maximus_global/process/main_policy_master_maximus_global_0.28.item",
+   "node": "tMap_3",
+   "kind": "key",
+   "where": "row17.sub_channel_id",
+   "reason": "method .replaceFirst() in a column expression",
+   "expr": "/*(!Relational.ISNULL(row21.sub_channel_id) && !\"\".equals(row21.sub_channel_id)) ?row21.sub_channel_id\r\n:(!Relational.ISNULL(row8.AGT_BRK_CHANNEL) && !\"\".equals(row8.AGT_BRK_CHANNEL)) ?row8.AGT_BRK_CHANNEL\r\n:(!Relational.ISNULL(row20.sub_channel_id) && !\"\".equals(row20.sub_channel_id)) ?row20.sub_channel_id:null */\n\n\n(!Relational.ISNULL(row21.sub_channel_id) && !\"\".equals(row21.sub_channel_id)) ? (row21.sub_channel_id.matches(\"^0+\\\\d+$\") ? row21.sub_channel_id.replaceFirst(\"^0+\", \"\") : row21.sub_channel_id)\n:((row8.AGT_BRK_CHANNEL != null && row8.AGT_BRK_CHANNEL.trim().length() !=0) &&  \n(Relational.ISNULL(row13.agent_supervisor) || \"\".equals(row13.agent_supervisor)))\n?(row8.AGT_BRK_CHANNEL.matches(\"^0+\\\\d+$\") ? row8.AGT_BRK_CHANNEL.replaceFirst(\"^0+\", \"\") : row8.AGT_BRK_CHANNEL)\n:(!Relational.ISNULL(row20.sub_channel_id) && !\"\".equals(row20.sub_channel_id))? (row20.sub_channel_id.matches(\"^0+\\\\d+$\") ? row20.sub_channel_id.replaceFirst(\"^0+\", \"\") : row20.sub_channel_id): null"
+  },
+  {
+   "job": "main_policy_master_maximus_global/process/main_policy_master_maximus_global_0.28.item",
+   "node": "tMap_3",
+   "kind": "key",
+   "where": "row28.sub_channel_id",
+   "reason": "method .replaceFirst() in a column expression",
+   "expr": "(row8.AGT_BRK_CHANNEL != null && row8.AGT_BRK_CHANNEL.trim().length() !=0) ?( row8.AGT_BRK_CHANNEL.matches(\"^0+\\\\d+$\") ? row8.AGT_BRK_CHANNEL.replaceFirst(\"^0+\", \"\") : row8.AGT_BRK_CHANNEL) : row8.AGT_BRK_CHANNEL"
+  },
+  {
+   "job": "main_policy_master_phoenix_global/process/main_policy_master_phoenix_global_0.27.item",
+   "node": "tMap_1",
+   "kind": "key",
+   "where": "channel_master_f.sub_channel_id",
+   "reason": "method .replaceFirst() in a column expression",
+   "expr": "/*(!Relational.ISNULL(excel.sub_channel_id) && !\"\".equals(excel.sub_channel_id)) ? (excel.sub_channel_id.matches(\"^0+\\\\d+$\") ? excel.sub_channel_id.replaceFirst(\"^0+\", \"\") : excel.sub_channel_id)\r\n:(row2.AGT_BRK_CHANNEL != null ||row2.AGT_BRK_CHANNEL.trim() !=\"\")?  ( row2.AGT_BRK_CHANNEL.matches(\"^0+\\\\d+$\") ? row2.AGT_BRK_CHANNEL.replaceFirst(\"^0+\", \"\") : row2.AGT_BRK_CHANNEL)\r\n:(!Relational.ISNULL(employee_master_f.sub_channel_id) && !\"\".equals(employee_master_f.sub_channel_id))? (employee_master_f.sub_channel_id.matches(\"^0+\\\\d+$\") ? employee_master_f.sub_channel_id.replaceFirst(\"^0+\", \"\") : employee_master_f.sub_channel_id )\r\n:null*/ \n\n\n\n(!Relational.ISNULL(excel.sub_channel_id) && !\"\".equals(excel.sub_channel_id)) ? (excel.sub_channel_id.matches(\"^0+\\\\d+$\") ? excel.sub_channel_id.replaceFirst(\"^0+\", \"\") : excel.sub_channel_id)\n:((row2.AGT_BRK_CHANNEL != null && row2.AGT_BRK_CHANNEL.trim().length() !=0) &&  \n(Relational.ISNULL(row8.agent_supervisor) || \"\".equals(row8.agent_supervisor)))\n?(row2.AGT_BRK_CHANNEL.matches(\"^0+\\\\d+$\") ? row2.AGT_BRK_CHANNEL.replaceFirst(\"^0+\", \"\") : row2.AGT_BRK_CHANNEL)\n:(!Relational.ISNULL(employee_master_f.sub_channel_id) && !\"\".equals(employee_master_f.sub_channel_id))? (employee_master_f.sub_channel_id.matches(\"^0+\\\\d+$\") ? employee_master_f.sub_channel_id.replaceFirst(\"^0+\", \"\") :  employee_master_f.sub_channel_id) :null"
+  },
+  {
+   "job": "main_policy_master_phoenix_global/process/main_policy_master_phoenix_global_0.27.item",
+   "node": "tMap_3",
+   "kind": "key",
+   "where": "row11.sub_channel_id",
+   "reason": "method .replaceFirst() in a column expression",
+   "expr": "/*(!Relational.ISNULL(row19.sub_channel_id) && !\"\".equals(row19.sub_channel_id)) ? (row19.sub_channel_id.matches(\"^0+\\\\d+$\") ? row19.sub_channel_id.replaceFirst(\"^0+\", \"\") : row19.sub_channel_id)\r\n:(row1.AGT_BRK_CHANNEL != null ||row1.AGT_BRK_CHANNEL.trim() !=\"\")?  ( row1.AGT_BRK_CHANNEL.matches(\"^0+\\\\d+$\") ? row1.AGT_BRK_CHANNEL.replaceFirst(\"^0+\", \"\") : row1.AGT_BRK_CHANNEL)\r\n:(!Relational.ISNULL(row17.sub_channel_id) && !\"\".equals(row17.sub_channel_id))? (row17.sub_channel_id.matches(\"^0+\\\\d+$\") ? row17.sub_channel_id.replaceFirst(\"^0+\", \"\") : row17.sub_channel_id )\r\n:null */\n(!Relational.ISNULL(row19.sub_channel_id) && !\"\".equals(row19.sub_channel_id)) ? (row19.sub_channel_id.matches(\"^0+\\\\d+$\") ? row19.sub_channel_id.replaceFirst(\"^0+\", \"\") : row19.sub_channel_id)\n:((row1.AGT_BRK_CHANNEL != null && row1.AGT_BRK_CHANNEL.trim().length() !=0) &&  \n(Relational.ISNULL(row15.agent_supervisor) || \"\".equals(row15.agent_supervisor)))\n?(row1.AGT_BRK_CHANNEL.matches(\"^0+\\\\d+$\") ? row1.AGT_BRK_CHANNEL.replaceFirst(\"^0+\", \"\") : row1.AGT_BRK_CHANNEL)\n:(!Relational.ISNULL(row17.sub_channel_id) && !\"\".equals(row17.sub_channel_id))? (row17.sub_channel_id.matches(\"^0+\\\\d+$\") ? row17.sub_channel_id.replaceFirst(\"^0+\", \"\") :  row17.sub_channel_id) :null"
+  },
+  {
+   "job": "main_policy_master_phoenix_global/process/main_policy_master_phoenix_global_0.27.item",
+   "node": "tMap_3",
+   "kind": "key",
+   "where": "row27.sub_channel_id",
+   "reason": "method .replaceFirst() in a column expression",
+   "expr": "(row1.AGT_BRK_CHANNEL != null && row1.AGT_BRK_CHANNEL.trim().length() !=0) ?( row1.AGT_BRK_CHANNEL.matches(\"^0+\\\\d+$\") ? row1.AGT_BRK_CHANNEL.replaceFirst(\"^0+\", \"\") : row1.AGT_BRK_CHANNEL) : row1.AGT_BRK_CHANNEL"
+  },
+  {
+   "job": "MASTER_LEAD_ASSIGNMENT/process/MASTER_LEAD_ASSIGNMENT_1.2.item",
+   "node": "tMap_2",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "MASTER_LEAD_ASSIGNMENT/process/MASTER_LEAD_ASSIGNMENT_1.2.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "member_benefit_premium2/process/member_benefit_premium2_1.8.item",
+   "node": "tMap_2",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "member_benefit_premium2/process/member_benefit_premium2_1.8.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_benefit_premium/process/policy_benefit_premium_1.8.item",
+   "node": "tMap_2",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_benefit_premium/process/policy_benefit_premium_1.8.item",
+   "node": "tMap_4",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_issuance_analysis/process/policy_issuance_analysis_0.18.item",
+   "node": "tMap_3",
+   "kind": "col",
+   "where": "copyOfout1.kyc_touch_value",
+   "reason": "unknown name java.util.Arrays",
+   "expr": "Var.var1.equals(\"YES\") ?((StringHandling.UPCASE(StringHandling.TRIM(row15.agent_code)).equals(\"BNK0090001\")) ? 0 :\r\n(StringHandling.UPCASE(StringHandling.TRIM(row15.agent_code)).equals(\"BNK0030001\")) ? 1 :(StringHandling.UPCASE(StringHandling.TRIM(row15.agent_code)).equals(\"BNK0040001\") && row15.net_premium.compareTo(BigDecimal.valueOf(16949)) >= 0) ? 1 :\r\n(StringHandling.UPCASE(StringHandling.TRIM(row15.sub_channel_name)).equals(\"ACE\") &&\r\njava.util.Arrays.asList(\"LUCKNOW\", \"ALLAHABAD\").contains(\r\nStringHandling.UPCASE(StringHandling.TRIM(row15.i_branch_name != null ? row15.branch_location : row15.i_branch_name )))) ? 1 :0): 0"
+  },
+  {
+   "job": "policy_issuance_analysis/process/policy_issuance_analysis_0.18.item",
+   "node": "tMap_2",
+   "kind": "col",
+   "where": "copyOfcopyOfout1.kyc_touch_value",
+   "reason": "unknown name java.util.Arrays",
+   "expr": "Var.var1.equals(\"YES\") ?((StringHandling.UPCASE(StringHandling.TRIM(row11.agent_code)).equals(\"BNK0090001\")) ? 0 :\r\n(StringHandling.UPCASE(StringHandling.TRIM(row11.agent_code)).equals(\"BNK0030001\")) ? 1 :(StringHandling.UPCASE(StringHandling.TRIM(row11.agent_code)).equals(\"BNK0040001\") && row11.net_premium.compareTo(BigDecimal.valueOf(16949)) >= 0) ? 1 :\r\n(StringHandling.UPCASE(StringHandling.TRIM(row11.sub_channel_name)).equals(\"ACE\") &&\r\njava.util.Arrays.asList(\"LUCKNOW\", \"ALLAHABAD\").contains(\r\nStringHandling.UPCASE(StringHandling.TRIM(row11.i_branch_name != null ? row11.branch_location : row11.i_branch_name )))) ? 1 :0): 0"
+  },
+  {
+   "job": "policy_member_master_phoenix/process/policy_member_master_phoenix_2.19.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_premium/process/policy_premium_maximus_1.3.item",
+   "node": "tMap_2",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_premium/process/policy_premium_maximus_1.3.item",
+   "node": "tMap_11",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_premium/process/policy_premium_phoenix_1.4.item",
+   "node": "tMap_2",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_premium/process/policy_premium_phoenix_1.4.item",
+   "node": "tMap_11",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_premium_bf_txn/process/policy_premium_bf_txn_maximus_1.5.item",
+   "node": "tMap_2",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_premium_bf_txn/process/policy_premium_bf_txn_maximus_1.5.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_premium_bf_txn/process/policy_premium_bf_txn_phoenix_1.6.item",
+   "node": "tMap_2",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_premium_bf_txn/process/policy_premium_bf_txn_phoenix_1.6.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_product/process/policy_product_maximus_1.8.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_product/process/policy_product_maximus_1.8.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_product/process/policy_product_phoenix_1.9.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "policy_product/process/policy_product_phoenix_1.9.item",
+   "node": "tMap_7",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "portability_member/process/portability_member_0.5.item",
+   "node": "tMap_1",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "portability_member/process/portability_member_0.5.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "preauth_details/process/preauth_details_maximus_0.4.item",
+   "node": "tMap_2",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  },
+  {
+   "job": "preauth_details/process/preauth_details_maximus_0.4.item",
+   "node": "tMap_5",
+   "kind": "var",
+   "where": "rejection_id",
+   "reason": "static Numeric.sequence in a column expression",
+   "expr": "(Var.identifier==false)? Numeric.sequence(\"s1\",context.max_rejection_id+1,1):0"
+  }
+ ]
+}

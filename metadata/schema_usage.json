@@ -1,0 +1,184 @@
+[
+ {
+  "pg_schema": "ohi_policy",
+  "table_refs": 1395,
+  "uc_catalog": "nivabupa_{env}_ohi_policy_catalog",
+  "uc_schema": "nivabupa_ohi_policy_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "log_db",
+  "table_refs": 715,
+  "uc_catalog": "nivabupa_{env}_audit_catalog",
+  "uc_schema": "nivabupa_audit_curated",
+  "rule": "interim P2"
+ },
+ {
+  "pg_schema": "infinity",
+  "table_refs": 463,
+  "uc_catalog": "nivabupa_{env}_infinity_catalog",
+  "uc_schema": "nivabupa_infinity_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "maximus",
+  "table_refs": 379,
+  "uc_catalog": "nivabupa_{env}_maximus_catalog",
+  "uc_schema": "nivabupa_maximus_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "cur_sales",
+  "table_refs": 333,
+  "uc_catalog": "nivabupa_{env}_sales_catalog",
+  "uc_schema": "nivabupa_sales_curated",
+  "rule": "interim P1: ODS curated"
+ },
+ {
+  "pg_schema": "phoenix",
+  "table_refs": 219,
+  "uc_catalog": "nivabupa_{env}_phoenix_catalog",
+  "uc_schema": "nivabupa_phoenix_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "cur_mdm_master",
+  "table_refs": 191,
+  "uc_catalog": "nivabupa_{env}_mdm_master_catalog",
+  "uc_schema": "nivabupa_mdm_master_curated",
+  "rule": "interim P1: ODS curated"
+ },
+ {
+  "pg_schema": "godseye",
+  "table_refs": 103,
+  "uc_catalog": "nivabupa_{env}_godseye_catalog",
+  "uc_schema": "nivabupa_godseye_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "file_staging",
+  "table_refs": 69,
+  "uc_catalog": "nivabupa_{env}_staging_catalog",
+  "uc_schema": "nivabupa_file_staging_staged",
+  "rule": "interim P1: staging"
+ },
+ {
+  "pg_schema": "cur_claims",
+  "table_refs": 53,
+  "uc_catalog": "nivabupa_{env}_claims_catalog",
+  "uc_schema": "nivabupa_claims_curated",
+  "rule": "interim P1: ODS curated"
+ },
+ {
+  "pg_schema": "otc",
+  "table_refs": 52,
+  "uc_catalog": "nivabupa_{env}_otc_catalog",
+  "uc_schema": "nivabupa_otc_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "uno",
+  "table_refs": 50,
+  "uc_catalog": "nivabupa_{env}_uno_catalog",
+  "uc_schema": "nivabupa_uno_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "ohi_claim",
+  "table_refs": 50,
+  "uc_catalog": "nivabupa_{env}_ohi_claim_catalog",
+  "uc_schema": "nivabupa_ohi_claim_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "public",
+  "table_refs": 36,
+  "uc_catalog": "nivabupa_{env}_public_catalog",
+  "uc_schema": "nivabupa_public_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "beacon",
+  "table_refs": 32,
+  "uc_catalog": "nivabupa_{env}_beacon_catalog",
+  "uc_schema": "nivabupa_beacon_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "cur_finance",
+  "table_refs": 24,
+  "uc_catalog": "nivabupa_{env}_finance_catalog",
+  "uc_schema": "nivabupa_finance_curated",
+  "rule": "interim P1: ODS curated"
+ },
+ {
+  "pg_schema": "hums",
+  "table_refs": 24,
+  "uc_catalog": "nivabupa_{env}_hums_catalog",
+  "uc_schema": "nivabupa_hums_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "cur_ohi",
+  "table_refs": 18,
+  "uc_catalog": "nivabupa_{env}_ohi_catalog",
+  "uc_schema": "nivabupa_ohi_curated",
+  "rule": "interim P1: ODS curated"
+ },
+ {
+  "pg_schema": "wdms",
+  "table_refs": 17,
+  "uc_catalog": "nivabupa_{env}_wdms_catalog",
+  "uc_schema": "nivabupa_wdms_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "cur_operations",
+  "table_refs": 16,
+  "uc_catalog": "nivabupa_{env}_operations_catalog",
+  "uc_schema": "nivabupa_operations_curated",
+  "rule": "interim P1: ODS curated"
+ },
+ {
+  "pg_schema": "cypher",
+  "table_refs": 15,
+  "uc_catalog": "nivabupa_{env}_cypher_catalog",
+  "uc_schema": "nivabupa_cypher_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "libra",
+  "table_refs": 10,
+  "uc_catalog": "nivabupa_{env}_libra_catalog",
+  "uc_schema": "nivabupa_libra_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "cur_presales",
+  "table_refs": 9,
+  "uc_catalog": "nivabupa_{env}_presales_catalog",
+  "uc_schema": "nivabupa_presales_curated",
+  "rule": "interim P1: ODS curated"
+ },
+ {
+  "pg_schema": "cur_aml",
+  "table_refs": 6,
+  "uc_catalog": "nivabupa_{env}_aml_catalog",
+  "uc_schema": "nivabupa_aml_curated",
+  "rule": "interim P1: ODS curated"
+ },
+ {
+  "pg_schema": "dwh_sales",
+  "table_refs": 5,
+  "uc_catalog": "nivabupa_{env}_dwh_sales_catalog",
+  "uc_schema": "nivabupa_dwh_sales_raw",
+  "rule": "interim P1: source system (raw)"
+ },
+ {
+  "pg_schema": "ctp",
+  "table_refs": 5,
+  "uc_catalog": "nivabupa_{env}_ctp_catalog",
+  "uc_schema": "nivabupa_ctp_raw",
+  "rule": "interim P1: source system (raw)"
+ }
+]
