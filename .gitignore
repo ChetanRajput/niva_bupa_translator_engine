@@ -26,3 +26,7 @@ build/
 
 # Local Spark env (conda-forge): conda create -p .conda --override-channels -c conda-forge python=3.11 openjdk=17 pyspark=3.5.3 delta-spark=3.2.1 sqlglot=30.30.0 pytest
 .conda/
+
+# Java 11 + PostgreSQL for headless Talend builds and side-by-side runs (tools/talend_headless):
+# conda create -p .conda_talend --override-channels -c conda-forge openjdk=11 postgresql=16
+.conda_talend/

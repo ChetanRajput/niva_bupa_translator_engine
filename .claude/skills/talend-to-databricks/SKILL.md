@@ -80,3 +80,17 @@ Living skill: update the **Decisions** and **Learned rules** sections whenever a
 - tWriteJSONField (repo shape: root + single-value branches + one loop element, grouped) → `write_json_field`: one value → JSON scalar, several → array; typing unverified.
 - Time zone (D8, keep IST): notebooks call `set_job_timezone()` (IST, decision D8); tests run with session time zone Asia/Kolkata.
 - Write fix scripts with the Write/Edit tools, not bash heredocs (escapes like `\b`, `\n`, `\$` get mangled).
+- **Reads take Talend's schema types** (`talend_schema` after every DB read). Talend's JDBC read converts each
+  column to its schema type; a source date column read into a String field must arrive as text.
+- **Writes cast to the target table's types** (`write_delta` → `_align_to_table`), as Postgres does for Talend's
+  inserts. Delta otherwise rejects a different decimal precision or scale.
+- **tRunJob passes run-id lineage.** The child gets its own pid, rootPid = the root's, fatherPid = the parent's
+  (`child_job_args`, read by `run_ids`).
+- **Verify a job against real Talend with the side-by-side harness**, before calling it done
+  (`tools/talend_headless/README.md`):
+  - build it headless;
+  - generate source rows from its SQL (`synth.py`);
+  - run both sides;
+  - compare every output table.
+
+  Talend runs only against dummies: local Postgres, the dummy SMTP server, and the network guard.

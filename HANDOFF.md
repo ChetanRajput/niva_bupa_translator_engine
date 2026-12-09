@@ -12,7 +12,7 @@ Last updated: 2026-12-09 (evening), by: Claude (Opus 5.5) with Chetan
 - Converter coverage: tMap expressions 99.74% (`tools/inventory/expr_coverage.py`), Postgres queries 94.7% (`tools/inventory/sql_coverage.py`).
 - **Tests: 14 passing on local Spark + Delta** (`conda run -p .conda python -m pytest tests -q -p no:cacheprovider`, about 5 min). 12 unit tests for common_functions (incl. write_json_field, hash store). 2 end-to-end tests run the generated reference job `claims_deduction_reason_master_maximus` on fake Delta tables: full load → incremental MERGE via watermark, and the failure path (error_logs + failed control row + mail).
 - Bugs those tests found and fixed: UDF not importable on executors; MERGE insert required every target column; `null` in generated code; UTC vs IST (decided D8: keep IST).
-- **Golden jobs chosen (5): see `golden/README.md`** (also Golden=Yes in the Assignment sheet). All 5 have end-to-end tests (`tests/test_reference_job.py`, `tests/test_golden_jobs.py`, harness `tests/golden_harness.py`). Golden jobs verified against real Talend output: 0 (the end-to-end tests check behaviour, not equality with Talend).
+- **Golden jobs chosen (5): see `golden/README.md`** (also Golden=Yes in the Assignment sheet). All 5 have end-to-end tests (`tests/test_reference_job.py`, `tests/test_golden_jobs.py`, harness `tests/golden_harness.py`). Golden jobs verified against real Talend output: **5 of 5** (synthetic data generated from each job's SQL; see tools/talend_headless/README.md) (the end-to-end tests check behaviour, not equality with Talend).
 
 ## How to run
 
@@ -31,7 +31,7 @@ The user's conda env `translator` (miniconda3/envs/translator) has Python 3.15 a
 
 1. Check `gemini/TASK.md` (TASK-002 Java snippet catalogue). On DONE: check that Gemini's `normalize_java` agrees with `translator/ids.py` on all snippets (they share a contract), then log it.
 2. Writers added 2026-12-09: tWriteJSONField, tLoop, tFlowToIterate (iterate loops in emit_body), tFilterRow, tUnite, tAggregateRow, tSortRow, tHashInput/Output, tRowGenerator, BulkExec, tParallelize (sequential). Their generated code has not run end to end yet (only helpers are tested); cover it through golden jobs. tWriteJSONField JSON typing / null quoting is unverified against Talend output.
-3. Compare the 5 golden jobs with real Talend output on the same sample data (row counts + per-column checksums, README §5): needs sample data and a Talend run from Chetan's side.
+3. Compare the 5 golden jobs with real Talend output on the same sample data (row counts + per-column checksums, README §5). Talend side is automated (`tools/talend_headless/`, see its README): headless builds of all 5 golden jobs, local Postgres 127.0.0.1:54329, dummy SMTP, JVM network guard (non-local connects/DNS refused). **All 5 golden jobs match real Talend** (`tests/test_side_by_side.py`, `tests/test_side_by_side_golden.py`; source data generated from each job's SQL by `tools/talend_headless/synth.py`). Fixes found: Talend read types (`talend_schema`), write casts to target types (`write_delta`), child run-id lineage (`child_job_args`). Next: run the side-by-side on more jobs (per wave), starting with Wave 0.
 4. Spark parse check: `conda run -p .conda python tools/inventory/spark_parse_check.py`. All 1,776 converted queries currently parse; re-run after any SQL rule change.
 
 ## Decisions made (do not reopen without a reason)

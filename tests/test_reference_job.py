@@ -48,6 +48,11 @@ def create_tables(spark, job):
 
 @pytest.fixture
 def prepared(spark, cf, local_uc):
+    return prepare(spark)
+
+
+def prepare(spark):
+    """Delta tables for the job (outputs + source CL_REJ_CODE with 5 rows). Also used by test_side_by_side."""
     from translator.model import load_job
 
     job = load_job(JOB)

@@ -6,5 +6,7 @@
   "common_artifacts": "../translated_databricks_artifacts/common_artifacts",
   "inventory_xlsx": "../Talend_Jobs_Inventory_v2.xlsx",
   "metadata": "metadata",
-  "gemini_channel": "gemini"
+  "gemini_channel": "gemini",
+  "talend_studio": "C:/Users/ChetanAjapsingRajput/OneDrive - GANIT BUSINESS SOLUTIONS PRIVATE LIMITED/Documents/TOS_DI-20211109_1610-V8.0.1",
+  "talend_java_env": ".conda_talend"
 }

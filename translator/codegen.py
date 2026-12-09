@@ -171,6 +171,8 @@ def w_db_input(g, name, node):
             return g.stub_lines(tid, "sql", name, str(exc), q["template"])
     target = df(outs[0]["name"]) if outs else "_unused"
     lines.append("%s = read_sql(%s).toDF(*%s)  # Talend maps result columns by position" % (target, sql_code, py(cols)))
+    # ...and reads each one into its schema type (e.g. a date column into a String field)
+    lines.append("%s = talend_schema(%s, %s)" % (target, target, py([(c["name"], c["type"]) for c in g.schema(name)])))
     for o in outs[1:]:
         lines.append("%s = %s" % (df(o["name"]), target))
     if "%s_NB_LINE" % name in g.gm_keys:

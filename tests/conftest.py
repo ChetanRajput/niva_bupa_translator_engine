@@ -43,6 +43,7 @@ def cf(spark):
     import common_functions
     common_functions.globalMap.clear()
     common_functions._sequences.clear()
+    common_functions._hash_store.clear()      # tHashOutput data from an earlier test in the same session
     return common_functions
 
 
@@ -62,3 +63,12 @@ def local_uc(cf, monkeypatch):
     sent = []
     monkeypatch.setattr(cf, "tSendMail", lambda **kw: sent.append(kw) or True)
     return sent
+
+
+def pytest_terminal_summary(terminalreporter):
+    try:
+        from sbs_harness import TIMINGS
+    except Exception:
+        return
+    for job, phase, sec in TIMINGS:
+        terminalreporter.write_line("timing %-45s %-45s %6.1fs" % (job, phase, sec))

@@ -125,8 +125,7 @@ class GoldenRun:
         mp.setattr(time, "sleep", lambda s: None)
 
     def _run_child(self, path, context, dbutils, transmit_whole_context=True, params=None, die_on_error=True, timeout_seconds=0):
-        args = {k: self.cf.jstr(v) for k, v in context.items() if v is not None} if transmit_whole_context else {}
-        args.update({k: self.cf.jstr(v) for k, v in (params or {}).items()})
+        args = self.cf.child_job_args(context, transmit_whole_context, params)
         self.children.append(Path(path).name)
         saved = dict(self.cf.globalMap)
         try:
