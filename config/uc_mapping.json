@@ -1,0 +1,18 @@
+{
+  "_comment": [
+    "Postgres schema -> Unity Catalog <catalog>.<schema> (docs/DECISIONS.md P1/P2; naming_convention_pfl.xlsx).",
+    "INTERIM: generic rules until each schema's application/domain is confirmed. Explicit entries in 'schemas' win over 'rules'.",
+    "Templates: {env} stays a runtime job parameter; named regex groups (e.g. {d}) are filled at translation time; {schema} = lower-case Postgres schema.",
+    "Table names are never changed (naming standard: Delta table name = source table name)."
+  ],
+  "env_param": "env",
+  "default_env": "dev",
+  "schemas": {
+    "log_db": {"catalog": "nivabupa_{env}_audit_catalog", "schema": "nivabupa_audit_curated", "status": "interim P2"}
+  },
+  "rules": [
+    {"match": "^cur_(?P<d>[a-z0-9_]+)$", "catalog": "nivabupa_{env}_{d}_catalog", "schema": "nivabupa_{d}_curated", "status": "interim P1: ODS curated"},
+    {"match": "^(?P<d>[a-z0-9_]+?)_?(stg|staging)$|^(stg|staging)_?(?P<d2>[a-z0-9_]+)$|^file_staging$", "catalog": "nivabupa_{env}_staging_catalog", "schema": "nivabupa_{schema}_staged", "status": "interim P1: staging"},
+    {"match": "^(?P<s>[a-z0-9_]+)$", "catalog": "nivabupa_{env}_{s}_catalog", "schema": "nivabupa_{s}_raw", "status": "interim P1: source system (raw)"}
+  ]
+}

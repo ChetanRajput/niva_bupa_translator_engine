@@ -1,0 +1,7163 @@
+{
+  "_meta": {
+    "generated_by": "gemini",
+    "date": "2026-12-09",
+    "task": "TASK-001",
+    "status": "unverified",
+    "jobs_scanned": 352,
+    "nodes_total": 16630,
+    "nodes_active": 16279
+  },
+  "components": {
+    "tJava": {
+      "nodes": 3585,
+      "nodes_active": 3559,
+      "jobs": 347,
+      "example_jobs": [
+        "external_employee_hierarchy/external_employee_hierarchy_0.1.item",
+        "claims_payment/claims_payment_0.3.item",
+        "employee_master_1/employee_master_1_0.5.item",
+        "employee_master_2/employee_master_2_1.1.item",
+        "claims_registartion_main_log/claims_registartion_main_log_1.8.item"
+      ],
+      "connectors_in": {
+        "SUBJOB_OK": 1722,
+        "COMPONENT_OK": 585,
+        "RUN_IF": 543,
+        "COMPONENT_ERROR": 509,
+        "SUBJOB_ERROR": 152,
+        "PARALLELIZE": 34,
+        "FLOW": 3
+      },
+      "connectors_out": {
+        "COMPONENT_OK": 3118,
+        "SUBJOB_OK": 2214,
+        "RUN_IF": 522,
+        "COMPONENT_ERROR": 1
+      },
+      "parameters": {
+        "IMPORT": {
+          "field": "MEMO_IMPORT",
+          "nodes_with_value": 3585,
+          "distinct_values": 2,
+          "examples": [
+            "//import java.util.List;",
+            "import java.time.LocalDate;\r\nimport java.time.format.DateTimeFormatter;"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 3585,
+          "distinct_values": 18,
+          "examples": [
+            "tJava_3",
+            "tJava_4",
+            "tJava_2"
+          ]
+        },
+        "CODE": {
+          "field": "MEMO_JAVA",
+          "nodes_with_value": 2936,
+          "distinct_values": 242,
+          "examples": [
+            "String foo = \"bar\";",
+            "globalMap.put(\"message_src\", \"Target DB connectivity failed for : \"+context.targetdbserver);",
+            "globalMap.put(\"message_src\", \"Source DB connectivity failed for : \"+context.dbclass);"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 839,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "tJava"
+          ]
+        },
+        "END_OF_FLOW": {
+          "field": "CHECK",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "Custom_Code"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "org.talend.help.tJava"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "STARTABLE": {
+          "field": "CHECK",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SUBTREE_START": {
+          "field": "CHECK",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "0.101 (ALPHA)"
+          ]
+        }
+      }
+    },
+    "tPostgresqlOutput": {
+      "nodes": 2597,
+      "nodes_active": 2526,
+      "jobs": 295,
+      "example_jobs": [
+        "OHI JOBS/qlik_api_call/qlik_api_call_0.3.item",
+        "qlik_api_call/qlik_api_call_0.3.item",
+        "procedure_call_monthly_snap/procedure_call_monthly_snap_0.1.item",
+        "fact_claims/fact_claims_0.8.item",
+        "mv_refresh/mv_refresh_0.5.item"
+      ],
+      "connectors_in": {
+        "FLOW": 2486,
+        "UNIQUE": 93
+      },
+      "connectors_out": {
+        "COMPONENT_OK": 21,
+        "COMPONENT_ERROR": 9
+      },
+      "parameters": {
+        "BATCH_SIZE": {
+          "field": "TEXT",
+          "nodes_with_value": 2597,
+          "distinct_values": 6,
+          "examples": [
+            "10000",
+            "100",
+            "25000"
+          ]
+        },
+        "COMMIT_EVERY": {
+          "field": "TEXT",
+          "nodes_with_value": 2597,
+          "distinct_values": 1,
+          "examples": [
+            "10000"
+          ]
+        },
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 2597,
+          "distinct_values": 7,
+          "examples": [
+            "tDBConnection_3",
+            "tDBConnection_4",
+            "tDBConnection_2"
+          ]
+        },
+        "DATA_ACTION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2597,
+          "distinct_values": 5,
+          "examples": [
+            "INSERT",
+            "UPDATE",
+            "INSERT_OR_UPDATE"
+          ]
+        },
+        "DB_VERSION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2597,
+          "distinct_values": 1,
+          "examples": [
+            "V9_X"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 2597,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 2597,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "FIELD_OPTIONS": {
+          "field": "TABLE",
+          "nodes_with_value": 2597,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "MAPPING": {
+          "field": "MAPPING_TYPE",
+          "nodes_with_value": 2597,
+          "distinct_values": 1,
+          "examples": [
+            "postgres_id"
+          ]
+        },
+        "NOTE": {
+          "field": "LABEL",
+          "nodes_with_value": 2597,
+          "distinct_values": 1,
+          "examples": [
+            "This option only applies when deploying and running in the Talend Runtime"
+          ]
+        },
+        "PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 2597,
+          "distinct_values": 1,
+          "examples": [
+            "context.targetdbpassword"
+          ]
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 2597,
+          "distinct_values": 2,
+          "examples": [
+            "context.targetdbport",
+            "\"5432\""
+          ]
+        },
+        "TABLE": {
+          "field": "DBTABLE",
+          "nodes_with_value": 2597,
+          "distinct_values": 94,
+          "examples": [
+            "context.ods_data_load_status_table",
+            "context.control_table",
+            "context.target_table_name"
+          ]
+        },
+        "TABLE_ACTION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2597,
+          "distinct_values": 5,
+          "examples": [
+            "NONE",
+            "CREATE_IF_NOT_EXISTS",
+            "TRUNCATE"
+          ]
+        },
+        "TYPE": {
+          "field": "TEXT",
+          "nodes_with_value": 2597,
+          "distinct_values": 2,
+          "examples": [
+            "PostgreSQL",
+            "POSTGRESQL"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 2597,
+          "distinct_values": 29,
+          "examples": [
+            "tDBOutput_4",
+            "tDBOutput_2",
+            "tDBOutput_5"
+          ]
+        },
+        "USER": {
+          "field": "TEXT",
+          "nodes_with_value": 2597,
+          "distinct_values": 1,
+          "examples": [
+            "context.targetdbusername"
+          ]
+        },
+        "USE_EXISTING_CONNECTION": {
+          "field": "CHECK",
+          "nodes_with_value": 2597,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "USE_BATCH_SIZE": {
+          "field": "CHECK",
+          "nodes_with_value": 2594,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "DBNAME": {
+          "field": "TEXT",
+          "nodes_with_value": 2184,
+          "distinct_values": 2,
+          "examples": [
+            "context.targetdbdatabase",
+            "\"postgres\""
+          ]
+        },
+        "HOST": {
+          "field": "TEXT",
+          "nodes_with_value": 2184,
+          "distinct_values": 5,
+          "examples": [
+            "context.targetdbserver",
+            "\"172.23.121.101\"",
+            "\"172.23.121.100\""
+          ]
+        },
+        "SCHEMA_DB": {
+          "field": "TEXT",
+          "nodes_with_value": 1952,
+          "distinct_values": 4,
+          "examples": [
+            "context.targetdblogschema",
+            "\"MDM_MASTER\"",
+            "\"log_db\""
+          ]
+        },
+        "CONVERT_COLUMN_TABLE_TO_LOWERCASE": {
+          "field": "CHECK",
+          "nodes_with_value": 1940,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 1808,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "DIE_ON_ERROR": {
+          "field": "CHECK",
+          "nodes_with_value": 1274,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "PROPERTY:PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 238,
+          "distinct_values": 1,
+          "examples": [
+            "REPOSITORY"
+          ]
+        },
+        "PROPERTY:REPOSITORY_PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 238,
+          "distinct_values": 2,
+          "examples": [
+            "_i-nA0A6LEe-w4e37hIW6Sg",
+            "_yfZWUHAAEe-QtJ0iMOvBBg"
+          ]
+        },
+        "PARALLELIZE_NUMBER": {
+          "field": "TEXT",
+          "nodes_with_value": 133,
+          "distinct_values": 4,
+          "examples": [
+            "6",
+            "4",
+            "8"
+          ]
+        },
+        "PARALLELIZE": {
+          "field": "CHECK",
+          "nodes_with_value": 70,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "ADD_COLS": {
+          "field": "TABLE",
+          "nodes_with_value": 30,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "tPostgresqlOutput"
+          ]
+        },
+        "END_OF_FLOW": {
+          "field": "CHECK",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "Databases/DB Specifics/PostgreSQL"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "org.talend.help.tPostgresqlOutput"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "0.102 (ALPHA)"
+          ]
+        },
+        "ALTERNATE_SCHEMA": {
+          "field": "TEXT",
+          "nodes_with_value": 12,
+          "distinct_values": 3,
+          "examples": [
+            "context.targetdbmainschema2",
+            "context.edw_schema",
+            "context.targetdblogschema"
+          ]
+        },
+        "USE_FIELD_OPTIONS": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "USE_ALTERNATE_SCHEMA": {
+          "field": "CHECK",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tPostgresqlInput": {
+      "nodes": 1873,
+      "nodes_active": 1776,
+      "jobs": 316,
+      "example_jobs": [
+        "dfr_info_dependancy_status_check/dfr_info_dependancy_status_check_0.1.item",
+        "dfr_offering_dependancy_status_check/dfr_offering_dependancy_status_check_0.1.item",
+        "renewed_info_dependancy_status_check/renewed_info_dependancy_status_check_0.1.item",
+        "portability_master_dependancy_status_check/portability_master_dependancy_status_check_0.1.item",
+        "lead_master_limited_dependancy_status_check/lead_master_limited_dependancy_status_check_0.1.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 976,
+        "SUBJOB_OK": 171,
+        "RUN_IF": 49,
+        "ITERATE": 39
+      },
+      "connectors_out": {
+        "FLOW": 1851,
+        "SUBJOB_OK": 213,
+        "COMPONENT_ERROR": 2,
+        "COMPONENT_OK": 1
+      },
+      "parameters": {
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 1873,
+          "distinct_values": 7,
+          "examples": [
+            "tDBConnection_1",
+            "tDBConnection_3",
+            "tDBConnection_2"
+          ]
+        },
+        "DB_VERSION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1873,
+          "distinct_values": 1,
+          "examples": [
+            "V9_X"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 1873,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 1873,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "MAPPING": {
+          "field": "MAPPING_TYPE",
+          "nodes_with_value": 1873,
+          "distinct_values": 1,
+          "examples": [
+            "postgres_id"
+          ]
+        },
+        "NOTE": {
+          "field": "LABEL",
+          "nodes_with_value": 1873,
+          "distinct_values": 1,
+          "examples": [
+            "This option only applies when deploying and running in the Talend Runtime"
+          ]
+        },
+        "PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 1873,
+          "distinct_values": 1,
+          "examples": [
+            "context.targetdbpassword"
+          ]
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 1873,
+          "distinct_values": 3,
+          "examples": [
+            "\"5432\"",
+            "context.targetdbport",
+            "context.dbport"
+          ]
+        },
+        "QUERY": {
+          "field": "MEMO_SQL",
+          "nodes_with_value": 1873,
+          "distinct_values": 1217,
+          "examples": [
+            "\"select max(last_load_date) as last_load_date from \\\"log_db\\\".\\\"control\\\" where \\\"job_name\\\" = '\"+jobName+\"' and \\\"table",
+            "\"SELECT max( \\\"updated_at\\\") as last_load_date FROM \\\"\"+context.targetdbmainschema+\"\\\".\\\"\"+context.targettablename+\"\\\"\"",
+            "\"select max(last_load_date) as last_load_date from \"+context.targetdblogschema+\".\"+context.control_table+\" where \\\"job_n"
+          ]
+        },
+        "QUERYSTORE:QUERYSTORE_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 1873,
+          "distinct_values": 2,
+          "examples": [
+            "BUILT_IN",
+            "REPOSITORY"
+          ]
+        },
+        "TRIM_COLUMN": {
+          "field": "TABLE",
+          "nodes_with_value": 1873,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "TYPE": {
+          "field": "TEXT",
+          "nodes_with_value": 1873,
+          "distinct_values": 2,
+          "examples": [
+            "POSTGRESQL",
+            "PostgreSQL"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 1873,
+          "distinct_values": 41,
+          "examples": [
+            "tDBInput_1",
+            "tDBInput_2",
+            "tDBInput_3"
+          ]
+        },
+        "USER": {
+          "field": "TEXT",
+          "nodes_with_value": 1873,
+          "distinct_values": 2,
+          "examples": [
+            "context.targetdbusername",
+            "context.dbusername"
+          ]
+        },
+        "USE_EXISTING_CONNECTION": {
+          "field": "CHECK",
+          "nodes_with_value": 1873,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "CURSOR_SIZE": {
+          "field": "TEXT",
+          "nodes_with_value": 1864,
+          "distinct_values": 7,
+          "examples": [
+            "1000",
+            "10000",
+            "25000"
+          ]
+        },
+        "HOST": {
+          "field": "TEXT",
+          "nodes_with_value": 1346,
+          "distinct_values": 7,
+          "examples": [
+            "context.targetdbserver",
+            "\"172.23.119.185\"",
+            "\"172.23.121.100\""
+          ]
+        },
+        "DBNAME": {
+          "field": "TEXT",
+          "nodes_with_value": 1344,
+          "distinct_values": 3,
+          "examples": [
+            "\"postgres\"",
+            "context.targetdbdatabase",
+            "context.dbdatabase"
+          ]
+        },
+        "SCHEMA_DB": {
+          "field": "TEXT",
+          "nodes_with_value": 783,
+          "distinct_values": 12,
+          "examples": [
+            "context.targetdblogschema",
+            "context.targetdbmainschema",
+            "\"MAXIMUS\""
+          ]
+        },
+        "PROPERTY:PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 614,
+          "distinct_values": 1,
+          "examples": [
+            "REPOSITORY"
+          ]
+        },
+        "PROPERTY:REPOSITORY_PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 614,
+          "distinct_values": 19,
+          "examples": [
+            "_ia_ocMR1EfCXleLzw1OW2g",
+            "_0xZVAA0iEe-ZrtXlABQzMg",
+            "_nM-_kMNSEe-SA65vmC6wZw"
+          ]
+        },
+        "USE_CURSOR": {
+          "field": "CHECK",
+          "nodes_with_value": 570,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TABLE": {
+          "field": "DBTABLE",
+          "nodes_with_value": 350,
+          "distinct_values": 35,
+          "examples": [
+            "context.tableName",
+            "\"iib_input_data\"",
+            "\"DB_DISABILITY\""
+          ]
+        },
+        "TRIM_ALL_COLUMN": {
+          "field": "CHECK",
+          "nodes_with_value": 211,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 17,
+          "distinct_values": 1,
+          "examples": [
+            "tPostgresqlInput"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 17,
+          "distinct_values": 1,
+          "examples": [
+            "Databases/DB Specifics/PostgreSQL"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 17,
+          "distinct_values": 1,
+          "examples": [
+            "org.talend.help.tPostgresqlInput"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 17,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "STARTABLE": {
+          "field": "CHECK",
+          "nodes_with_value": 17,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 17,
+          "distinct_values": 1,
+          "examples": [
+            "0.102 (ALPHA)"
+          ]
+        },
+        "SUBTREE_START": {
+          "field": "CHECK",
+          "nodes_with_value": 11,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SCHEMA:REPOSITORY_SCHEMA_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 3,
+          "distinct_values": 3,
+          "examples": [
+            "_Oa97gIB3Ee-Gr6dorzZ5Qg - branch_ra_temp",
+            "_OvtFYH1WEe-bp8Cm-rWMTA - branch_master",
+            "_OvtFYH1WEe-bp8Cm-rWMTA - employee_target"
+          ]
+        },
+        "SCHEMA:SCHEMA_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "REPOSITORY"
+          ]
+        }
+      }
+    },
+    "tMap": {
+      "nodes": 1153,
+      "nodes_active": 1106,
+      "jobs": 294,
+      "example_jobs": [
+        "OHI JOBS/qlik_api_call/qlik_api_call_0.3.item",
+        "qlik_api_call/qlik_api_call_0.3.item",
+        "procedure_call_monthly_snap/procedure_call_monthly_snap_0.1.item",
+        "fact_claims/fact_claims_0.8.item",
+        "mv_refresh/mv_refresh_0.5.item"
+      ],
+      "connectors_in": {
+        "FLOW": 1768,
+        "UNIQUE": 16,
+        "DUPLICATE": 10
+      },
+      "connectors_out": {
+        "FLOW": 2116
+      },
+      "parameters": {
+        "CHANGE_HASH_AND_EQUALS_FOR_BIGDECIMAL": {
+          "field": "CHECK",
+          "nodes_with_value": 1153,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "DIE_ON_ERROR": {
+          "field": "CHECK",
+          "nodes_with_value": 1153,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "JACCARD": {
+          "field": "TEXT",
+          "nodes_with_value": 1153,
+          "distinct_values": 1,
+          "examples": [
+            "0"
+          ]
+        },
+        "LEVENSHTEIN": {
+          "field": "TEXT",
+          "nodes_with_value": 1153,
+          "distinct_values": 1,
+          "examples": [
+            "0"
+          ]
+        },
+        "LINK_STYLE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1153,
+          "distinct_values": 1,
+          "examples": [
+            "AUTO"
+          ]
+        },
+        "PREVIEW": {
+          "field": "IMAGE",
+          "nodes_with_value": 1153,
+          "distinct_values": 1139,
+          "examples": [
+            "_0I_p4P0NEfCwZvYM0SmhOQ-tMap_1-PREVIEW.bmp",
+            "_0I_p4P0NEfCwZvYM0SmhOQ-tMap_2-PREVIEW.bmp",
+            "_0I_p4P0NEfCwZvYM0SmhOQ-tMap_3-PREVIEW.bmp"
+          ]
+        },
+        "ROWS_BUFFER_SIZE": {
+          "field": "TEXT",
+          "nodes_with_value": 1153,
+          "distinct_values": 1,
+          "examples": [
+            "2000000"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 1153,
+          "distinct_values": 20,
+          "examples": [
+            "tMap_2",
+            "tMap_1",
+            "tMap_3"
+          ]
+        },
+        "ENABLE_AUTO_CONVERT_TYPE": {
+          "field": "CHECK",
+          "nodes_with_value": 289,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 289,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "LKUP_PARALLELIZE": {
+          "field": "CHECK",
+          "nodes_with_value": 27,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TEMPORARY_DATA_DIRECTORY": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 16,
+          "distinct_values": 3,
+          "examples": [
+            "\"D:/Jobsdata/tmaptest\"",
+            "\"/Data/\"",
+            "\"/Data/deletion_file\""
+          ]
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "tMap"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "Processing"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "org.talend.help.tMap"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "2.1 (ALPHA)"
+          ]
+        }
+      }
+    },
+    "tSendMail": {
+      "nodes": 1016,
+      "nodes_active": 1005,
+      "jobs": 294,
+      "example_jobs": [
+        "OHI JOBS/qlik_api_call/qlik_api_call_0.3.item",
+        "qlik_api_call/qlik_api_call_0.3.item",
+        "procedure_call_monthly_snap/procedure_call_monthly_snap_0.1.item",
+        "fact_claims/fact_claims_0.8.item",
+        "mv_refresh/mv_refresh_0.5.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 672,
+        "FLOW": 291,
+        "SUBJOB_OK": 47,
+        "RUN_IF": 5,
+        "COMPONENT_ERROR": 1
+      },
+      "connectors_out": {
+        "COMPONENT_OK": 260,
+        "COMPONENT_ERROR": 6,
+        "SUBJOB_OK": 4
+      },
+      "parameters": {
+        "AUTH_MODE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1016,
+          "distinct_values": 2,
+          "examples": [
+            "NO_AUTH",
+            "BASIC"
+          ]
+        },
+        "AUTH_PASSWORD": {
+          "field": "PASSWORD",
+          "nodes_with_value": 1016,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "AUTH_USERNAME": {
+          "field": "TEXT",
+          "nodes_with_value": 1016,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "CHECK_ATTACHMENT": {
+          "field": "CHECK",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "DIE_ON_ERROR": {
+          "field": "CHECK",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "FROM": {
+          "field": "TEXT",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "context.fromemail"
+          ]
+        },
+        "IMPORTANCE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "Normal"
+          ]
+        },
+        "LOCALHOST": {
+          "field": "TEXT",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "\"localhost\""
+          ]
+        },
+        "MESSAGE": {
+          "field": "MEMO_MESSAGE",
+          "nodes_with_value": 1016,
+          "distinct_values": 42,
+          "examples": [
+            "\"<html>\r\n<body>\r\n<p> The talend job has been failed. Please find the job details below:</p>\r\n<p>Job Name: \"+jobName+\"</p",
+            "\"<html>\r\n<body>\r\n<p> The talend job has been failed. Please find the job details below:</p>\r\n<p>Job Name: \"+job_name+\"</",
+            "\"<html>\r\n<body>\r\n<p> Preprod talend job has been failed. Please find the job details below:</p>\r\n<p>Job Name: \"+jobName+"
+          ]
+        },
+        "PERSONAL_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "\"sender\""
+          ]
+        },
+        "SMTP_HOST": {
+          "field": "TEXT",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "\"mail.nivabupa.com\""
+          ]
+        },
+        "SMTP_PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "25"
+          ]
+        },
+        "SUBJECT": {
+          "field": "TEXT",
+          "nodes_with_value": 1016,
+          "distinct_values": 12,
+          "examples": [
+            "\"Talend Job Failed - \"+jobName",
+            "\"Talend Job Failed -\"+job_name+\" \"",
+            "context.environment+\" \"+\"Talend Job Failed - \"+jobName"
+          ]
+        },
+        "TEXT_SUBTYPE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "html"
+          ]
+        },
+        "TO": {
+          "field": "TEXT",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "context.toemail"
+          ]
+        },
+        "TOKEN": {
+          "field": "PASSWORD",
+          "nodes_with_value": 1016,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 1016,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 1016,
+          "distinct_values": 7,
+          "examples": [
+            "tSendMail_2",
+            "tSendMail_3",
+            "tSendMail_1"
+          ]
+        },
+        "BCC": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "\"blindcarbon@example.com\""
+          ]
+        },
+        "CC": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "\"carbon@example.com\""
+          ]
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "tSendMail"
+          ]
+        },
+        "END_OF_FLOW": {
+          "field": "CHECK",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "Internet"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "org.talend.help.tSendMail"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "STARTABLE": {
+          "field": "CHECK",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "0.101 (ALPHA)"
+          ]
+        },
+        "SUBTREE_START": {
+          "field": "CHECK",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tPostgresqlConnection": {
+      "nodes": 958,
+      "nodes_active": 950,
+      "jobs": 326,
+      "example_jobs": [
+        "infinity_app_merged_tbl_function_call/infinity_app_merged_tbl_function_call_0.1.item",
+        "infinity_app_merged_tbl_function_call_hourly/infinity_app_merged_tbl_function_call_hourly_0.1.item",
+        "dfr_info_dependancy_status_check/dfr_info_dependancy_status_check_0.1.item",
+        "dfr_offering_dependancy_status_check/dfr_offering_dependancy_status_check_0.1.item",
+        "renewed_info_dependancy_status_check/renewed_info_dependancy_status_check_0.1.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 551,
+        "SUBJOB_OK": 399
+      },
+      "connectors_out": {
+        "COMPONENT_ERROR": 473,
+        "SUBJOB_OK": 418,
+        "COMPONENT_OK": 226,
+        "SUBJOB_ERROR": 151
+      },
+      "parameters": {
+        "DBNAME": {
+          "field": "TEXT",
+          "nodes_with_value": 958,
+          "distinct_values": 7,
+          "examples": [
+            "context.targetdbdatabase",
+            "context.sourcedbdatabase",
+            "context.dbdatabase"
+          ]
+        },
+        "DB_VERSION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 958,
+          "distinct_values": 1,
+          "examples": [
+            "V9_X"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 958,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 958,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "HOST": {
+          "field": "TEXT",
+          "nodes_with_value": 958,
+          "distinct_values": 7,
+          "examples": [
+            "context.targetdbserver",
+            "context.sourcedbserver",
+            "context.dbserver"
+          ]
+        },
+        "NOTE": {
+          "field": "LABEL",
+          "nodes_with_value": 958,
+          "distinct_values": 1,
+          "examples": [
+            "This option only applies when deploying and running in the Talend Runtime"
+          ]
+        },
+        "PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 958,
+          "distinct_values": 3,
+          "examples": [
+            "context.targetdbpassword",
+            "context.sourcedbpassword",
+            "context.logdbpassword"
+          ]
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 958,
+          "distinct_values": 7,
+          "examples": [
+            "context.targetdbport",
+            "context.sourcedbport",
+            "context.dbport"
+          ]
+        },
+        "TYPE": {
+          "field": "TEXT",
+          "nodes_with_value": 958,
+          "distinct_values": 2,
+          "examples": [
+            "POSTGRESQL",
+            "PostgreSQL"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 958,
+          "distinct_values": 7,
+          "examples": [
+            "tDBConnection_1",
+            "tDBConnection_3",
+            "tDBConnection_2"
+          ]
+        },
+        "USER": {
+          "field": "TEXT",
+          "nodes_with_value": 958,
+          "distinct_values": 6,
+          "examples": [
+            "context.targetdbusername",
+            "context.sourcedbusername",
+            "context.dbusername"
+          ]
+        },
+        "SCHEMA_DB": {
+          "field": "TEXT",
+          "nodes_with_value": 957,
+          "distinct_values": 18,
+          "examples": [
+            "context.targetdblogschema",
+            "context.targetdbmainschema",
+            "context.sourcedbmainschema"
+          ]
+        },
+        "PROPERTIES": {
+          "field": "TEXT",
+          "nodes_with_value": 936,
+          "distinct_values": 6,
+          "examples": [
+            "context.targetjavaurl",
+            "context.sourcejavaurl",
+            "context.postgretarget_AdditionalParams"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 818,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "AUTO_COMMIT": {
+          "field": "CHECK",
+          "nodes_with_value": 773,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "tPostgresqlConnection"
+          ]
+        },
+        "END_OF_FLOW": {
+          "field": "CHECK",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "Databases/DB Specifics/PostgreSQL|ELT/Connections"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "org.talend.help.tPostgresqlConnection"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "STARTABLE": {
+          "field": "CHECK",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SUBTREE_START": {
+          "field": "CHECK",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "0.102 (ALPHA)"
+          ]
+        }
+      }
+    },
+    "tPostgresqlClose": {
+      "nodes": 925,
+      "nodes_active": 925,
+      "jobs": 326,
+      "example_jobs": [
+        "infinity_app_merged_tbl_function_call/infinity_app_merged_tbl_function_call_0.1.item",
+        "infinity_app_merged_tbl_function_call_hourly/infinity_app_merged_tbl_function_call_hourly_0.1.item",
+        "dfr_info_dependancy_status_check/dfr_info_dependancy_status_check_0.1.item",
+        "dfr_offering_dependancy_status_check/dfr_offering_dependancy_status_check_0.1.item",
+        "renewed_info_dependancy_status_check/renewed_info_dependancy_status_check_0.1.item"
+      ],
+      "connectors_in": {
+        "SUBJOB_OK": 565,
+        "COMPONENT_OK": 360
+      },
+      "connectors_out": {
+        "SUBJOB_OK": 540,
+        "COMPONENT_OK": 62
+      },
+      "parameters": {
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 925,
+          "distinct_values": 7,
+          "examples": [
+            "tDBConnection_3",
+            "tDBConnection_1",
+            "tDBConnection_2"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 925,
+          "distinct_values": 6,
+          "examples": [
+            "tDBClose_1",
+            "tDBClose_3",
+            "tDBClose_2"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 814,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "tPostgresqlClose"
+          ]
+        },
+        "END_OF_FLOW": {
+          "field": "CHECK",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "Databases/DB Specifics/PostgreSQL"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "org.talend.help.tPostgresqlClose"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "STARTABLE": {
+          "field": "CHECK",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SUBTREE_START": {
+          "field": "CHECK",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "0.102 (ALPHA)"
+          ]
+        }
+      }
+    },
+    "tJavaRow": {
+      "nodes": 924,
+      "nodes_active": 899,
+      "jobs": 323,
+      "example_jobs": [
+        "dfr_info_dependancy_status_check/dfr_info_dependancy_status_check_0.1.item",
+        "dfr_offering_dependancy_status_check/dfr_offering_dependancy_status_check_0.1.item",
+        "renewed_info_dependancy_status_check/renewed_info_dependancy_status_check_0.1.item",
+        "portability_master_dependancy_status_check/portability_master_dependancy_status_check_0.1.item",
+        "lead_master_limited_dependancy_status_check/lead_master_limited_dependancy_status_check_0.1.item"
+      ],
+      "connectors_in": {
+        "FLOW": 914,
+        "FILTER": 10
+      },
+      "connectors_out": {
+        "FLOW": 291,
+        "COMPONENT_OK": 204,
+        "RUN_IF": 59
+      },
+      "parameters": {
+        "CODE": {
+          "field": "MEMO_JAVA",
+          "nodes_with_value": 924,
+          "distinct_values": 93,
+          "examples": [
+            "String column1value =row3.message;\nString job_name =row3.job;\nDate error_time = row3.moment;\nString root_pid = row3.root",
+            "// code sample:\n//\n// multiply by 2 the row identifier\n// output_row.id = input_row.id * 2;\n//\n// lowercase the name\n// ",
+            "\nif(input_row.last_load_date!=null)\n{\ncontext.last_load_date = TalendDate.formatDate(\"yyyy-MM-dd HH:mm:ss.SSS\",input_row"
+          ]
+        },
+        "IMPORT": {
+          "field": "MEMO_IMPORT",
+          "nodes_with_value": 924,
+          "distinct_values": 1,
+          "examples": [
+            "//import java.util.List;"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 924,
+          "distinct_values": 11,
+          "examples": [
+            "tJavaRow_1",
+            "tJavaRow_2",
+            "tJavaRow_3"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 291,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "tJavaRow"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "Custom_Code"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "org.talend.help.tJavaRow"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "0.101 (ALPHA)"
+          ]
+        },
+        "END_OF_FLOW": {
+          "field": "CHECK",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tFixedFlowInput": {
+      "nodes": 858,
+      "nodes_active": 853,
+      "jobs": 295,
+      "example_jobs": [
+        "policy_shadow_merge/policy_shadow_merge_0.2.item",
+        "OHI JOBS/qlik_api_call/qlik_api_call_0.3.item",
+        "qlik_api_call/qlik_api_call_0.3.item",
+        "procedure_call_monthly_snap/procedure_call_monthly_snap_0.1.item",
+        "fact_claims/fact_claims_0.8.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 846,
+        "SUBJOB_OK": 5,
+        "SUBJOB_ERROR": 4,
+        "RUN_IF": 1
+      },
+      "connectors_out": {
+        "FLOW": 858,
+        "SUBJOB_OK": 48,
+        "COMPONENT_OK": 2
+      },
+      "parameters": {
+        "FIELDSEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 858,
+          "distinct_values": 1,
+          "examples": [
+            "\";\""
+          ]
+        },
+        "NB_ROWS": {
+          "field": "TEXT",
+          "nodes_with_value": 858,
+          "distinct_values": 1,
+          "examples": [
+            "1"
+          ]
+        },
+        "ROWSEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 858,
+          "distinct_values": 1,
+          "examples": [
+            "\"\\n\""
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 858,
+          "distinct_values": 6,
+          "examples": [
+            "tFixedFlowInput_2",
+            "tFixedFlowInput_1",
+            "tFixedFlowInput_3"
+          ]
+        },
+        "VALUES": {
+          "field": "TABLE",
+          "nodes_with_value": 858,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "USE_SINGLEMODE": {
+          "field": "RADIO",
+          "nodes_with_value": 856,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 572,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "tFixedFlowInput"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "Misc"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "org.talend.help.tFixedFlowInput"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "STARTABLE": {
+          "field": "CHECK",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SUBTREE_START": {
+          "field": "CHECK",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "0.102 (ALPHA)"
+          ]
+        },
+        "INTABLE": {
+          "field": "TABLE",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "USE_INTABLE": {
+          "field": "RADIO",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tSetGlobalVar": {
+      "nodes": 509,
+      "nodes_active": 504,
+      "jobs": 284,
+      "example_jobs": [
+        "policy_master_retail_update_emi_flag/policy_master_retail_update_emi_flag_0.5.item",
+        "application_master_mv/application_master_mv_1.3.item",
+        "fact_agent_activity_hourly/fact_agent_activity_hourly_0.3.item",
+        "OHI JOBS/customer_master_mv/customer_master_mv_0.8.item",
+        "customer_master_mv/customer_master_mv_0.8.item"
+      ],
+      "connectors_in": {
+        "SUBJOB_OK": 503,
+        "COMPONENT_OK": 6
+      },
+      "connectors_out": {
+        "RUN_IF": 11,
+        "COMPONENT_OK": 6,
+        "SUBJOB_OK": 5
+      },
+      "parameters": {
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 509,
+          "distinct_values": 4,
+          "examples": [
+            "tSetGlobalVar_1",
+            "tSetGlobalVar_2",
+            "tSetGlobalVar_3"
+          ]
+        },
+        "VARIABLES": {
+          "field": "TABLE",
+          "nodes_with_value": 509,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "tSetGlobalVar"
+          ]
+        },
+        "END_OF_FLOW": {
+          "field": "CHECK",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "Custom_Code"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "org.talend.help.tSetGlobalVar"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "STARTABLE": {
+          "field": "CHECK",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SUBTREE_START": {
+          "field": "CHECK",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "0.101 (ALPHA)"
+          ]
+        }
+      }
+    },
+    "tDie": {
+      "nodes": 382,
+      "nodes_active": 379,
+      "jobs": 149,
+      "example_jobs": [
+        "OHI JOBS/ohi_data_load_python_code/ohi_data_load_python_code_1.0.item",
+        "application_workflow_sms/application_workflow_sms_0.5.item",
+        "dfr_info_dependancy_status_check/dfr_info_dependancy_status_check_0.1.item",
+        "dfr_offering_dependancy_status_check/dfr_offering_dependancy_status_check_0.1.item",
+        "renewed_info_dependancy_status_check/renewed_info_dependancy_status_check_0.1.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 267,
+        "COMPONENT_ERROR": 81,
+        "SUBJOB_OK": 33,
+        "SUBJOB_ERROR": 3
+      },
+      "connectors_out": {},
+      "parameters": {
+        "CODE": {
+          "field": "TEXT",
+          "nodes_with_value": 382,
+          "distinct_values": 1,
+          "examples": [
+            "4"
+          ]
+        },
+        "MESSAGE": {
+          "field": "TEXT",
+          "nodes_with_value": 382,
+          "distinct_values": 51,
+          "examples": [
+            "\"connection failed\"",
+            "\"connectivity failed\"",
+            "\"The job has failed due to a connection error\""
+          ]
+        },
+        "PRIORITY": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 382,
+          "distinct_values": 1,
+          "examples": [
+            "5"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 382,
+          "distinct_values": 11,
+          "examples": [
+            "tDie_1",
+            "tDie_2",
+            "tDie_3"
+          ]
+        },
+        "EXIT_JVM": {
+          "field": "CHECK",
+          "nodes_with_value": 34,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tPostjob": {
+      "nodes": 326,
+      "nodes_active": 326,
+      "jobs": 326,
+      "example_jobs": [
+        "infinity_app_merged_tbl_function_call/infinity_app_merged_tbl_function_call_0.1.item",
+        "infinity_app_merged_tbl_function_call_hourly/infinity_app_merged_tbl_function_call_hourly_0.1.item",
+        "dfr_info_dependancy_status_check/dfr_info_dependancy_status_check_0.1.item",
+        "dfr_offering_dependancy_status_check/dfr_offering_dependancy_status_check_0.1.item",
+        "renewed_info_dependancy_status_check/renewed_info_dependancy_status_check_0.1.item"
+      ],
+      "connectors_in": {},
+      "connectors_out": {
+        "COMPONENT_OK": 326
+      },
+      "parameters": {
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 326,
+          "distinct_values": 2,
+          "examples": [
+            "tPostjob_1",
+            "tPostjob_2"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 254,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "tPostjob"
+          ]
+        },
+        "END_OF_FLOW": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "Orchestration"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "!!!HELP!!!"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "START": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "STARTABLE": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SUBTREE_START": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "0.102 (ALPHA)"
+          ]
+        }
+      }
+    },
+    "tPrejob": {
+      "nodes": 326,
+      "nodes_active": 326,
+      "jobs": 326,
+      "example_jobs": [
+        "infinity_app_merged_tbl_function_call/infinity_app_merged_tbl_function_call_0.1.item",
+        "infinity_app_merged_tbl_function_call_hourly/infinity_app_merged_tbl_function_call_hourly_0.1.item",
+        "dfr_info_dependancy_status_check/dfr_info_dependancy_status_check_0.1.item",
+        "dfr_offering_dependancy_status_check/dfr_offering_dependancy_status_check_0.1.item",
+        "renewed_info_dependancy_status_check/renewed_info_dependancy_status_check_0.1.item"
+      ],
+      "connectors_in": {},
+      "connectors_out": {
+        "COMPONENT_OK": 326
+      },
+      "parameters": {
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 326,
+          "distinct_values": 1,
+          "examples": [
+            "tPrejob_1"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 209,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "tPrejob"
+          ]
+        },
+        "END_OF_FLOW": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "Orchestration"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "org.talend.help.tPrejob"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "START": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "STARTABLE": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SUBTREE_START": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "0.102 (ALPHA)"
+          ]
+        }
+      }
+    },
+    "tLogCatcher": {
+      "nodes": 291,
+      "nodes_active": 291,
+      "jobs": 290,
+      "example_jobs": [
+        "OHI JOBS/qlik_api_call/qlik_api_call_0.3.item",
+        "qlik_api_call/qlik_api_call_0.3.item",
+        "procedure_call_monthly_snap/procedure_call_monthly_snap_0.1.item",
+        "fact_claims/fact_claims_0.8.item",
+        "mv_refresh/mv_refresh_0.5.item"
+      ],
+      "connectors_in": {},
+      "connectors_out": {
+        "FLOW": 291
+      },
+      "parameters": {
+        "CATCH_JAVA_EXCEPTION": {
+          "field": "CHECK",
+          "nodes_with_value": 291,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "CATCH_TACTIONFAILURE": {
+          "field": "CHECK",
+          "nodes_with_value": 291,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "CATCH_TDIE": {
+          "field": "CHECK",
+          "nodes_with_value": 291,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "CATCH_TWARN": {
+          "field": "CHECK",
+          "nodes_with_value": 291,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 291,
+          "distinct_values": 2,
+          "examples": [
+            "tLogCatcher_1",
+            "tLogCatcher_2"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 289,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "COMPONENT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "tLogCatcher"
+          ]
+        },
+        "FAMILY": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "Logs_Errors"
+          ]
+        },
+        "HELP": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "org.talend.help.tLogCatcher"
+          ]
+        },
+        "JAVA_LIBRARY_PATH": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "C:\\Program Files (x86)\\Talend-Studio\\studio\\configuration\\lib\\java"
+          ]
+        },
+        "START": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "STARTABLE": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SUBTREE_START": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "VERSION": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "0.101 (ALPHA)"
+          ]
+        }
+      }
+    },
+    "tUniqRow": {
+      "nodes": 110,
+      "nodes_active": 110,
+      "jobs": 49,
+      "example_jobs": [
+        "policy_master_update_is_combo_renew/policy_master_update_is_combo_renew_0.3.item",
+        "claims_registartion_detail/claims_registartion_detail_maximus_1.5.item",
+        "policy_shadow_merge/infinity_policy_shadow_without_masterpolicy_0.3.item",
+        "policy_shadow_merge/infinity_policy_shadow_with_masterpolicy_0.3.item",
+        "claims_registartion_detail/claims_registartion_detail_phoenix_1.5.item"
+      ],
+      "connectors_in": {
+        "FLOW": 110
+      },
+      "connectors_out": {
+        "UNIQUE": 110,
+        "DUPLICATE": 10
+      },
+      "parameters": {
+        "BUFFER_SIZE": {
+          "field": "OPENED_LIST",
+          "nodes_with_value": 110,
+          "distinct_values": 1,
+          "examples": [
+            "M"
+          ]
+        },
+        "UNIQUE_KEY": {
+          "field": "TABLE",
+          "nodes_with_value": 110,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 110,
+          "distinct_values": 4,
+          "examples": [
+            "tUniqRow_1",
+            "tUniqRow_2",
+            "tUniqRow_3"
+          ]
+        }
+      }
+    },
+    "tWriteJSONField": {
+      "nodes": 108,
+      "nodes_active": 97,
+      "jobs": 36,
+      "example_jobs": [
+        "fact_agent_activity/fact_agent_activity_0.3.item",
+        "main_policy_master_maximus_global_update/main_policy_master_maximus_global_update_0.23.item",
+        "external_employee_hierarchy/external_emp_hierarchy_ods_0.2.item",
+        "entity_bank_master_cypher/entity_bank_master_cypher_0.1.item",
+        "policy_benefit_premium/policy_benefit_premium_1.8.item"
+      ],
+      "connectors_in": {
+        "FLOW": 101
+      },
+      "connectors_out": {
+        "FLOW": 108
+      },
+      "parameters": {
+        "COMPACT_FORMAT": {
+          "field": "CHECK",
+          "nodes_with_value": 108,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "JSONFIELD": {
+          "field": "COLUMN_LIST",
+          "nodes_with_value": 108,
+          "distinct_values": 2,
+          "examples": [
+            "root",
+            "rejection_reason"
+          ]
+        },
+        "LOOP": {
+          "field": "TABLE",
+          "nodes_with_value": 108,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "QUOTE_NULL_VALUES": {
+          "field": "CHECK",
+          "nodes_with_value": 108,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "ROOT": {
+          "field": "TABLE",
+          "nodes_with_value": 108,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 108,
+          "distinct_values": 12,
+          "examples": [
+            "tWriteJSONField_1",
+            "tWriteJSONField_2",
+            "tWriteJSONField_3"
+          ]
+        },
+        "GROUPBYS": {
+          "field": "TABLE",
+          "nodes_with_value": 106,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "REMOVE_ROOT": {
+          "field": "CHECK",
+          "nodes_with_value": 81,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "USE_SCIENTIFIC_NOTATION": {
+          "field": "CHECK",
+          "nodes_with_value": 26,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tPostgresqlRow": {
+      "nodes": 105,
+      "nodes_active": 102,
+      "jobs": 71,
+      "example_jobs": [
+        "infinity_app_merged_tbl_function_call/infinity_app_merged_tbl_function_call_0.1.item",
+        "infinity_app_merged_tbl_function_call_hourly/infinity_app_merged_tbl_function_call_hourly_0.1.item",
+        "procedure_call_monthly_snap/procedure_call_monthly_snap_0.1.item",
+        "fact_claims/fact_claims_0.8.item",
+        "mv_refresh/mv_refresh_0.5.item"
+      ],
+      "connectors_in": {
+        "SUBJOB_OK": 65,
+        "COMPONENT_OK": 33,
+        "RUN_IF": 3
+      },
+      "connectors_out": {
+        "COMPONENT_OK": 33,
+        "SUBJOB_OK": 18,
+        "COMPONENT_ERROR": 5,
+        "SUBJOB_ERROR": 2
+      },
+      "parameters": {
+        "COMMIT_EVERY": {
+          "field": "TEXT",
+          "nodes_with_value": 105,
+          "distinct_values": 1,
+          "examples": [
+            "10000"
+          ]
+        },
+        "DB_VERSION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 105,
+          "distinct_values": 1,
+          "examples": [
+            "V9_X"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 105,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 105,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "NOTE": {
+          "field": "LABEL",
+          "nodes_with_value": 105,
+          "distinct_values": 1,
+          "examples": [
+            "This option only applies when deploying and running in the Talend Runtime"
+          ]
+        },
+        "PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 105,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 105,
+          "distinct_values": 1,
+          "examples": [
+            "\"5432\""
+          ]
+        },
+        "QUERY": {
+          "field": "MEMO_SQL",
+          "nodes_with_value": 105,
+          "distinct_values": 95,
+          "examples": [
+            "\"\r\ninsert into \r\n\\\"\"+context.targetdbmainschema+\"\\\".\\\"\"+context.hist_table_name+\"\\\" \r\n(transaction_id, policy_no, transa",
+            "\r\n\"\r\nINSERT INTO \\\"\"+context.targetdblogschema+\"\\\".\\\"\"+context.target_table_name+\"\\\"  (\r\ndob, email_id, is_proposer, is_",
+            "\"\r\nDO $$\r\nDECLARE\r\n  tbl RECORD;\r\n  col RECORD;\r\n  result RECORD;\r\n  duplicate_count RECORD;  -- Variable to store the d"
+          ]
+        },
+        "QUERYSTORE:QUERYSTORE_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 105,
+          "distinct_values": 2,
+          "examples": [
+            "BUILT_IN",
+            "REPOSITORY"
+          ]
+        },
+        "TYPE": {
+          "field": "TEXT",
+          "nodes_with_value": 105,
+          "distinct_values": 2,
+          "examples": [
+            "PostgreSQL",
+            "POSTGRESQL"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 105,
+          "distinct_values": 7,
+          "examples": [
+            "tDBRow_1",
+            "tDBRow_2",
+            "tDBRow_3"
+          ]
+        },
+        "USER": {
+          "field": "TEXT",
+          "nodes_with_value": 105,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 103,
+          "distinct_values": 7,
+          "examples": [
+            "tDBConnection_2",
+            "tDBConnection_3",
+            "tDBConnection_4"
+          ]
+        },
+        "USE_EXISTING_CONNECTION": {
+          "field": "CHECK",
+          "nodes_with_value": 103,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "DIE_ON_ERROR": {
+          "field": "CHECK",
+          "nodes_with_value": 77,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "DBNAME": {
+          "field": "TEXT",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "\"postgres\""
+          ]
+        },
+        "HOST": {
+          "field": "TEXT",
+          "nodes_with_value": 4,
+          "distinct_values": 2,
+          "examples": [
+            "\"172.23.119.186\"",
+            "\"172.23.119.37\""
+          ]
+        },
+        "PROPERTY:PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "REPOSITORY"
+          ]
+        },
+        "PROPERTY:REPOSITORY_PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 4,
+          "distinct_values": 2,
+          "examples": [
+            "_clCd0L3eEe-bA5s6EJ7AgQ",
+            "_w_blIIYJEe-kSLWw6tTfTQ"
+          ]
+        },
+        "RECORD_SET_COLUMN": {
+          "field": "COLUMN_LIST",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "employe_name"
+          ]
+        },
+        "SCHEMA_DB": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"log_db\""
+          ]
+        },
+        "TABLE": {
+          "field": "DBTABLE",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "context.target_table_name"
+          ]
+        }
+      }
+    },
+    "JDBCInput": {
+      "nodes": 93,
+      "nodes_active": 89,
+      "jobs": 24,
+      "example_jobs": [
+        "NIVA_BEACON_XXNB_AR_PRMIM_INUBE_DATA_STAGING/NIVA_BEACON_XXNB_AR_PRMIM_INUBE_DATA_STAGING_0.9.item",
+        "NIVA_GODSEYE_LEAD_SOURCE_CATEGORY/NIVA_GODSEYE_LEAD_SOURCE_CATEGORY_0.1.item",
+        "NIVA_GODSEYE_LEAD_COMMENTS/NIVA_GODSEYE_LEAD_COMMENTS_0.1.item",
+        "NIVA_GODSEYE_SOURCE_PARAM_CATEGORY_STAGING/NIVA_GODSEYE_SOURCE_PARAM_CATEGORY_STAGING_0.2.item",
+        "NIVA_GODSEYE_DNC_NUMBER/NIVA_GODSEYE_DNC_NUMBER_0.2.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 91,
+        "SUBJOB_OK": 2
+      },
+      "connectors_out": {
+        "FLOW": 93
+      },
+      "parameters": {
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 93,
+          "distinct_values": 2,
+          "examples": [
+            "tDBConnection_4",
+            "tDBConnection_1"
+          ]
+        },
+        "QUERYSTORE:QUERYSTORE_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "BUILT_IN"
+          ]
+        },
+        "TACOKIT_COMPONENT_ID": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "bmV3amRiYyNKREJDI0lucHV0"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 93,
+          "distinct_values": 5,
+          "examples": [
+            "tDBInput_3",
+            "tDBInput_4",
+            "tDBInput_6"
+          ]
+        },
+        "USE_EXISTING_CONNECTION": {
+          "field": "CHECK",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "configuration.config.allowSpecialName": {
+          "field": "CHECK",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "configuration.config.columnTrims": {
+          "field": "TABLE",
+          "nodes_with_value": 93,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "configuration.config.cursorSize": {
+          "field": "TEXT",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "1000"
+          ]
+        },
+        "configuration.config.mapping": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "MYSQL"
+          ]
+        },
+        "configuration.config.queryTimeout": {
+          "field": "TEXT",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "30"
+          ]
+        },
+        "configuration.dataSet.__version": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "-1"
+          ]
+        },
+        "configuration.dataSet.dataStore.__version": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "-1"
+          ]
+        },
+        "configuration.dataSet.dataStore.connectionTimeOut": {
+          "field": "TEXT",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "30"
+          ]
+        },
+        "configuration.dataSet.dataStore.connectionValidationTimeOut": {
+          "field": "TEXT",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "10"
+          ]
+        },
+        "configuration.dataSet.dataStore.dbMapping": {
+          "field": "MAPPING_TYPE",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "mysql_id"
+          ]
+        },
+        "configuration.dataSet.dataStore.jdbcUrl": {
+          "field": "TEXT",
+          "nodes_with_value": 93,
+          "distinct_values": 2,
+          "examples": [
+            "\"jdbc:\"",
+            "jdbc:"
+          ]
+        },
+        "configuration.dataSet.dataStore.port": {
+          "field": "TEXT",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "80"
+          ]
+        },
+        "configuration.dataSet.dataStore.setRawUrl": {
+          "field": "CHECK",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "configuration.dataSet.dataStore.useAutoCommit": {
+          "field": "CHECK",
+          "nodes_with_value": 93,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "configuration.dataSet.sqlQuery": {
+          "field": "MEMO_SQL",
+          "nodes_with_value": 93,
+          "distinct_values": 49,
+          "examples": [
+            "\"SELECT \r\n  \\\"id\\\", \r\n  \\\"created_at\\\", \r\n  \\\"updated_at\\\", \r\n  \\\"login_time\\\", \r\n  \\\"logout_time\\\", \r\n  \\\"is_active\\\", ",
+            "\"SELECT \r\n  \\\"id\\\", \r\n  \\\"created_at\\\", \r\n  \\\"updated_at\\\", \r\n  \\\"From_Date\\\", \r\n  \\\"To_Date\\\", \r\n  \\\"Bank_Name\\\", \r\n  \\",
+            "\"SELECT \r\n  \\\"id\\\", \r\n  \\\"created_at\\\", \r\n  \\\"updated_at\\\", \r\n  \\\"From_Date\\\", \r\n  \\\"To_Date\\\", \r\n  \\\"Bank_Name\\\", \r\n  \\"
+          ]
+        },
+        "configuration.dataSet.dataStore.password": {
+          "field": "PASSWORD",
+          "nodes_with_value": 84,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "configuration.dataSet.dataStore.snowflakeAuth.authenticationType": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 57,
+          "distinct_values": 1,
+          "examples": [
+            "BASIC"
+          ]
+        },
+        "configuration.dataSet.dataStore.snowflakeAuth.grantType": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 57,
+          "distinct_values": 1,
+          "examples": [
+            "CLIENT_CREDENTIALS"
+          ]
+        },
+        "configuration.dataSet.dataStore.authenticationType": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 36,
+          "distinct_values": 1,
+          "examples": [
+            "BASIC"
+          ]
+        },
+        "configuration.dataSet.dataStore.grantType": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 36,
+          "distinct_values": 1,
+          "examples": [
+            "CLIENT_CREDENTIALS"
+          ]
+        }
+      }
+    },
+    "tRunJob": {
+      "nodes": 80,
+      "nodes_active": 79,
+      "jobs": 25,
+      "example_jobs": [
+        "external_employee_hierarchy/external_employee_hierarchy_0.1.item",
+        "claims_payment/claims_payment_0.3.item",
+        "employee_master_1/employee_master_1_0.5.item",
+        "employee_master_2/employee_master_2_1.1.item",
+        "claims_registartion_main_log/claims_registartion_main_log_1.8.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 72,
+        "PARALLELIZE": 5,
+        "SUBJOB_OK": 3
+      },
+      "connectors_out": {
+        "COMPONENT_ERROR": 34,
+        "SUBJOB_OK": 1,
+        "SUBJOB_ERROR": 1
+      },
+      "parameters": {
+        "CONTEXT_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 80,
+          "distinct_values": 1,
+          "examples": [
+            "Default"
+          ]
+        },
+        "PROCESS": {
+          "field": "PROCESS_TYPE",
+          "nodes_with_value": 80,
+          "distinct_values": 76,
+          "examples": [
+            "claims_registartion_detail_maximus",
+            "claims_registartion_detail_phoenix",
+            "claims_registartion_maximus_log"
+          ]
+        },
+        "PROCESS:PROCESS_TYPE_CONTEXT": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 80,
+          "distinct_values": 1,
+          "examples": [
+            "Default"
+          ]
+        },
+        "PROCESS:PROCESS_TYPE_PROCESS": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 80,
+          "distinct_values": 78,
+          "examples": [
+            "NIVA:_3waBII-2Ee-5EpQ6DIs_oQ",
+            "NIVA:_p-gegI9pEe-D5LtLzNWLfg",
+            "DEVELPMENT:_3OWxsE2DEe-7hfAHOLIIZQ"
+          ]
+        },
+        "PROCESS:PROCESS_TYPE_VERSION": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 80,
+          "distinct_values": 1,
+          "examples": [
+            "Latest"
+          ]
+        },
+        "TRANSMIT_ORIGINAL_CONTEXT": {
+          "field": "CHECK",
+          "nodes_with_value": 80,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 80,
+          "distinct_values": 20,
+          "examples": [
+            "tRunJob_1",
+            "tRunJob_2",
+            "tRunJob_3"
+          ]
+        },
+        "USE_CHILD_JVM_SETTING": {
+          "field": "RADIO",
+          "nodes_with_value": 80,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TRANSMIT_WHOLE_CONTEXT": {
+          "field": "CHECK",
+          "nodes_with_value": 78,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "CONTEXTPARAMS": {
+          "field": "TABLE",
+          "nodes_with_value": 75,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "DIE_ON_CHILD_ERROR": {
+          "field": "CHECK",
+          "nodes_with_value": 75,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "USE_BASE64": {
+          "field": "CHECK",
+          "nodes_with_value": 32,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "USE_INDEPENDENT_PROCESS": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tOracleInput": {
+      "nodes": 44,
+      "nodes_active": 30,
+      "jobs": 14,
+      "example_jobs": [
+        "NIVA_CCM_ERRORHISTORY_STAGING_/NIVA_CCM_ERRORHISTORY_STAGING__0.1.item",
+        "NIVA_CCM_JOB_STAGING_/NIVA_CCM_JOB_STAGING__0.1.item",
+        "NIVA_CCM_JOBDETAILS_STAGING_/NIVA_CCM_JOBDETAILS_STAGING__0.1.item",
+        "NIVA_BEACON_GL_JE_CATEGORIES_TL_STAGING/NIVA_BEACON_GL_JE_CATEGORIES_TL_STAGING_0.1.item",
+        "NIVA_BEACON_GL_JE_SOURCES_TL_STAGING/NIVA_BEACON_GL_JE_SOURCES_TL_STAGING_0.1.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 44
+      },
+      "connectors_out": {
+        "FLOW": 44
+      },
+      "parameters": {
+        "NOTE": {
+          "field": "LABEL",
+          "nodes_with_value": 88,
+          "distinct_values": 2,
+          "examples": [
+            "*Note: Example for Additional JDBC Parameters: \"parameterName1=value1&&parameterName2=value2\"",
+            "This option only applies when deploying and running in the Talend Runtime"
+          ]
+        },
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 44,
+          "distinct_values": 1,
+          "examples": [
+            "tDBConnection_1"
+          ]
+        },
+        "CONNECTION_TYPE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 44,
+          "distinct_values": 1,
+          "examples": [
+            "ORACLE_SID"
+          ]
+        },
+        "CURSOR_SIZE": {
+          "field": "TEXT",
+          "nodes_with_value": 44,
+          "distinct_values": 2,
+          "examples": [
+            "1000",
+            "50000"
+          ]
+        },
+        "DB_VERSION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 44,
+          "distinct_values": 1,
+          "examples": [
+            "ORACLE_18"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 44,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 44,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "JDBC_URL": {
+          "field": "TEXT",
+          "nodes_with_value": 44,
+          "distinct_values": 1,
+          "examples": [
+            "\"jdbc:oracle:oci:/@talend\""
+          ]
+        },
+        "MAPPING": {
+          "field": "MAPPING_TYPE",
+          "nodes_with_value": 44,
+          "distinct_values": 1,
+          "examples": [
+            "oracle_id"
+          ]
+        },
+        "PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 44,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 44,
+          "distinct_values": 1,
+          "examples": [
+            "\"1521\""
+          ]
+        },
+        "QUERY": {
+          "field": "MEMO_SQL",
+          "nodes_with_value": 44,
+          "distinct_values": 31,
+          "examples": [
+            "\"SELECT \r\n  CODE_COMBINATION_ID, \r\n  LAST_UPDATE_DATE, \r\n  LAST_UPDATED_BY, \r\n  CHART_OF_ACCOUNTS_ID, \r\n  DETAIL_POSTING",
+            "\"SELECT \r\n  CUSTOMER_TRX_ID, \r\n  LAST_UPDATE_DATE, \r\n  LAST_UPDATED_BY, \r\n  CREATION_DATE, \r\n  CREATED_BY, \r\n  LAST_UPDA",
+            "\"SELECT \r\n  CUSTOMER_TRX_LINE_ID, \r\n  LAST_UPDATE_DATE, \r\n  LAST_UPDATED_BY, \r\n  CREATION_DATE, \r\n  CREATED_BY, \r\n  LAST"
+          ]
+        },
+        "QUERYSTORE:QUERYSTORE_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 44,
+          "distinct_values": 1,
+          "examples": [
+            "BUILT_IN"
+          ]
+        },
+        "TRIM_COLUMN": {
+          "field": "TABLE",
+          "nodes_with_value": 44,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "TYPE": {
+          "field": "TEXT",
+          "nodes_with_value": 44,
+          "distinct_values": 1,
+          "examples": [
+            "Oracle"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 44,
+          "distinct_values": 4,
+          "examples": [
+            "tDBInput_3",
+            "tDBInput_5",
+            "tDBInput_4"
+          ]
+        },
+        "USER": {
+          "field": "TEXT",
+          "nodes_with_value": 44,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "USE_EXISTING_CONNECTION": {
+          "field": "CHECK",
+          "nodes_with_value": 44,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TRIM_ALL_COLUMN": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "USE_CURSOR": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tFileInputDelimited": {
+      "nodes": 40,
+      "nodes_active": 40,
+      "jobs": 20,
+      "example_jobs": [
+        "employee_master_1/employee_master_stg_0.4.item",
+        "infinity_member_merge2/infinity_member_PNB_0.1.item",
+        "infinity_member_merge2/infinity_member_LMS_0.1.item",
+        "infinity_member_merge2/infinity_member_TURTLEMINT_0.1.item",
+        "infinity_member_merge2/infinity_member_MANNAPURAM_0.1.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 2
+      },
+      "connectors_out": {
+        "FLOW": 40
+      },
+      "parameters": {
+        "CSVROWSEPARATOR": {
+          "field": "OPENED_LIST",
+          "nodes_with_value": 40,
+          "distinct_values": 1,
+          "examples": [
+            "\"\\n\""
+          ]
+        },
+        "DECIMAL_SEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 40,
+          "distinct_values": 1,
+          "examples": [
+            "\".\""
+          ]
+        },
+        "DECODE_COLS": {
+          "field": "TABLE",
+          "nodes_with_value": 40,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 40,
+          "distinct_values": 2,
+          "examples": [
+            "\"ISO-8859-15\"",
+            "\"US-ASCII\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 40,
+          "distinct_values": 2,
+          "examples": [
+            "ISO-8859-15",
+            "CUSTOM"
+          ]
+        },
+        "ESCAPE_CHAR": {
+          "field": "TEXT",
+          "nodes_with_value": 40,
+          "distinct_values": 2,
+          "examples": [
+            "\"\"\"",
+            "\"\\\"\""
+          ]
+        },
+        "FIELDSEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 40,
+          "distinct_values": 3,
+          "examples": [
+            "\";\"",
+            "\",\"",
+            "\"|\""
+          ]
+        },
+        "FILENAME": {
+          "field": "FILE",
+          "nodes_with_value": 40,
+          "distinct_values": 3,
+          "examples": [
+            "context.output+context.partner_code+\"out.txt\"",
+            "\"\"+context.file_path+\"/\"+context.file_name1+\"\"",
+            "\"\"+context.file_path+\"/\"+context.file_name4+\"\""
+          ]
+        },
+        "FILENAMETEXT": {
+          "field": "LABEL",
+          "nodes_with_value": 40,
+          "distinct_values": 1,
+          "examples": [
+            "\"When the input source is a stream or a zip file,footer and random shouldn't be bigger than 0.\""
+          ]
+        },
+        "FOOTER": {
+          "field": "TEXT",
+          "nodes_with_value": 40,
+          "distinct_values": 1,
+          "examples": [
+            "0"
+          ]
+        },
+        "HEADER": {
+          "field": "TEXT",
+          "nodes_with_value": 40,
+          "distinct_values": 2,
+          "examples": [
+            "0",
+            "1"
+          ]
+        },
+        "NB_RANDOM": {
+          "field": "TEXT",
+          "nodes_with_value": 40,
+          "distinct_values": 1,
+          "examples": [
+            "10"
+          ]
+        },
+        "ROWSEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 40,
+          "distinct_values": 1,
+          "examples": [
+            "\"\\n\""
+          ]
+        },
+        "SCHEMA_OPT_NUM": {
+          "field": "TEXT",
+          "nodes_with_value": 40,
+          "distinct_values": 1,
+          "examples": [
+            "100"
+          ]
+        },
+        "TEMP_DIR": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 40,
+          "distinct_values": 2,
+          "examples": [
+            "\"D:/Talend software/Talend\"",
+            "\"D:/Suraj V Workspace\""
+          ]
+        },
+        "TEXT_ENCLOSURE": {
+          "field": "TEXT",
+          "nodes_with_value": 40,
+          "distinct_values": 2,
+          "examples": [
+            "\"\"\"",
+            "\"\\\"\""
+          ]
+        },
+        "THOUSANDS_SEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 40,
+          "distinct_values": 1,
+          "examples": [
+            "\",\""
+          ]
+        },
+        "TRIMSELECT": {
+          "field": "TABLE",
+          "nodes_with_value": 40,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 40,
+          "distinct_values": 3,
+          "examples": [
+            "tFileInputDelimited_1",
+            "tFileInputDelimited_2",
+            "tFileInputDelimited_3"
+          ]
+        },
+        "REMOVE_EMPTY_ROW": {
+          "field": "CHECK",
+          "nodes_with_value": 38,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TRIMALL": {
+          "field": "CHECK",
+          "nodes_with_value": 38,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 38,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SCHEMA_REJECT:REPOSITORY_SCHEMA_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "_rDL2oGbwEe-C15Mn2u4-Ng - metadata"
+          ]
+        },
+        "SCHEMA_REJECT:SCHEMA_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "REPOSITORY"
+          ]
+        },
+        "CSV_OPTION": {
+          "field": "CHECK",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tLoop": {
+      "nodes": 39,
+      "nodes_active": 39,
+      "jobs": 32,
+      "example_jobs": [
+        "dfr_info_dependancy_status_check/dfr_info_dependancy_status_check_0.1.item",
+        "dfr_offering_dependancy_status_check/dfr_offering_dependancy_status_check_0.1.item",
+        "renewed_info_dependancy_status_check/renewed_info_dependancy_status_check_0.1.item",
+        "portability_master_dependancy_status_check/portability_master_dependancy_status_check_0.1.item",
+        "lead_master_limited_dependancy_status_check/lead_master_limited_dependancy_status_check_0.1.item"
+      ],
+      "connectors_in": {
+        "SUBJOB_OK": 10
+      },
+      "connectors_out": {
+        "ITERATE": 39,
+        "SUBJOB_OK": 39
+      },
+      "parameters": {
+        "CONDITION": {
+          "field": "TEXT",
+          "nodes_with_value": 39,
+          "distinct_values": 4,
+          "examples": [
+            "i<=20",
+            "i<context.cnt",
+            "i<=1"
+          ]
+        },
+        "DECLARATION": {
+          "field": "TEXT",
+          "nodes_with_value": 39,
+          "distinct_values": 1,
+          "examples": [
+            "int i=0"
+          ]
+        },
+        "FROM": {
+          "field": "TEXT",
+          "nodes_with_value": 39,
+          "distinct_values": 2,
+          "examples": [
+            "(Integer)globalMap.get(\"MinId\")",
+            "1"
+          ]
+        },
+        "INCREASE": {
+          "field": "CHECK",
+          "nodes_with_value": 39,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "ITERATION": {
+          "field": "TEXT",
+          "nodes_with_value": 39,
+          "distinct_values": 1,
+          "examples": [
+            "i++"
+          ]
+        },
+        "STEP": {
+          "field": "TEXT",
+          "nodes_with_value": 39,
+          "distinct_values": 1,
+          "examples": [
+            "1"
+          ]
+        },
+        "TO": {
+          "field": "TEXT",
+          "nodes_with_value": 39,
+          "distinct_values": 2,
+          "examples": [
+            "(Integer)globalMap.get(\"MaxId\")",
+            "10"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 39,
+          "distinct_values": 4,
+          "examples": [
+            "tLoop_1",
+            "tLoop_3",
+            "tLoop_4"
+          ]
+        },
+        "WHILELOOP": {
+          "field": "RADIO",
+          "nodes_with_value": 39,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tSleep": {
+      "nodes": 29,
+      "nodes_active": 24,
+      "jobs": 29,
+      "example_jobs": [
+        "dfr_info_dependancy_status_check/dfr_info_dependancy_status_check_0.1.item",
+        "dfr_offering_dependancy_status_check/dfr_offering_dependancy_status_check_0.1.item",
+        "renewed_info_dependancy_status_check/renewed_info_dependancy_status_check_0.1.item",
+        "portability_master_dependancy_status_check/portability_master_dependancy_status_check_0.1.item",
+        "lead_master_limited_dependancy_status_check/lead_master_limited_dependancy_status_check_0.1.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 24
+      },
+      "connectors_out": {},
+      "parameters": {
+        "PAUSE": {
+          "field": "TEXT",
+          "nodes_with_value": 29,
+          "distinct_values": 2,
+          "examples": [
+            "900",
+            "3600"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 29,
+          "distinct_values": 1,
+          "examples": [
+            "tSleep_1"
+          ]
+        }
+      }
+    },
+    "JDBCConnection": {
+      "nodes": 24,
+      "nodes_active": 24,
+      "jobs": 24,
+      "example_jobs": [
+        "NIVA_BEACON_XXNB_AR_PRMIM_INUBE_DATA_STAGING/NIVA_BEACON_XXNB_AR_PRMIM_INUBE_DATA_STAGING_0.9.item",
+        "NIVA_GODSEYE_LEAD_SOURCE_CATEGORY/NIVA_GODSEYE_LEAD_SOURCE_CATEGORY_0.1.item",
+        "NIVA_GODSEYE_LEAD_COMMENTS/NIVA_GODSEYE_LEAD_COMMENTS_0.1.item",
+        "NIVA_GODSEYE_SOURCE_PARAM_CATEGORY_STAGING/NIVA_GODSEYE_SOURCE_PARAM_CATEGORY_STAGING_0.2.item",
+        "NIVA_GODSEYE_DNC_NUMBER/NIVA_GODSEYE_DNC_NUMBER_0.2.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 24
+      },
+      "connectors_out": {
+        "COMPONENT_OK": 24,
+        "COMPONENT_ERROR": 24
+      },
+      "parameters": {
+        "QUERYSTORE:QUERYSTORE_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "BUILT_IN"
+          ]
+        },
+        "TACOKIT_COMPONENT_ID": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "bmV3amRiYyNKREJDI0lucHV0Connection"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 2,
+          "examples": [
+            "tDBConnection_4",
+            "tDBConnection_1"
+          ]
+        },
+        "configuration.__version": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "-1"
+          ]
+        },
+        "configuration.connectionTimeOut": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "30"
+          ]
+        },
+        "configuration.connectionValidationTimeOut": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "10"
+          ]
+        },
+        "configuration.dbMapping": {
+          "field": "MAPPING_TYPE",
+          "nodes_with_value": 24,
+          "distinct_values": 2,
+          "examples": [
+            "mysql_id",
+            "\"mysql_id\""
+          ]
+        },
+        "configuration.jdbcClass": {
+          "field": "TACOKIT_VALUE_SELECTION",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "context.dbclass"
+          ]
+        },
+        "configuration.jdbcDriver": {
+          "field": "TABLE",
+          "nodes_with_value": 24,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "configuration.jdbcUrl": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "context.javaurl"
+          ]
+        },
+        "configuration.password": {
+          "field": "PASSWORD",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "context.dbpassword"
+          ]
+        },
+        "configuration.port": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 2,
+          "examples": [
+            "80",
+            "\"80\""
+          ]
+        },
+        "configuration.setRawUrl": {
+          "field": "CHECK",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "configuration.userId": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "context.dbusername"
+          ]
+        },
+        "configuration.useAutoCommit": {
+          "field": "CHECK",
+          "nodes_with_value": 22,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "configuration.snowflakeAuth.authenticationType": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 15,
+          "distinct_values": 1,
+          "examples": [
+            "BASIC"
+          ]
+        },
+        "configuration.snowflakeAuth.grantType": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 15,
+          "distinct_values": 1,
+          "examples": [
+            "CLIENT_CREDENTIALS"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "configuration.authenticationType": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 9,
+          "distinct_values": 2,
+          "examples": [
+            "BASIC",
+            "\"BASIC\""
+          ]
+        },
+        "configuration.grantType": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 9,
+          "distinct_values": 1,
+          "examples": [
+            "CLIENT_CREDENTIALS"
+          ]
+        },
+        "PROPERTY:PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "REPOSITORY"
+          ]
+        },
+        "PROPERTY:REPOSITORY_PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "_eb9I4B89Ee-YDKzFEcoXHQ"
+          ]
+        },
+        "configuration.dbType": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "JDBC"
+          ]
+        }
+      }
+    },
+    "tMSSqlInput": {
+      "nodes": 24,
+      "nodes_active": 24,
+      "jobs": 10,
+      "example_jobs": [
+        "NIVA_ABACUS_CONTRACTMASTER_STAGING/NIVA_ABACUS_CONTRACTMASTER_STAGING_0.1.item",
+        "NIVA_CRM_STRINGMAPBASE/NIVA_CRM_STRINGMAPBASE_0.1.item",
+        "NIVA_ABACUS_SERVICE_REQUEST_STATUS_MASTER_STAGING/NIVA_ABACUS_SERVICE_REQUEST_STATUS_MASTER_STAGING_0.1.item",
+        "NIVA_ABACUS_CONTRACT_GROUP_MASTER_STAGING/NIVA_ABACUS_CONTRACT_GROUP_MASTER_STAGING_0.1.item",
+        "NIVA_ABACUS_SERVICE_REQUEST_TYPE_LIST_STAGING/NIVA_ABACUS_SERVICE_REQUEST_TYPE_LIST_STAGING_0.1.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 24
+      },
+      "connectors_out": {
+        "FLOW": 24
+      },
+      "parameters": {
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 24,
+          "distinct_values": 2,
+          "examples": [
+            "tDBConnection_1",
+            "tDBConnection_5"
+          ]
+        },
+        "DRIVER": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "MSSQL_PROP"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "MAPPING": {
+          "field": "MAPPING_TYPE",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "id_MSSQL"
+          ]
+        },
+        "NOTE": {
+          "field": "LABEL",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "This option only applies when deploying and running in the Talend Runtime"
+          ]
+        },
+        "PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 24,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "\"1433\""
+          ]
+        },
+        "QUERY": {
+          "field": "MEMO_SQL",
+          "nodes_with_value": 24,
+          "distinct_values": 12,
+          "examples": [
+            "\"SELECT \r\n  ObjectTypeCode, \r\n  AttributeName, \r\n  AttributeValue, \r\n  LangId, \r\n  OrganizationId, \r\n  Value, \r\n  Displa",
+            "\"SELECT \r\n  mbh_branchId, \r\n  CreatedOn, \r\n  CreatedBy, \r\n  ModifiedOn, \r\n  ModifiedBy, \r\n  CreatedOnBehalfBy, \r\n  Modif",
+            "\"SELECT ContractId,\r\n\t\tPolicyNumber,\r\n\t\tContractNumber,\r\n\t\tContractDescription,\r\n\t\tStartDate,\r\n\t\tEndDate,\r\n\t\tTenure,\r\n\t\t"
+          ]
+        },
+        "QUERYSTORE:QUERYSTORE_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "BUILT_IN"
+          ]
+        },
+        "QUERY_TIMEOUT_IN_SECONDS": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "30"
+          ]
+        },
+        "TRIM_COLUMN": {
+          "field": "TABLE",
+          "nodes_with_value": 24,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "TYPE": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "MSSQL"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 4,
+          "examples": [
+            "tDBInput_3",
+            "tDBInput_5",
+            "tDBInput_4"
+          ]
+        },
+        "USER": {
+          "field": "TEXT",
+          "nodes_with_value": 24,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "USE_EXISTING_CONNECTION": {
+          "field": "CHECK",
+          "nodes_with_value": 24,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tFileOutputDelimited": {
+      "nodes": 21,
+      "nodes_active": 19,
+      "jobs": 20,
+      "example_jobs": [
+        "member_benefit_premium/member_benefit_premium_1.6.item",
+        "infinity_member_merge2/infinity_member_PNB_0.1.item",
+        "infinity_member_merge2/infinity_member_LMS_0.1.item",
+        "infinity_member_merge2/infinity_member_TURTLEMINT_0.1.item",
+        "infinity_member_merge2/infinity_member_MANNAPURAM_0.1.item"
+      ],
+      "connectors_in": {
+        "FLOW": 21
+      },
+      "connectors_out": {},
+      "parameters": {
+        "CREATE": {
+          "field": "CHECK",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "CSVROWSEPARATOR": {
+          "field": "OPENED_LIST",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "\"\\n\""
+          ]
+        },
+        "DECIMAL_SEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "\".\""
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "ESCAPE_CHAR": {
+          "field": "TEXT",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "\"\"\""
+          ]
+        },
+        "FIELDSEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "\";\""
+          ]
+        },
+        "FILENAME": {
+          "field": "FILE",
+          "nodes_with_value": 21,
+          "distinct_values": 2,
+          "examples": [
+            "context.output+context.partner_code+\"out.txt\"",
+            "\"C:/Users/sp00561/Documents/member_benefit/test/maximus_out.csv\""
+          ]
+        },
+        "FLUSHONROW_NUM": {
+          "field": "TEXT",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "1"
+          ]
+        },
+        "OS_LINE_SEPARATOR_AS_ROW_SEPARATOR": {
+          "field": "CHECK",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "ROWSEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "\"\\n\""
+          ]
+        },
+        "SCHEMA_OPT_NUM": {
+          "field": "TEXT",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "90"
+          ]
+        },
+        "SPLIT_EVERY": {
+          "field": "TEXT",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "1000"
+          ]
+        },
+        "STREAMNAME": {
+          "field": "TEXT",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "outputStream"
+          ]
+        },
+        "TEXT_ENCLOSURE": {
+          "field": "TEXT",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "\"\"\""
+          ]
+        },
+        "THOUSANDS_SEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 21,
+          "distinct_values": 1,
+          "examples": [
+            "\",\""
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 21,
+          "distinct_values": 2,
+          "examples": [
+            "tFileOutputDelimited_1",
+            "tFileOutputDelimited_3"
+          ]
+        },
+        "APPEND": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "FILE_EXIST_EXCEPTION": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "INCLUDEHEADER": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tMSSqlConnection": {
+      "nodes": 17,
+      "nodes_active": 17,
+      "jobs": 17,
+      "example_jobs": [
+        "employee_target_to_sql/employee_target_to_sql_0.6.item",
+        "banca_retail_login_dump/banca_retail_login_dump_0.9.item",
+        "branch_ra_to_sql/branch_ra_to_sql_0.6.item",
+        "banca_group_login_dump/banca_group_login_dump_0.9.item",
+        "master_agency_to_sql/master_agency_to_sql_0.3.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 11,
+        "SUBJOB_OK": 6
+      },
+      "connectors_out": {
+        "COMPONENT_ERROR": 18,
+        "COMPONENT_OK": 10,
+        "SUBJOB_OK": 7
+      },
+      "parameters": {
+        "DBNAME": {
+          "field": "TEXT",
+          "nodes_with_value": 17,
+          "distinct_values": 3,
+          "examples": [
+            "context.sourcedbdatabase",
+            "context.targetdbdatabase",
+            "context.CRM_Database"
+          ]
+        },
+        "DRIVER": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 17,
+          "distinct_values": 2,
+          "examples": [
+            "MSSQL_PROP",
+            "JTDS"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 17,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 17,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "HOST": {
+          "field": "TEXT",
+          "nodes_with_value": 17,
+          "distinct_values": 3,
+          "examples": [
+            "context.sourcedbserver",
+            "context.targetdbserver",
+            "context.CRM_Server"
+          ]
+        },
+        "NOTE": {
+          "field": "LABEL",
+          "nodes_with_value": 17,
+          "distinct_values": 1,
+          "examples": [
+            "This option only applies when deploying and running in the Talend Runtime"
+          ]
+        },
+        "PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 17,
+          "distinct_values": 1,
+          "examples": [
+            "context.targetdbpassword"
+          ]
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 17,
+          "distinct_values": 3,
+          "examples": [
+            "context.sourcedbport",
+            "context.targetdbport",
+            "context.CRM_Port"
+          ]
+        },
+        "SCHEMA_DB": {
+          "field": "TEXT",
+          "nodes_with_value": 17,
+          "distinct_values": 4,
+          "examples": [
+            "context.targetdbmainschema",
+            "context.sourcedbmainschema",
+            "context.CRM_Schema"
+          ]
+        },
+        "TYPE": {
+          "field": "TEXT",
+          "nodes_with_value": 17,
+          "distinct_values": 2,
+          "examples": [
+            "MSSQL",
+            "POSTGRESQL"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 17,
+          "distinct_values": 3,
+          "examples": [
+            "tDBConnection_1",
+            "tDBConnection_3",
+            "tDBConnection_5"
+          ]
+        },
+        "USER": {
+          "field": "TEXT",
+          "nodes_with_value": 17,
+          "distinct_values": 3,
+          "examples": [
+            "context.sourcedbusername",
+            "context.targetdbusername",
+            "context.CRM_Login"
+          ]
+        },
+        "PROPERTIES": {
+          "field": "TEXT",
+          "nodes_with_value": 11,
+          "distinct_values": 4,
+          "examples": [
+            "context.sourcejavaurl",
+            "context.CRM_AdditionalParams",
+            "\"trustServerCertificate=true\""
+          ]
+        },
+        "AUTO_COMMIT": {
+          "field": "CHECK",
+          "nodes_with_value": 7,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "PROPERTY:PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "REPOSITORY"
+          ]
+        },
+        "PROPERTY:REPOSITORY_PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "_ugRKsAd7Ee-Lrf3rXkBN9w"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "ACTIVE_DIR_AUTH_MODE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "PASSWORD"
+          ]
+        }
+      }
+    },
+    "tMSSqlClose": {
+      "nodes": 15,
+      "nodes_active": 15,
+      "jobs": 15,
+      "example_jobs": [
+        "employee_target_to_sql/employee_target_to_sql_0.6.item",
+        "banca_retail_login_dump/banca_retail_login_dump_0.9.item",
+        "branch_ra_to_sql/branch_ra_to_sql_0.6.item",
+        "banca_group_login_dump/banca_group_login_dump_0.9.item",
+        "master_agency_to_sql/master_agency_to_sql_0.3.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 9,
+        "SUBJOB_OK": 6
+      },
+      "connectors_out": {
+        "SUBJOB_OK": 14
+      },
+      "parameters": {
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 15,
+          "distinct_values": 3,
+          "examples": [
+            "tDBConnection_1",
+            "tDBConnection_3",
+            "tDBConnection_5"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 15,
+          "distinct_values": 3,
+          "examples": [
+            "tDBClose_1",
+            "tDBClose_2",
+            "tDBClose_3"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tLibraryLoad": {
+      "nodes": 14,
+      "nodes_active": 14,
+      "jobs": 7,
+      "example_jobs": [
+        "entity_address_infinity/entity_address_infinity_1.1.item",
+        "nominee_master_infinity/nominee_master_infinity_1.5.item",
+        "application_product_infinity/application_product_infinity_1.8.item",
+        "financialreceiptdetails_infinity/financialreceiptdetails_infinity_0.11.item",
+        "customer_master_infinity/customer_master_infinity_0.13.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 14
+      },
+      "connectors_out": {
+        "COMPONENT_OK": 14
+      },
+      "parameters": {
+        "IMPORT": {
+          "field": "MEMO_IMPORT",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "//import java.util.List;"
+          ]
+        },
+        "LIBRARY": {
+          "field": "MODULE_LIST",
+          "nodes_with_value": 14,
+          "distinct_values": 2,
+          "examples": [
+            "\"mvn:org.postgresql/postgresql/42.2.14/jar\"",
+            "\"mvn:org.talend.libraries/activation-1.1/6.0.0/jar\""
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 2,
+          "examples": [
+            "tLibraryLoad_1",
+            "tLibraryLoad_2"
+          ]
+        }
+      }
+    },
+    "tOracleConnection": {
+      "nodes": 14,
+      "nodes_active": 14,
+      "jobs": 14,
+      "example_jobs": [
+        "NIVA_CCM_ERRORHISTORY_STAGING_/NIVA_CCM_ERRORHISTORY_STAGING__0.1.item",
+        "NIVA_CCM_JOB_STAGING_/NIVA_CCM_JOB_STAGING__0.1.item",
+        "NIVA_CCM_JOBDETAILS_STAGING_/NIVA_CCM_JOBDETAILS_STAGING__0.1.item",
+        "NIVA_BEACON_GL_JE_CATEGORIES_TL_STAGING/NIVA_BEACON_GL_JE_CATEGORIES_TL_STAGING_0.1.item",
+        "NIVA_BEACON_GL_JE_SOURCES_TL_STAGING/NIVA_BEACON_GL_JE_SOURCES_TL_STAGING_0.1.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 14
+      },
+      "connectors_out": {
+        "COMPONENT_ERROR": 17,
+        "COMPONENT_OK": 14
+      },
+      "parameters": {
+        "NOTE": {
+          "field": "LABEL",
+          "nodes_with_value": 28,
+          "distinct_values": 2,
+          "examples": [
+            "*Note: Example for Additional JDBC Parameters: \"parameterName1=value1&&parameterName2=value2\"",
+            "This option only applies when deploying and running in the Talend Runtime"
+          ]
+        },
+        "CONNECTION_TYPE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 14,
+          "distinct_values": 2,
+          "examples": [
+            "ORACLE_SID",
+            "ORACLE_SERVICE_NAME"
+          ]
+        },
+        "DBNAME": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 2,
+          "examples": [
+            "context.dbdatabase",
+            "context.CCD_ServiceName"
+          ]
+        },
+        "DB_VERSION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "ORACLE_18"
+          ]
+        },
+        "DISABLE_CBC_PROTECTION": {
+          "field": "CHECK",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "HOST": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 2,
+          "examples": [
+            "context.dbserver",
+            "context.CCD_Server"
+          ]
+        },
+        "JDBC_URL": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "\"jdbc:oracle:thin:USER/MDP@server\""
+          ]
+        },
+        "LOCAL_SERVICE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 2,
+          "examples": [
+            "context.dbdatabase",
+            "context.CCD_ServiceName"
+          ]
+        },
+        "PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 14,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 2,
+          "examples": [
+            "context.dbport",
+            "context.CCD_Port"
+          ]
+        },
+        "SCHEMA_DB": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 2,
+          "examples": [
+            "context.sourcedbmainschema",
+            "context.CCD_Schema"
+          ]
+        },
+        "SSL_KEYSTORE_PASSWORD": {
+          "field": "PASSWORD",
+          "nodes_with_value": 14,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "SSL_TRUSTSERVER_PASSWORD": {
+          "field": "PASSWORD",
+          "nodes_with_value": 14,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "TYPE": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 2,
+          "examples": [
+            "PostgreSQL",
+            "ORACLE_SERVICE_NAME"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 1,
+          "examples": [
+            "tDBConnection_1"
+          ]
+        },
+        "USER": {
+          "field": "TEXT",
+          "nodes_with_value": 14,
+          "distinct_values": 2,
+          "examples": [
+            "context.dbusername",
+            "context.CCD_Login"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "PROPERTIES": {
+          "field": "TEXT",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "context.CCD_AdditionalParams"
+          ]
+        },
+        "PROPERTY:PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "REPOSITORY"
+          ]
+        },
+        "PROPERTY:REPOSITORY_PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "_PbJK4MabEe-De90wFO_97w"
+          ]
+        },
+        "RAC_URL": {
+          "field": "TEXT",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "context.CCD_Server"
+          ]
+        }
+      }
+    },
+    "tFileInputExcel": {
+      "nodes": 12,
+      "nodes_active": 8,
+      "jobs": 7,
+      "example_jobs": [
+        "customer_neft/customer_neft_0.4.item",
+        "external_employee_hierarchy/external_emp_hierarchy_stg_0.2.item",
+        "employee_master_2/ado_master_stg_0.4.item",
+        "iib_15_input_data/iib_15_input_data_0.4.item",
+        "employee__master_3/genius_master_stg_0.3.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 7,
+        "SUBJOB_OK": 1,
+        "ITERATE": 1
+      },
+      "connectors_out": {
+        "FLOW": 12,
+        "SUBJOB_OK": 2
+      },
+      "parameters": {
+        "DATESELECT": {
+          "field": "TABLE",
+          "nodes_with_value": 12,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "DECIMAL_SEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 12,
+          "distinct_values": 2,
+          "examples": [
+            "\".\"",
+            "'.'"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 12,
+          "distinct_values": 2,
+          "examples": [
+            "\"ISO-8859-15\"",
+            "\"UTF-8\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 12,
+          "distinct_values": 2,
+          "examples": [
+            "ISO-8859-15",
+            "UTF-8"
+          ]
+        },
+        "FILENAME": {
+          "field": "FILE",
+          "nodes_with_value": 12,
+          "distinct_values": 10,
+          "examples": [
+            "\"\"+context.file_path+\"/\"+context.file_name1+\"\"",
+            "\"\"+context.file_path+\"/\"+context.file_name2+\"\"",
+            "\"\"+context.file_path+\"/\"+context.ado_file_name+\"\""
+          ]
+        },
+        "FIRST_COLUMN": {
+          "field": "TEXT",
+          "nodes_with_value": 12,
+          "distinct_values": 1,
+          "examples": [
+            "1"
+          ]
+        },
+        "FOOTER": {
+          "field": "TEXT",
+          "nodes_with_value": 12,
+          "distinct_values": 1,
+          "examples": [
+            "0"
+          ]
+        },
+        "FORMAT_DATE_CELLS": {
+          "field": "CHECK",
+          "nodes_with_value": 12,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "GENERATION_MODE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 12,
+          "distinct_values": 1,
+          "examples": [
+            "USER_MODE"
+          ]
+        },
+        "HEADER": {
+          "field": "TEXT",
+          "nodes_with_value": 12,
+          "distinct_values": 2,
+          "examples": [
+            "1",
+            "8"
+          ]
+        },
+        "INCLUDE_PHONETICRUNS": {
+          "field": "CHECK",
+          "nodes_with_value": 12,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "PASSWORD": {
+          "field": "PASSWORD",
+          "nodes_with_value": 12,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "THOUSANDS_SEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 12,
+          "distinct_values": 2,
+          "examples": [
+            "\",\"",
+            "','"
+          ]
+        },
+        "TRIMSELECT": {
+          "field": "TABLE",
+          "nodes_with_value": 12,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 12,
+          "distinct_values": 4,
+          "examples": [
+            "tFileInputExcel_1",
+            "tFileInputExcel_2",
+            "tFileInputExcel_3"
+          ]
+        },
+        "VERSION_2007": {
+          "field": "CHECK",
+          "nodes_with_value": 12,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SHEETLIST": {
+          "field": "TABLE",
+          "nodes_with_value": 10,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "DIE_ON_ERROR": {
+          "field": "CHECK",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TRIMALL": {
+          "field": "CHECK",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "ALL_SHEETS": {
+          "field": "CHECK",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SCHEMA_REJECT:REPOSITORY_SCHEMA_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 2,
+          "distinct_values": 2,
+          "examples": [
+            "_8MqcoGUaEe-YaO5-YhtruA - metadata",
+            "_jSqO0EgeEe-3xK3M0UlhHA - metadata"
+          ]
+        },
+        "SCHEMA_REJECT:SCHEMA_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "REPOSITORY"
+          ]
+        },
+        "STOPREAD_ON_EMPTYROW": {
+          "field": "CHECK",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tFilterRow": {
+      "nodes": 10,
+      "nodes_active": 10,
+      "jobs": 3,
+      "example_jobs": [
+        "member_benefit_limit/member_benefit_limit_1.4.item",
+        "policy_benefit_limit_issuance/policy_benefit_limit_issuance_1.9.item",
+        "policy_benefit_limit_login/policy_benefit_limit_login_1.3.item"
+      ],
+      "connectors_in": {
+        "FLOW": 10
+      },
+      "connectors_out": {
+        "FILTER": 10
+      },
+      "parameters": {
+        "ADVANCED_COND": {
+          "field": "MEMO_JAVA",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "// code sample : use input_row to define the condition.\n// input_row.columnName1.equals(\"foo\") ||!(input_row.columnName2"
+          ]
+        },
+        "CONDITIONS": {
+          "field": "TABLE",
+          "nodes_with_value": 10,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "LOGICAL_OP": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "&&"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 6,
+          "examples": [
+            "tFilterRow_2",
+            "tFilterRow_32",
+            "tFilterRow_37"
+          ]
+        }
+      }
+    },
+    "tMSSqlOutput": {
+      "nodes": 10,
+      "nodes_active": 8,
+      "jobs": 7,
+      "example_jobs": [
+        "employee_target_to_sql/employee_target_to_sql_0.6.item",
+        "banca_retail_login_dump/banca_retail_login_dump_0.9.item",
+        "branch_ra_to_sql/branch_ra_to_sql_0.6.item",
+        "banca_group_login_dump/banca_group_login_dump_0.9.item",
+        "master_agency_to_sql/master_agency_to_sql_0.3.item"
+      ],
+      "connectors_in": {
+        "FLOW": 10
+      },
+      "connectors_out": {},
+      "parameters": {
+        "NOTE": {
+          "field": "LABEL",
+          "nodes_with_value": 20,
+          "distinct_values": 2,
+          "examples": [
+            "NOTE: batch size must be less than or equal to total number of parameter markers divided by number of columns",
+            "This option only applies when deploying and running in the Talend Runtime"
+          ]
+        },
+        "BATCH_SIZE": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "10000"
+          ]
+        },
+        "COMMIT_EVERY": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "10000"
+          ]
+        },
+        "DATA_ACTION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "INSERT"
+          ]
+        },
+        "DBNAME": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "\"PROD_CRM_Spectrum_Sync\""
+          ]
+        },
+        "DRIVER": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "MSSQL_PROP"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "FIELD_OPTIONS": {
+          "field": "TABLE",
+          "nodes_with_value": 10,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "HOST": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "\"172.23.119.20\""
+          ]
+        },
+        "IDENTITY_FIELD": {
+          "field": "COLUMN_LIST",
+          "nodes_with_value": 10,
+          "distinct_values": 6,
+          "examples": [
+            "ApplicationNumber",
+            "From_Date",
+            "file_id"
+          ]
+        },
+        "MAPPING": {
+          "field": "MAPPING_TYPE",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "id_MSSQL"
+          ]
+        },
+        "PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 10,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "\"1433\""
+          ]
+        },
+        "QUERY_TIMEOUT_IN_SECONDS": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "30"
+          ]
+        },
+        "START_VALUE": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "1"
+          ]
+        },
+        "STEP": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "1"
+          ]
+        },
+        "TABLE": {
+          "field": "DBTABLE",
+          "nodes_with_value": 10,
+          "distinct_values": 2,
+          "examples": [
+            "context.target_table_name",
+            "\"Sisense_Agency_Master_Temp\""
+          ]
+        },
+        "TABLE_ACTION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 10,
+          "distinct_values": 3,
+          "examples": [
+            "NONE",
+            "TRUNCATE",
+            "CLEAR"
+          ]
+        },
+        "TYPE": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "MSSQL"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 4,
+          "examples": [
+            "tDBOutput_9",
+            "tDBOutput_3",
+            "tDBOutput_1"
+          ]
+        },
+        "USER": {
+          "field": "TEXT",
+          "nodes_with_value": 10,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "USE_BATCH_SIZE": {
+          "field": "CHECK",
+          "nodes_with_value": 10,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 9,
+          "distinct_values": 1,
+          "examples": [
+            "tDBConnection_3"
+          ]
+        },
+        "USE_EXISTING_CONNECTION": {
+          "field": "CHECK",
+          "nodes_with_value": 9,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "PROPERTY:PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "REPOSITORY"
+          ]
+        },
+        "PROPERTY:REPOSITORY_PROPERTY_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "_2FCoEKZKEe-HWJKcKEWQDw"
+          ]
+        },
+        "DIE_ON_ERROR": {
+          "field": "CHECK",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "ACTIVE_DIR_AUTH_MODE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "PASSWORD"
+          ]
+        },
+        "SCHEMA_FLOW:REPOSITORY_SCHEMA_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "_2FCoEKZKEe-HWJKcKEWQDw - Sisense_Agency_Master_Temp"
+          ]
+        },
+        "SCHEMA_FLOW:SCHEMA_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "REPOSITORY"
+          ]
+        }
+      }
+    },
+    "tLogRow": {
+      "nodes": 9,
+      "nodes_active": 2,
+      "jobs": 6,
+      "example_jobs": [
+        "OHI JOBS/qlik_api_call/qlik_api_call_0.3.item",
+        "qlik_api_call/qlik_api_call_0.3.item",
+        "claims_registartion_detail/claims_registartion_detail_phoenix_1.5.item",
+        "member_benefit_premium/member_benefit_premium_1.6.item",
+        "member_benefit_premium2/member_benefit_premium2_1.8.item"
+      ],
+      "connectors_in": {
+        "FLOW": 6
+      },
+      "connectors_out": {
+        "FLOW": 2
+      },
+      "parameters": {
+        "FIELDSEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 9,
+          "distinct_values": 1,
+          "examples": [
+            "\"|\""
+          ]
+        },
+        "LENGTHS": {
+          "field": "TABLE",
+          "nodes_with_value": 9,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PRINT_UNIQUE": {
+          "field": "RADIO",
+          "nodes_with_value": 9,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SCHEMA_OPT_NUM": {
+          "field": "TEXT",
+          "nodes_with_value": 9,
+          "distinct_values": 1,
+          "examples": [
+            "100"
+          ]
+        },
+        "TABLE_PRINT": {
+          "field": "RADIO",
+          "nodes_with_value": 9,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 9,
+          "distinct_values": 4,
+          "examples": [
+            "tLogRow_1",
+            "tLogRow_2",
+            "tLogRow_3"
+          ]
+        },
+        "PRINT_CONTENT_WITH_LOG4J": {
+          "field": "CHECK",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tFlowToIterate": {
+      "nodes": 8,
+      "nodes_active": 8,
+      "jobs": 4,
+      "example_jobs": [
+        "policy_shadow_merge/policy_shadow_merge_0.2.item",
+        "policy_benefit_premium/policy_benefit_premium_1.8.item",
+        "member_benefit_premium/member_benefit_premium_1.6.item",
+        "member_benefit_premium2/member_benefit_premium2_1.8.item"
+      ],
+      "connectors_in": {
+        "FLOW": 8
+      },
+      "connectors_out": {
+        "ITERATE": 8
+      },
+      "parameters": {
+        "DEFAULT_MAP": {
+          "field": "CHECK",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 2,
+          "examples": [
+            "tFlowToIterate_1",
+            "tFlowToIterate_2"
+          ]
+        }
+      }
+    },
+    "tOracleClose": {
+      "nodes": 8,
+      "nodes_active": 8,
+      "jobs": 8,
+      "example_jobs": [
+        "NIVA_CCM_ERRORHISTORY_STAGING_/NIVA_CCM_ERRORHISTORY_STAGING__0.1.item",
+        "NIVA_CCM_JOB_STAGING_/NIVA_CCM_JOB_STAGING__0.1.item",
+        "NIVA_CCM_JOBDETAILS_STAGING_/NIVA_CCM_JOBDETAILS_STAGING__0.1.item",
+        "NIVA_BEACON_GL_JE_BATCHES_STAGING/NIVA_BEACON_GL_JE_BATCHES_STAGING_0.2.item",
+        "NIVA_BEACON_AP_INVOICES_ALL_STAGING/NIVA_BEACON_AP_INVOICES_ALL_STAGING_0.2.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 8
+      },
+      "connectors_out": {
+        "SUBJOB_OK": 8
+      },
+      "parameters": {
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "tDBConnection_1"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 8,
+          "distinct_values": 1,
+          "examples": [
+            "tDBClose_1"
+          ]
+        },
+        "TSTATCATCHER_STATS": {
+          "field": "CHECK",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tFileExist": {
+      "nodes": 7,
+      "nodes_active": 7,
+      "jobs": 6,
+      "example_jobs": [
+        "customer_neft/customer_neft_0.4.item",
+        "external_employee_hierarchy/external_emp_hierarchy_stg_0.2.item",
+        "employee_master_2/ado_master_stg_0.4.item",
+        "iib_15_input_data/iib_15_input_data_0.4.item",
+        "employee__master_3/genius_master_stg_0.3.item"
+      ],
+      "connectors_in": {
+        "SUBJOB_OK": 3,
+        "RUN_IF": 3,
+        "COMPONENT_OK": 1
+      },
+      "connectors_out": {
+        "RUN_IF": 13
+      },
+      "parameters": {
+        "FILE_NAME": {
+          "field": "FILE",
+          "nodes_with_value": 7,
+          "distinct_values": 5,
+          "examples": [
+            "\"\"+context.file_path+\"/\"+context.file_name1+\"\"",
+            "\"\"+context.file_path+\"/\"+context.ado_file_name+\"\"",
+            "\"\"+context.file_path+\"/\"+context.file_name2+\"\""
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 7,
+          "distinct_values": 2,
+          "examples": [
+            "tFileExist_1",
+            "tFileExist_2"
+          ]
+        }
+      }
+    },
+    "tFileDelete": {
+      "nodes": 6,
+      "nodes_active": 6,
+      "jobs": 6,
+      "example_jobs": [
+        "policy_master_update_eldest_member/policy_master_update_eldest_member_0.2.item",
+        "policy_master_update_is_combo_renew/policy_master_update_is_combo_renew_0.3.item",
+        "fact_policy_premium_esr/fact_policy_premium_esr_2.1.item",
+        "fact_policy_premium_data/fact_policy_premium_data_1.11.item",
+        "iib_15_input_data/iib_15_input_data_0.4.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 6
+      },
+      "connectors_out": {},
+      "parameters": {
+        "DIRECTORY": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 6,
+          "distinct_values": 2,
+          "examples": [
+            "\"D:/workspce2/delete_folder\"",
+            "\"C:/Program Files (x86)/Talend-Studio/studio/workspace/delete_folder\""
+          ]
+        },
+        "FAILON": {
+          "field": "CHECK",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "FILENAME": {
+          "field": "FILE",
+          "nodes_with_value": 6,
+          "distinct_values": 3,
+          "examples": [
+            "\"/home/nivanewbi/temp10.csv\"",
+            "\"\"+context.file_path+\"\"",
+            "\"Data/deletion_file/NIVA_DAILER_DFRDETAIL_temp.csv\""
+          ]
+        },
+        "FOLDER_FILE": {
+          "field": "CHECK",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "NOTE": {
+          "field": "LABEL",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "*Note \"CURRENT_STATUS\" including:\n\"File (or path) deleted.\"\n\"No file (or path) deleted.\"\n\"File (or path) does not exist "
+          ]
+        },
+        "PATH": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 6,
+          "examples": [
+            "\"/Data/deletion_file/XXNB_AR_PRMIM_INUBE_DATA_temp.csv\"",
+            "\"/Data/deletion_file/policy_master_eldest_age_temp_file.csv\"",
+            "\"/Data/deletion_file/policy_master_is_combo_app_temp_file.csv\""
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "tFileDelete_1"
+          ]
+        },
+        "FOLDER": {
+          "field": "CHECK",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tHashInput": {
+      "nodes": 6,
+      "nodes_active": 6,
+      "jobs": 3,
+      "example_jobs": [
+        "policy_benefit_premium/policy_benefit_premium_1.8.item",
+        "member_benefit_premium/member_benefit_premium_1.6.item",
+        "member_benefit_premium2/member_benefit_premium2_1.8.item"
+      ],
+      "connectors_in": {
+        "SUBJOB_OK": 6
+      },
+      "connectors_out": {
+        "FLOW": 6
+      },
+      "parameters": {
+        "BASE_FILE_PATH": {
+          "field": "FILE",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "\"D:/Workspace_heda/in.hash\""
+          ]
+        },
+        "LINK_WITH": {
+          "field": "CHECK",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "LIST": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 6,
+          "distinct_values": 2,
+          "examples": [
+            "tHashOutput_1",
+            "tHashOutput_2"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 2,
+          "examples": [
+            "tHashInput_1",
+            "tHashInput_2"
+          ]
+        }
+      }
+    },
+    "tHashOutput": {
+      "nodes": 6,
+      "nodes_active": 6,
+      "jobs": 3,
+      "example_jobs": [
+        "policy_benefit_premium/policy_benefit_premium_1.8.item",
+        "member_benefit_premium/member_benefit_premium_1.6.item",
+        "member_benefit_premium2/member_benefit_premium2_1.8.item"
+      ],
+      "connectors_in": {
+        "FLOW": 6
+      },
+      "connectors_out": {
+        "FLOW": 2
+      },
+      "parameters": {
+        "APPEND": {
+          "field": "CHECK",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "BASE_FILE_PATH": {
+          "field": "FILE",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "\"D:/Workspace_heda/in.hash\""
+          ]
+        },
+        "DATA_WRITE_MODEL": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "MEMORY"
+          ]
+        },
+        "KEYS_MANAGEMENT": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "KEEP_ALL"
+          ]
+        },
+        "MEMORY_HEAP_MAX_SIZE": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "2"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 2,
+          "examples": [
+            "tHashOutput_1",
+            "tHashOutput_2"
+          ]
+        }
+      }
+    },
+    "tParallelize": {
+      "nodes": 6,
+      "nodes_active": 6,
+      "jobs": 6,
+      "example_jobs": [
+        "application_workflow_sms/application_workflow_sms_0.5.item",
+        "policy_product/policy_product_1.15.item",
+        "policy_premium_bf_txn/policy_premium_bf_txn_2.3.item",
+        "infinity_member_merge/infinity_member_merge_0.4.item",
+        "infinity_member_merge2/infinity_member_merge2_0.2.item"
+      ],
+      "connectors_in": {},
+      "connectors_out": {
+        "PARALLELIZE": 39
+      },
+      "parameters": {
+        "SLEEPTIME": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "100"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "tParallelize_1"
+          ]
+        },
+        "WAIT_FOR": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "All"
+          ]
+        },
+        "DIE_ON_ERROR": {
+          "field": "CHECK",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tRowGenerator": {
+      "nodes": 6,
+      "nodes_active": 6,
+      "jobs": 3,
+      "example_jobs": [
+        "policy_benefit_premium/policy_benefit_premium_1.8.item",
+        "member_benefit_premium/member_benefit_premium_1.6.item",
+        "member_benefit_premium2/member_benefit_premium2_1.8.item"
+      ],
+      "connectors_in": {
+        "ITERATE": 6
+      },
+      "connectors_out": {
+        "COMPONENT_OK": 6,
+        "FLOW": 2
+      },
+      "parameters": {
+        "NB_ROWS": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 1,
+          "examples": [
+            "1"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 6,
+          "distinct_values": 2,
+          "examples": [
+            "tRowGenerator_1",
+            "tRowGenerator_2"
+          ]
+        },
+        "VALUES": {
+          "field": "TABLE",
+          "nodes_with_value": 6,
+          "distinct_values": 0,
+          "examples": []
+        }
+      }
+    },
+    "tPostgresqlOutputBulkExec": {
+      "nodes": 5,
+      "nodes_active": 5,
+      "jobs": 5,
+      "example_jobs": [
+        "policy_master_update_eldest_member/policy_master_update_eldest_member_0.2.item",
+        "policy_master_update_is_combo_renew/policy_master_update_is_combo_renew_0.3.item",
+        "fact_policy_premium_esr/fact_policy_premium_esr_2.1.item",
+        "fact_policy_premium_data/fact_policy_premium_data_1.11.item",
+        "NIVA_BEACON_XXNB_AR_PRMIM_INUBE_DATA_STAGING/NIVA_BEACON_XXNB_AR_PRMIM_INUBE_DATA_STAGING_0.9.item"
+      ],
+      "connectors_in": {
+        "FLOW": 4,
+        "UNIQUE": 1
+      },
+      "connectors_out": {
+        "COMPONENT_OK": 5
+      },
+      "parameters": {
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 5,
+          "distinct_values": 2,
+          "examples": [
+            "tDBConnection_2",
+            "tDBConnection_3"
+          ]
+        },
+        "DATA_ACTION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 5,
+          "distinct_values": 2,
+          "examples": [
+            "INSERT",
+            "UPDATE"
+          ]
+        },
+        "DB_VERSION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "V9_X"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "ESCAPE_CHAR": {
+          "field": "TEXT",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "\"\\\\\""
+          ]
+        },
+        "FIELDS_TERMINATED_BY": {
+          "field": "TEXT",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "\";\""
+          ]
+        },
+        "FILENAME": {
+          "field": "FILE",
+          "nodes_with_value": 5,
+          "distinct_values": 5,
+          "examples": [
+            "\"/Data/deletion_file/XXNB_AR_PRMIM_INUBE_DATA_temp.csv\"",
+            "\"/Data/deletion_file/policy_master_eldest_age_temp_file.csv\"",
+            "\"/Data/deletion_file/policy_master_is_combo_app_temp_file.csv\""
+          ]
+        },
+        "FILETYPE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "CSVFILE"
+          ]
+        },
+        "FORCENOTNULL": {
+          "field": "TABLE",
+          "nodes_with_value": 5,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "LOCAL_FILE": {
+          "field": "CHECK",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "MAPPING": {
+          "field": "MAPPING_TYPE",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "postgres_id"
+          ]
+        },
+        "PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 5,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "\"5432\""
+          ]
+        },
+        "ROWSEPARATOR": {
+          "field": "TEXT",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "\"\\n\""
+          ]
+        },
+        "SET_ENCODING": {
+          "field": "CHECK",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "STANDARD_CONFORMING_STRING": {
+          "field": "CHECK",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "TABLE": {
+          "field": "DBTABLE",
+          "nodes_with_value": 5,
+          "distinct_values": 2,
+          "examples": [
+            "context.target_table_name",
+            "context.targettablename"
+          ]
+        },
+        "TABLE_ACTION": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 5,
+          "distinct_values": 2,
+          "examples": [
+            "CLEAR",
+            "NONE"
+          ]
+        },
+        "TEXT_ENCLOSURE": {
+          "field": "TEXT",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "\"\\\"\""
+          ]
+        },
+        "TYPE": {
+          "field": "TEXT",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "PostgreSQL"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 5,
+          "distinct_values": 2,
+          "examples": [
+            "tDBOutputBulkExec_1",
+            "tDBOutputBulkExec_2"
+          ]
+        },
+        "USER": {
+          "field": "TEXT",
+          "nodes_with_value": 5,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "USE_EXISTING_CONNECTION": {
+          "field": "CHECK",
+          "nodes_with_value": 5,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "JDBCClose": {
+      "nodes": 4,
+      "nodes_active": 4,
+      "jobs": 4,
+      "example_jobs": [
+        "NIVA_BEACON_XXNB_AR_PRMIM_INUBE_DATA_STAGING/NIVA_BEACON_XXNB_AR_PRMIM_INUBE_DATA_STAGING_0.9.item",
+        "NIVA_GODSEYE_USER_LOGIN_STAGING/NIVA_GODSEYE_USER_LOGIN_STAGING_0.2.item",
+        "NIVA_GODSEYE_LG_MASTER_STAGING/NIVA_GODSEYE_LG_MASTER_STAGING_0.1.item",
+        "NIVA_BEACON_XXNB_MAXIMUS_CLAIM_LOG_MV_STAGING/NIVA_BEACON_XXNB_MAXIMUS_CLAIM_LOG_MV_STAGING_0.2.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 4
+      },
+      "connectors_out": {
+        "SUBJOB_OK": 4
+      },
+      "parameters": {
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 4,
+          "distinct_values": 2,
+          "examples": [
+            "tDBConnection_1",
+            "tDBConnection_4"
+          ]
+        },
+        "QUERYSTORE:QUERYSTORE_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "BUILT_IN"
+          ]
+        },
+        "TACOKIT_COMPONENT_ID": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "bmV3amRiYyNKREJDI0lucHV0Close"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "tDBClose_1"
+          ]
+        },
+        "configuration.__version": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "-1"
+          ]
+        }
+      }
+    },
+    "tAggregateRow": {
+      "nodes": 4,
+      "nodes_active": 4,
+      "jobs": 2,
+      "example_jobs": [
+        "policy_benefit_limit_issuance/policy_benefit_limit_issuance_1.9.item",
+        "policy_benefit_limit_login/policy_benefit_limit_login_1.3.item"
+      ],
+      "connectors_in": {
+        "FLOW": 4
+      },
+      "connectors_out": {
+        "FLOW": 4
+      },
+      "parameters": {
+        "GROUPBYS": {
+          "field": "TABLE",
+          "nodes_with_value": 4,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "LIST_DELIMITER": {
+          "field": "TEXT",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "\",\""
+          ]
+        },
+        "OPERATIONS": {
+          "field": "TABLE",
+          "nodes_with_value": 4,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 4,
+          "distinct_values": 2,
+          "examples": [
+            "tAggregateRow_1",
+            "tAggregateRow_2"
+          ]
+        },
+        "USE_FINANCIAL_PRECISION": {
+          "field": "CHECK",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tUnite": {
+      "nodes": 4,
+      "nodes_active": 4,
+      "jobs": 4,
+      "example_jobs": [
+        "dfr_offering/dfr_offering_0.8.item",
+        "policy_product/policy_product_maximus_1.8.item",
+        "policy_benefit_limit_issuance/policy_benefit_limit_issuance_1.9.item",
+        "policy_benefit_limit_login/policy_benefit_limit_login_1.3.item"
+      ],
+      "connectors_in": {
+        "FLOW": 8
+      },
+      "connectors_out": {
+        "FLOW": 4
+      },
+      "parameters": {
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 4,
+          "distinct_values": 1,
+          "examples": [
+            "tUnite_1"
+          ]
+        }
+      }
+    },
+    "tPostgresqlCommit": {
+      "nodes": 3,
+      "nodes_active": 3,
+      "jobs": 3,
+      "example_jobs": [
+        "infinity_app_merged_tbl_function_call/infinity_app_merged_tbl_function_call_0.1.item",
+        "infinity_app_merged_tbl_function_call_hourly/infinity_app_merged_tbl_function_call_hourly_0.1.item",
+        "NBFC_CYPHER_INCREMENTAL_LOAD/NBFC_CYPHER_INCREMENTAL_LOAD_0.1.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 3
+      },
+      "connectors_out": {},
+      "parameters": {
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "tDBConnection_2"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "tDBCommit_1"
+          ]
+        }
+      }
+    },
+    "tSystem": {
+      "nodes": 3,
+      "nodes_active": 3,
+      "jobs": 2,
+      "example_jobs": [
+        "OHI JOBS/ohi_data_load_python_code/ohi_data_load_python_code_1.0.item",
+        "month_end_active_lives/month_end_active_lives_1.1.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 3
+      },
+      "connectors_out": {
+        "SUBJOB_OK": 5,
+        "SUBJOB_ERROR": 2
+      },
+      "parameters": {
+        "ARRAY_COMMAND": {
+          "field": "TABLE",
+          "nodes_with_value": 3,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "COMMAND": {
+          "field": "MEMO_JAVA",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "\"cmd /c C:/ProgramData/anaconda3/python.exe C:/Users/P126053/Downloads/test.py\""
+          ]
+        },
+        "ERROROUTPUT": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "OUTPUT_TO_CONSOLE"
+          ]
+        },
+        "OUTPUT": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "OUTPUT_TO_CONSOLE"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 3,
+          "distinct_values": 2,
+          "examples": [
+            "tSystem_1",
+            "tSystem_2"
+          ]
+        },
+        "USE_ARRAY_COMMAND": {
+          "field": "RADIO",
+          "nodes_with_value": 3,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tFTPConnection": {
+      "nodes": 2,
+      "nodes_active": 2,
+      "jobs": 2,
+      "example_jobs": [
+        "customer_neft/customer_neft_0.4.item",
+        "employee_master_1/employee_master_stg_0.4.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 1,
+        "SUBJOB_OK": 1
+      },
+      "connectors_out": {
+        "COMPONENT_ERROR": 2,
+        "COMPONENT_OK": 1,
+        "SUBJOB_OK": 1,
+        "SUBJOB_ERROR": 1
+      },
+      "parameters": {
+        "AUTH_METHOD": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "PASSWORD"
+          ]
+        },
+        "CLIENT_PARAMETERS": {
+          "field": "TABLE",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "CONFIG_CLIENT": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "CONNECTION_TIMEOUT": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "0"
+          ]
+        },
+        "CONNECT_MODE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "ACTIVE"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "FTPS_PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "990"
+          ]
+        },
+        "FTPS_PROT": {
+          "field": "OPENED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"P\""
+          ]
+        },
+        "FTPS_PROTECTION_BUFF_SIZE": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "0"
+          ]
+        },
+        "HOST": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "context.sftp_host"
+          ]
+        },
+        "KEYSTORE_PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "LOGON_TYPE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "PASSWORD"
+          ]
+        },
+        "PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PASSPHRASE": {
+          "field": "PASSWORD",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "context.sftp_port"
+          ]
+        },
+        "PRIVATEKEY": {
+          "field": "FILE",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"/.ssh/id_dsa\""
+          ]
+        },
+        "PROXY_HOST": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"127.0.0.1\""
+          ]
+        },
+        "PROXY_PASSWORD": {
+          "field": "PASSWORD",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PROXY_PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"1080\""
+          ]
+        },
+        "REMOTE_VERIFICATION": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SECURITY_MODE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "IMPLICIT"
+          ]
+        },
+        "SFTP": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "tFTPConnection_1"
+          ]
+        },
+        "USER": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "context.sftp_username"
+          ]
+        },
+        "USE_STRICT_REPLY_PARSING": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tFTPGet": {
+      "nodes": 2,
+      "nodes_active": 2,
+      "jobs": 2,
+      "example_jobs": [
+        "customer_neft/customer_neft_0.4.item",
+        "employee_master_1/employee_master_stg_0.4.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 1,
+        "RUN_IF": 1
+      },
+      "connectors_out": {
+        "SUBJOB_OK": 2
+      },
+      "parameters": {
+        "AUTH_METHOD": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "PASSWORD"
+          ]
+        },
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "tFTPConnection_1"
+          ]
+        },
+        "CONNECTION_TIMEOUT": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "0"
+          ]
+        },
+        "CONNECT_MODE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "PASSIVE"
+          ]
+        },
+        "DIE_ON_ERROR": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "FILES": {
+          "field": "TABLE",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "FTPS_PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "990"
+          ]
+        },
+        "FTPS_PROT": {
+          "field": "OPENED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"P\""
+          ]
+        },
+        "FTPS_PROTECTION_BUFF_SIZE": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "0"
+          ]
+        },
+        "HOST": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"localhost\""
+          ]
+        },
+        "KEYSTORE_PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "LOCALDIR": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "context.file_path"
+          ]
+        },
+        "LOGON_TYPE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "PASSWORD"
+          ]
+        },
+        "MODE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "ascii"
+          ]
+        },
+        "MOVE_TO_THE_CURRENT_DIRECTORY": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "OVERWRITE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "never"
+          ]
+        },
+        "PASSPHRASE": {
+          "field": "PASSWORD",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PASSWORD": {
+          "field": "PASSWORD",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "21"
+          ]
+        },
+        "PRIVATEKEY": {
+          "field": "FILE",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"/.ssh/id_dsa\""
+          ]
+        },
+        "PROXY_HOST": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"127.0.0.1\""
+          ]
+        },
+        "PROXY_PASSWORD": {
+          "field": "PASSWORD",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PROXY_PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"1080\""
+          ]
+        },
+        "REMOTEDIR": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "context.sftp_file_path"
+          ]
+        },
+        "REMOTE_VERIFICATION": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "SECURITY_MODE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "IMPLICIT"
+          ]
+        },
+        "SFTPOVERWRITE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "overwrite"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "tFTPGet_1"
+          ]
+        },
+        "USERNAME": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "USE_EXISTING_CONNECTION": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "USE_STRICT_REPLY_PARSING": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tJavaFlex": {
+      "nodes": 2,
+      "nodes_active": 2,
+      "jobs": 1,
+      "example_jobs": [
+        "policy_shadow_merge/policy_shadow_merge_0.2.item"
+      ],
+      "connectors_in": {
+        "ITERATE": 2
+      },
+      "connectors_out": {
+        "COMPONENT_OK": 2
+      },
+      "parameters": {
+        "CODE_END": {
+          "field": "MEMO_JAVA",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "// end of the component, outside/closing the loop\n      "
+          ]
+        },
+        "CODE_MAIN": {
+          "field": "MEMO_JAVA",
+          "nodes_with_value": 2,
+          "distinct_values": 2,
+          "examples": [
+            "// here is the main part of the component,\n// a piece of code executed in the row\n// loop\nSystem.out.println(row1.source",
+            "// here is the main part of the component,\n// a piece of code executed in the row\n// loop\nSystem.out.println(row11.sourc"
+          ]
+        },
+        "CODE_START": {
+          "field": "MEMO_JAVA",
+          "nodes_with_value": 2,
+          "distinct_values": 2,
+          "examples": [
+            "// start part of your Java code\n",
+            "// start part of your Java code\n      "
+          ]
+        },
+        "DATA_AUTO_PROPAGATE": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "IMPORT": {
+          "field": "MEMO_IMPORT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "//import java.util.List;"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 2,
+          "examples": [
+            "tJavaFlex_1",
+            "tJavaFlex_2"
+          ]
+        },
+        "Version_V4.0": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tMSSqlRow": {
+      "nodes": 2,
+      "nodes_active": 2,
+      "jobs": 2,
+      "example_jobs": [
+        "banca_group_login_dump/banca_group_login_dump_0.9.item",
+        "banca_branch_wise_gwp_uno/banca_branch_wise_gwp_uno_0.1.item"
+      ],
+      "connectors_in": {
+        "SUBJOB_OK": 1,
+        "COMPONENT_OK": 1
+      },
+      "connectors_out": {
+        "SUBJOB_OK": 1
+      },
+      "parameters": {
+        "COMMIT_EVERY": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "10000"
+          ]
+        },
+        "CONNECTION": {
+          "field": "COMPONENT_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "tDBConnection_3"
+          ]
+        },
+        "DRIVER": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "MSSQL_PROP"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "NOTE": {
+          "field": "LABEL",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "This option only applies when deploying and running in the Talend Runtime"
+          ]
+        },
+        "PASS": {
+          "field": "PASSWORD",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "PORT": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"1433\""
+          ]
+        },
+        "QUERY": {
+          "field": "MEMO_SQL",
+          "nodes_with_value": 2,
+          "distinct_values": 2,
+          "examples": [
+            "\"\r\ndelete from \\\"\"+context.targetdbmainschema+\"\\\".\\\"\"+context.target_table_name+\"\\\"\r\nwhere   \\\"Year_Flag  \\\" = 'C'\r\n\"",
+            "\"\r\ntruncate table \\\"\"+context.targetdbmainschema+\"\\\".\\\"\"+context.target_table_name+\"\\\"\r\n\""
+          ]
+        },
+        "QUERYSTORE:QUERYSTORE_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "BUILT_IN"
+          ]
+        },
+        "QUERY_TIMEOUT_IN_SECONDS": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "30"
+          ]
+        },
+        "TYPE": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "MSSQL"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "tDBRow_1"
+          ]
+        },
+        "USER": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "USE_EXISTING_CONNECTION": {
+          "field": "CHECK",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        }
+      }
+    },
+    "tREST": {
+      "nodes": 2,
+      "nodes_active": 2,
+      "jobs": 2,
+      "example_jobs": [
+        "OHI JOBS/qlik_api_call/qlik_api_call_0.3.item",
+        "qlik_api_call/qlik_api_call_0.3.item"
+      ],
+      "connectors_in": {},
+      "connectors_out": {
+        "SUBJOB_OK": 4,
+        "FLOW": 2,
+        "SUBJOB_ERROR": 2
+      },
+      "parameters": {
+        "HEADERS": {
+          "field": "TABLE",
+          "nodes_with_value": 2,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "METHOD": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "POST"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "tREST_2"
+          ]
+        },
+        "URL": {
+          "field": "TEXT",
+          "nodes_with_value": 2,
+          "distinct_values": 1,
+          "examples": [
+            "\"https://insights.nivabupa.com/jwt/qrs/task/\"+context.sub_url+\"/start?xrfkey=0123456789ABCDEF\""
+          ]
+        }
+      }
+    },
+    "tFileArchive": {
+      "nodes": 1,
+      "nodes_active": 1,
+      "jobs": 1,
+      "example_jobs": [
+        "iib_15_input_data/iib_15_input_data_0.4.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 1
+      },
+      "connectors_out": {
+        "COMPONENT_OK": 1
+      },
+      "parameters": {
+        "AES_KEY_STRENGTH": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "AES_STRENGTH_256"
+          ]
+        },
+        "ARCHIVE_FORMAT": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "zip"
+          ]
+        },
+        "ENCODING": {
+          "field": "ENCODING_TYPE",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "\"ISO-8859-15\""
+          ]
+        },
+        "ENCODING:ENCODING_TYPE": {
+          "field": "TECHNICAL",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "ISO-8859-15"
+          ]
+        },
+        "ENCRYPT_METHOD": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "ENC_METHOD_STANDARD"
+          ]
+        },
+        "LEVEL": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "4"
+          ]
+        },
+        "MASK": {
+          "field": "TABLE",
+          "nodes_with_value": 1,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "MKDIR": {
+          "field": "CHECK",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "OVERWRITE": {
+          "field": "CHECK",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "PASSWORD": {
+          "field": "PASSWORD",
+          "nodes_with_value": 1,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "SOURCE": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "\"\"+context.file_path+\"\""
+          ]
+        },
+        "SOURCE_FILE": {
+          "field": "FILE",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "\"C:/Program Files (x86)/Talend-Studio/studio/workspace/source.csv\""
+          ]
+        },
+        "TARGET": {
+          "field": "FILE",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "\"\"+context.archival_path+\"\"+TalendDate.formatDate(\"yyyyMMdd_HHmmss\", TalendDate.getCurrentDate())+\".zip\""
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "tFileArchive_1"
+          ]
+        },
+        "ZIP64_MODE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "ASNEEDED"
+          ]
+        }
+      }
+    },
+    "tFileList": {
+      "nodes": 1,
+      "nodes_active": 1,
+      "jobs": 1,
+      "example_jobs": [
+        "iib_15_input_data/iib_15_input_data_0.4.item"
+      ],
+      "connectors_in": {
+        "COMPONENT_OK": 1
+      },
+      "connectors_out": {
+        "ITERATE": 1,
+        "SUBJOB_OK": 1
+      },
+      "parameters": {
+        "CASE_SENSITIVE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "YES"
+          ]
+        },
+        "DIRECTORY": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "\"\"+context.file_path+\"\""
+          ]
+        },
+        "EXCLUDEFILEMASK": {
+          "field": "TEXT",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "\"*.txt\""
+          ]
+        },
+        "FILES": {
+          "field": "TABLE",
+          "nodes_with_value": 1,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "GLOBEXPRESSIONS": {
+          "field": "CHECK",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "LIST_MODE": {
+          "field": "CLOSED_LIST",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "FILES"
+          ]
+        },
+        "ORDER_ACTION_ASC": {
+          "field": "RADIO",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "ORDER_BY_NOTHING": {
+          "field": "RADIO",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "tFileList_1"
+          ]
+        }
+      }
+    },
+    "tSortRow": {
+      "nodes": 1,
+      "nodes_active": 1,
+      "jobs": 1,
+      "example_jobs": [
+        "external_employee_hierarchy/external_emp_hierarchy_ods_0.2.item"
+      ],
+      "connectors_in": {
+        "FLOW": 1
+      },
+      "connectors_out": {
+        "FLOW": 1
+      },
+      "parameters": {
+        "CREATEDIR": {
+          "field": "CHECK",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "true"
+          ]
+        },
+        "CRITERIA": {
+          "field": "TABLE",
+          "nodes_with_value": 1,
+          "distinct_values": 0,
+          "examples": []
+        },
+        "EXTERNAL_SORT_BUFFERSIZE": {
+          "field": "TEXT",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "1000000"
+          ]
+        },
+        "TEMPFILE": {
+          "field": "DIRECTORY",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "\"D:/Suraj V Workspace/temp\""
+          ]
+        },
+        "UNIQUE_NAME": {
+          "field": "TEXT",
+          "nodes_with_value": 1,
+          "distinct_values": 1,
+          "examples": [
+            "tSortRow_1"
+          ]
+        }
+      }
+    }
+  },
+  "connections": {
+    "FLOW": {
+      "count": 5751,
+      "jobs": 325
+    },
+    "COMPONENT_OK": {
+      "count": 4662,
+      "jobs": 350
+    },
+    "SUBJOB_OK": {
+      "count": 3549,
+      "jobs": 340
+    },
+    "RUN_IF": {
+      "count": 605,
+      "jobs": 266
+    },
+    "COMPONENT_ERROR": {
+      "count": 591,
+      "jobs": 244
+    },
+    "SUBJOB_ERROR": {
+      "count": 159,
+      "jobs": 68
+    },
+    "UNIQUE": {
+      "count": 110,
+      "jobs": 49
+    },
+    "ITERATE": {
+      "count": 48,
+      "jobs": 37
+    },
+    "PARALLELIZE": {
+      "count": 39,
+      "jobs": 6
+    },
+    "DUPLICATE": {
+      "count": 10,
+      "jobs": 7
+    },
+    "FILTER": {
+      "count": 10,
+      "jobs": 3
+    }
+  }
+}
