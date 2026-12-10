@@ -1,7 +1,7 @@
 {
  "jobs": 352,
  "jobs_clean": 200,
- "stubs": 632,
+ "stubs": 631,
  "syntax_errors": 0,
  "files": [
   {
@@ -881,7 +881,7 @@
   },
   {
    "job": "NIVA_BEACON_AP_INVOICES_ALL_STAGING/process/NIVA_BEACON_AP_INVOICES_ALL_STAGING_0.2.item",
-   "stubs": 4,
+   "stubs": 5,
    "syntax_ok": true
   },
   {
@@ -1686,7 +1686,7 @@
   },
   {
    "job": "policy_shadow_merge/process/policy_shadow_merge_0.2.item",
-   "stubs": 4,
+   "stubs": 2,
    "syntax_ok": true
   },
   {

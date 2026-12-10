@@ -2179,7 +2179,7 @@
   "id": "N0a4a9dcbb7",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainschema has no translation-time value",
+  "reason": "target schema context.targetdbmainschema has no translation-time value (the answer must also encrypt Bank_Name: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targettablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -2235,7 +2235,7 @@
   "id": "N0be786f77c",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainschema has no translation-time value",
+  "reason": "target schema context.targetdbmainschema has no translation-time value (the answer must also encrypt phone_number: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targettablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -2753,7 +2753,7 @@
   "id": "N1e100c2b54",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainschema has no translation-time value",
+  "reason": "target schema context.targetdbmainschema has no translation-time value (the answer must also encrypt Bank_Name: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targettablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -2795,7 +2795,7 @@
   "id": "N1ed3dc8349",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainhistoryschema has no translation-time value",
+  "reason": "target schema context.targetdbmainhistoryschema has no translation-time value (the answer must also encrypt phone_number: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targethistorytablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -2907,7 +2907,7 @@
   "id": "N230fdfcb61",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainschema has no translation-time value",
+  "reason": "target schema context.targetdbmainschema has no translation-time value (the answer must also encrypt BANK_ACCOUNT_NUM: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targettablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -3548,20 +3548,6 @@
   ]
  },
  {
-  "id": "N3bec7a21c9",
-  "category": "component",
-  "status": "open",
-  "reason": "tFixedFlowInput mode other than single row",
-  "source": "{\"NB_ROWS\": \"1\", \"USE_INTABLE\": \"true\", \"ROWSEPARATOR\": \"\\\"\\\\n\\\"\", \"FIELDSEPARATOR\": \"\\\";\\\"\"}",
-  "component": "tFixedFlowInput",
-  "occurrences": [
-   {
-    "job": "policy_shadow_merge/process/policy_shadow_merge_0.2.item",
-    "node": "tFixedFlowInput_1"
-   }
-  ]
- },
- {
   "id": "N3c2a2b48b6",
   "category": "non_delta_source",
   "status": "open",
@@ -3873,7 +3859,7 @@
   "id": "N4acc93a302",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainhistoryschema has no translation-time value",
+  "reason": "target schema context.targetdbmainhistoryschema has no translation-time value (the answer must also encrypt BankAccountName, BankName, City, ContactNumber, Email, GSTNumber, IFSCCode, MICRNo, PartnerAddress, Pincode, State: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targethistorytablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -4251,7 +4237,7 @@
   "id": "N5a439005eb",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainhistoryschema has no translation-time value",
+  "reason": "target schema context.targetdbmainhistoryschema has no translation-time value (the answer must also encrypt Bank_Name: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targethistorytablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -4363,7 +4349,7 @@
   "id": "N5f45df0899",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainhistoryschema has no translation-time value",
+  "reason": "target schema context.targetdbmainhistoryschema has no translation-time value (the answer must also encrypt phone_number: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targethistorytablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -4720,20 +4706,6 @@
    {
     "job": "iib_15_input_data/process/iib_15_input_data_0.4.item",
     "node": "tFileArchive_1"
-   }
-  ]
- },
- {
-  "id": "N6bf182565a",
-  "category": "component",
-  "status": "open",
-  "reason": "tFixedFlowInput mode other than single row",
-  "source": "{\"NB_ROWS\": \"1\", \"USE_INTABLE\": \"true\", \"ROWSEPARATOR\": \"\\\"\\\\n\\\"\", \"FIELDSEPARATOR\": \"\\\";\\\"\"}",
-  "component": "tFixedFlowInput",
-  "occurrences": [
-   {
-    "job": "policy_shadow_merge/process/policy_shadow_merge_0.2.item",
-    "node": "tFixedFlowInput_2"
    }
   ]
  },
@@ -5816,6 +5788,20 @@
   ]
  },
  {
+  "id": "N9518580d0a",
+  "category": "component",
+  "status": "open",
+  "reason": "additional columns make the INSERT name column TAXATION_COUNTRY twice (Postgres rejects that: the Talend job fails here too)",
+  "source": "[{\"NAME\": \"\\\"TAXATION_COUNTRY\\\"\", \"DATATYPE\": \"VARCHAR(1000)\", \"SQL\": \"\\\"pgp_sym_encrypt(?,'\\\"+context.secretkey+\\\"')::varchar\\\"\", \"POS\": \"REPLACE\", \"REFCOL\": \"etl_load_date\"}, {\"NAME\": \"\\\"INTERNAL_CONTACT_EMAIL\\\"\", \"DATATYPE\": \"VARCHAR(1000)\", \"SQL\": \"\\\"pgp_sym_encrypt(?,'\\\"+context.secretkey+\\\"')::varchar\\\"\", \"POS\": \"REPLACE\", \"REFCOL\": \"etl_load_date\"}]",
+  "component": "tPostgresqlOutput",
+  "occurrences": [
+   {
+    "job": "NIVA_BEACON_AP_INVOICES_ALL_STAGING/process/NIVA_BEACON_AP_INVOICES_ALL_STAGING_0.2.item",
+    "node": "tDBOutput_7"
+   }
+  ]
+ },
+ {
   "id": "N95235c4a35",
   "category": "non_delta_source",
   "status": "open",
@@ -6449,7 +6435,7 @@
   "id": "Nb2b204157c",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainschema has no translation-time value",
+  "reason": "target schema context.targetdbmainschema has no translation-time value (the answer must also encrypt BankAccountName, BankName, City, ContactNumber, Email, GSTNumber, IFSCCode, MICRNo, PartnerAddress, Pincode, State: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targettablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -6533,7 +6519,7 @@
   "id": "Nb5ec77ee88",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainschema has no translation-time value",
+  "reason": "target schema context.targetdbmainschema has no translation-time value (the answer must also encrypt BANK_ACCOUNT_NUM: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targettablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -6603,7 +6589,7 @@
   "id": "Nb8e5d33082",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainschema has no translation-time value",
+  "reason": "target schema context.targetdbmainschema has no translation-time value (the answer must also encrypt phone_number: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targettablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -6827,7 +6813,7 @@
   "id": "Nc159a6d308",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainhistoryschema has no translation-time value",
+  "reason": "target schema context.targetdbmainhistoryschema has no translation-time value (the answer must also encrypt Bank_Name: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targethistorytablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -7975,7 +7961,7 @@
   "id": "Nf5dcbc85f3",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainhistoryschema has no translation-time value",
+  "reason": "target schema context.targetdbmainhistoryschema has no translation-time value (the answer must also encrypt AgentAddress, AgentEmailId: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targethistorytablename",
   "component": "tPostgresqlOutput",
   "occurrences": [
@@ -8045,7 +8031,7 @@
   "id": "Nf88014f76e",
   "category": "target_table",
   "status": "open",
-  "reason": "target schema context.targetdbmainschema has no translation-time value",
+  "reason": "target schema context.targetdbmainschema has no translation-time value (the answer must also encrypt AgentAddress, AgentEmailId: use pgp_encrypt_col, docs/DECISIONS.md P8)",
   "source": "context.targettablename",
   "component": "tPostgresqlOutput",
   "occurrences": [

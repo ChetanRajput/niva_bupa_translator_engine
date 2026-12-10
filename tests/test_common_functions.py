@@ -138,3 +138,30 @@ def test_hash_store(spark, cf):
     assert cf.hash_get("tHashOutput_t").count() == 2
     cf.hash_put("tHashOutput_t", a, append=False)
     assert cf.hash_get("tHashOutput_t").count() == 1
+
+
+def test_java_trim(spark, cf):
+    df = spark.createDataFrame([("\t ab \n", 1), ("  ", 2), (None, 3), ("a b", 4)], "s string, n int")
+    out = cf.java_trim(df, ["s"]).orderBy("n").collect()
+    assert [r["s"] for r in out] == ["ab", "", None, "a b"]
+    assert [r["n"] for r in out] == [1, 2, 3, 4]
+
+
+def test_pgp_encrypt_col_round_trip(spark, cf, monkeypatch):
+    df = spark.createDataFrame([("9876543210",), (None,)], "phone string")
+    monkeypatch.delenv("NB_SECRET_SECRETKEY", raising=False)
+    try:
+        cf.pgp_encrypt_col("phone", "secretkey", "dev")
+        assert False, "needs the secret"
+    except RuntimeError:
+        pass
+    monkeypatch.setenv("NB_SECRET_SECRETKEY", "test-only-key")
+    enc = df.select(cf.pgp_encrypt_col("phone", "secretkey", "dev").alias("phone"))
+    vals = [r["phone"] for r in enc.collect()]
+    assert vals[0] != "9876543210" and vals[1] is None
+    back = enc.select(cf.pgp_decrypt_col("phone", "secretkey", "dev").alias("p")).collect()
+    assert [r["p"] for r in back] == ["9876543210", None]
+
+
+def test_send_mail_without_recipients(cf):
+    assert cf.tSendMail(to=None, from_=None, subject="s", message="m", smtp_host="unreachable.invalid") is False

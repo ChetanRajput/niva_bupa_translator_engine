@@ -40,7 +40,13 @@ TRIGGERS = {"SUBJOB_OK", "SUBJOB_ERROR", "COMPONENT_OK", "COMPONENT_ERROR", "RUN
 NOOP = {"tPostgresqlConnection", "tPostgresqlClose", "tPostgresqlCommit", "tPrejob", "tPostjob", "tParallelize",
         "tLibraryLoad", "tLogRow"}
 NON_DELTA = re.compile(r"^(JDBC|tJDBC|tOracle|tMSSql|tMysql|tFile|tFTP|tSFTP|tREST|tHttp|tS3|tSystem)")
-SECRET_CTX = re.compile(r"(?i)(pass(word)?|passwd|pwd|secret|token|api_?key)[_\d]*$")
+SECRET_CTX = re.compile(r"(?i)(pass(word)?|passwd|pwd|secret(_?key)?|token|api_?key)[_\d]*$")
+# Connection settings of Talend's JDBC/SFTP components. Delta needs none of them: a job keeps one only when its
+# generated code (or a child job it passes its context to) reads it, e.g. in a "connectivity failed" message.
+CONN_CTX = re.compile(r"(?i)(server|port|url|host|driver|class|user(name)?)\d*$")
+EMAIL_VALUE = re.compile(r"[\w.%+-]+@[\w-]+(\.[\w-]+)+")
+CTX_REF = re.compile(r"""\bcontext(?:\.get\(\s*['"](\w+)['"]|\[\s*['"](\w+)['"]|\.(\w+))""")
+PGP_ENCRYPT = re.compile(r"""^"pgp_sym_encrypt\(\?\s*,\s*'"\s*\+\s*context\.(\w+)\s*\+\s*"'\s*\)\s*::\s*varchar"$""", re.I)
 STUB_MARK = "# @@STUB:%s@@"
 
 
@@ -173,6 +179,12 @@ def w_db_input(g, name, node):
     lines.append("%s = by_position(read_sql(%s), %s)" % (target, sql_code, py(cols)))
     # ...and reads each one into its schema type (e.g. a date column into a String field)
     lines.append("%s = talend_schema(%s, %s)" % (target, target, py([(c["name"], c["type"]) for c in g.schema(name)])))
+    p = node.get("params", {})
+    ticked = {r.get("SCHEMA_COLUMN") for r in node.get("tables", {}).get("TRIM_COLUMN") or [] if r.get("TRIM") == "true"}
+    trim = [c["name"] for c in g.schema(name) if norm_type(c["type"]) in ("String", "Character")
+            and (p.get("TRIM_ALL_COLUMN") == "true" or c["name"] in ticked)]
+    if trim:
+        lines.append("%s = java_trim(%s, %s)  # Talend trims these on read" % (target, target, py(trim)))
     for o in outs[1:]:
         lines.append("%s = %s" % (df(o["name"]), target))
     if "%s_NB_LINE" % name in g.gm_keys:
@@ -186,6 +198,37 @@ def target_table(g, name, node):
     return table_ref(schema_expr, p.get("TABLE", '""'), g.env(), g.ctx)
 
 
+def output_columns(node, cols, lower):
+    """Select list a DB output writes, with its additional columns applied like Talend's createColumnList
+    (db_output_bulk.skeleton): an entry applies only if REFCOL is exactly a schema column label; REPLACE puts the
+    NAME column(s) in its place, with `?` in their SQL bound to the reference column's value.
+    Rule only for SQL `pgp_sym_encrypt(?, context.<key>)::varchar`; anything else raises SqlUnsupported."""
+    labels = {c["name"] for c in cols}
+    replaced, notes = {}, []
+    for r in node.get("tables", {}).get("ADD_COLS") or []:
+        if r.get("REFCOL") not in labels:
+            notes.append("additional column %s ignored, as in Talend: reference column %s is not in the schema"
+                         % (r.get("NAME"), r.get("REFCOL")))
+            continue
+        m = PGP_ENCRYPT.match(r.get("SQL", "").strip())
+        new = re.fullmatch(r'"(\w+)"', r.get("NAME", "").strip())
+        if r.get("POS") != "REPLACE" or not m or not new:
+            raise SqlUnsupported("additional column %s %s %s" % (r.get("POS"), r.get("NAME"), r.get("SQL")))
+        replaced.setdefault(r["REFCOL"], []).append((new.group(1), m.group(1)))
+    out = []
+    for c in cols:
+        for new, key in replaced.get(c["name"], [(c["name"], None)]):
+            code = 'pgp_encrypt_col("%s", %s, env)' % (c["name"], py(key)) if key else 'F.col("%s")' % c["name"]
+            out.append((new.lower() if lower else new, code))
+    seen = set()
+    for alias, _ in out if replaced else []:
+        if alias.lower() in seen:
+            raise SqlUnsupported("additional columns make the INSERT name column %s twice (Postgres rejects that: "
+                                 "the Talend job fails here too)" % alias)
+        seen.add(alias.lower())
+    return ", ".join('%s.alias("%s")' % (code, alias) for alias, code in out), notes
+
+
 def w_db_output(g, name, node):
     p = node.get("params", {})
     ins = g.inputs(name)
@@ -194,9 +237,18 @@ def w_db_output(g, name, node):
     try:
         t = target_table(g, name, node)
     except SqlUnsupported as exc:
-        return g.stub_lines(node_id(g.job["file"], name), "target_table", name, str(exc), p.get("TABLE", ""))
+        labels = {c["name"] for c in g.schema(name) or g.schema(ins[0]["from"], ins[0]["name"])}
+        enc = sorted({r.get("REFCOL") for r in node.get("tables", {}).get("ADD_COLS") or []
+                      if "pgp_sym_encrypt" in r.get("SQL", "") and r.get("REFCOL") in labels})
+        also = " (the answer must also encrypt %s: use pgp_encrypt_col, docs/DECISIONS.md P8)" % ", ".join(enc) if enc else ""
+        return g.stub_lines(node_id(g.job["file"], name), "target_table", name, str(exc) + also, p.get("TABLE", ""))
     cols = g.schema(name) or g.schema(ins[0]["from"], ins[0]["name"])
     lower = p.get("CONVERT_COLUMN_TABLE_TO_LOWERCASE") == "true"
+    try:
+        written, notes = output_columns(node, cols, lower)
+    except SqlUnsupported as exc:
+        return g.stub_lines(node_id(g.job["file"], name), "component", name, str(exc),
+                            json.dumps(node.get("tables", {}).get("ADD_COLS")))
     action = p.get("DATA_ACTION", "INSERT")
     if p.get("USE_FIELD_OPTIONS") == "true":
         keys = [r["SCHEMA_COLUMN"] for r in node.get("tables", {}).get("FIELD_OPTIONS", []) if r.get("UPDATE_KEY") == "true" or r.get("DELETE_KEY") == "true"]
@@ -204,18 +256,17 @@ def w_db_output(g, name, node):
     else:
         keys = [c["name"] for c in cols if c.get("key")]
         upd = None
-    lines = ["_t = %s" % t.code]
+    lines = ["# %s" % n for n in notes] + ["_t = %s" % t.code]
     tact = p.get("TABLE_ACTION", "NONE")
     if tact in ("CLEAR", "TRUNCATE"):
         # DELETE FROM for both: same effect, and valid on any Delta (open-source Delta has no TRUNCATE)
         lines.append('run_sql(f"DELETE FROM {_t}")')
         lines[-1] = lines[-1].replace("DELETE FROM TABLE", "DELETE FROM")
     elif tact == "CREATE_IF_NOT_EXISTS":
-        lines.append("create_table_if_not_exists(%s.select(%s), _t)" % (df(ins[0]["name"]), ", ".join(
-            'F.col("%s").alias("%s")' % (c["name"], c["name"].lower() if lower else c["name"]) for c in cols)))
+        lines.append("create_table_if_not_exists(%s.select(%s), _t)" % (df(ins[0]["name"]), written))
     elif tact != "NONE":
         return g.stub_lines(node_id(g.job["file"], name), "component", name, "TABLE_ACTION %s" % tact, tact)
-    sel = ", ".join('F.col("%s").alias("%s")' % (c["name"], c["name"].lower() if lower else c["name"]) for c in cols)
+    sel = written
     kname = [k.lower() if lower else k for k in keys]
     uname = [u.lower() if lower else u for u in upd] if upd else None
     lines.append("_res = write_delta(%s.select(%s), _t, %s%s%s)" % (
@@ -254,13 +305,19 @@ def w_fixed_flow(g, name, node):
     p = node.get("params", {})
     outs = g.outputs(name)
     cols = g.schema(name)
+    env = g.env(flows=g.flows)
+    target = df(outs[0]["name"]) if outs else "_unused"
+    if p.get("USE_INTABLE") == "true":
+        # "Use Inline Table": every table row, the whole table NB_ROWS times (Talend loops nb_rows around it)
+        rows = ["(%s,)" % ", ".join(g.scalar(r[c["name"]], env, name, c["name"]) if r.get(c["name"]) else "None"
+                                    for c in cols) for r in node.get("tables", {}).get("INTABLE") or []]
+        return ["%s = fixed_flow(%s, [%s] * int(%s))" % (target, spark_schema(cols), ", ".join(rows),
+                                                        p.get("NB_ROWS", "1"))]
     if p.get("USE_SINGLEMODE") != "true" and "VALUES" not in node.get("tables", {}):
         return g.stub_lines(node_id(g.job["file"], name), "component", name, "tFixedFlowInput mode other than single row", json.dumps(p)[:300])
     values = {r["SCHEMA_COLUMN"]: r.get("VALUE") for r in node.get("tables", {}).get("VALUES", [])}
-    env = g.env(flows=g.flows)
     row = ", ".join("%s" % (g.scalar(values[c["name"]], env, name, c["name"]) if values.get(c["name"]) else "None") for c in cols)
     nb = p.get("NB_ROWS", "1")
-    target = df(outs[0]["name"]) if outs else "_unused"
     return ["%s = fixed_flow(%s, [(%s,)] * int(%s))" % (target, spark_schema(cols), row, nb)]
 
 
@@ -344,8 +401,15 @@ def w_send_mail(g, name, node):
 def w_die(g, name, node):
     p = node.get("params", {})
     env = g.env(flows=g.flows)
-    return ["tDie(%s, %s)" % (g.scalar(p.get("MESSAGE", '"the end is near"'), env, name, "MESSAGE"),
-                              g.scalar(p.get("CODE", "4"), env, name, "CODE"))]
+    call = "tDie(%s, %s)" % (g.scalar(p.get("MESSAGE", '"the end is near"'), env, name, "MESSAGE"),
+                             g.scalar(p.get("CODE", "4"), env, name, "CODE"))
+    if p.get("EXIT_JVM") != "true":
+        return [call]
+    # "Exit JVM immediately": Talend runs tLogCatcher, then System.exit(code) (no tPostjob, no other subjobs)
+    catchers = [s for s in g.job["subjobs"] if s["kind"] == "tLogCatcher"]
+    return ["try:", "    " + call, "except Exception as _die:"] + \
+           ["    %s(_die)" % fn(s["start"]) for s in catchers] + \
+           ["    job_exit(%s)" % g.scalar(p.get("CODE", "4"), env, name, "CODE")]
 
 
 def w_uniq(g, name, node):
@@ -776,17 +840,32 @@ def log_catcher(g, sj):
     return out
 
 
-def context_defaults(g):
+def used_context(code):
+    """Context variables the generated code reads."""
+    return {a or b or c for a, b, c in CTX_REF.findall(code)}
+
+
+def context_keys(job, used):
+    """Context variables the notebook and its job parameters carry: no secrets (secret scope), and no connection
+    settings nobody reads."""
+    return [k for k in job["context_types"] if not SECRET_CTX.search(k) and (k in used or not CONN_CTX.search(k))]
+
+
+def is_email(ctx, k):
+    return bool(EMAIL_VALUE.search(str(ctx.get(k) or "")))
+
+
+def context_defaults(g, keys):
+    """Context file values; alert addresses are left to the job parameters (per-environment bundle variables)."""
     out = {}
-    for k, t in g.job["context_types"].items():
-        if SECRET_CTX.search(k):
-            continue
+    for k in keys:
         v = g.ctx.get(k)
-        out[k] = v if v not in (None, "") else None
+        out[k] = v if v not in (None, "") and not is_email(g.ctx, k) else None
     return out
 
 
-def gen_job(job, answers, todos):
+def gen_job(job, answers, todos, keep_ctx=frozenset()):
+    """keep_ctx: context variables a child job reads from this job's context (tRunJob passes it on)."""
     g = Gen(job=job, answers=answers, todos=todos)
     g.ctx = context_values(job)
     g.flows = flow_schemas(job)
@@ -795,6 +874,8 @@ def gen_job(job, answers, todos):
     nodes = job["nodes"]
     folder_depth = len(Path(job["folder"]).parts)
     secret_keys = sorted(k for k in job["context_types"] if SECRET_CTX.search(k))
+    body = gen_job_body(g, job)
+    keys = context_keys(job, used_context("\n".join(body)) | set(keep_ctx))
     lines = [
         "# Databricks notebook source",
         "# Translated from Talend job %s %s (%s)" % (job["job"], job["properties"].get("version", ""), job["file"]),
@@ -810,8 +891,8 @@ def gen_job(job, answers, todos):
         "set_job_timezone()  # IST like Talend (docs/DECISIONS.md D8)",
         "",
         "jobName = %s" % py(job["job"]),
-        "CONTEXT_TYPES = %s" % pprint.pformat({k: v for k, v in job["context_types"].items() if not SECRET_CTX.search(k)}, sort_dicts=False),
-        "CONTEXT_DEFAULTS = %s  # non-secret values from the Talend context file" % pprint.pformat(context_defaults(g), sort_dicts=False),
+        "CONTEXT_TYPES = %s" % pprint.pformat({k: job["context_types"][k] for k in keys}, sort_dicts=False),
+        "CONTEXT_DEFAULTS = %s  # non-secret values from the Talend context file" % pprint.pformat(context_defaults(g, keys), sort_dicts=False),
         "context = load_context(CONTEXT_DEFAULTS, globals().get(\"dbutils\"), types=CONTEXT_TYPES)",
         "env = context.get(\"env\") or job_param(globals().get(\"dbutils\"), \"env\", \"dev\")",
         "pid, rootPid, fatherPid = run_ids(globals().get(\"dbutils\"))",
@@ -821,6 +902,11 @@ def gen_job(job, answers, todos):
         for k in secret_keys:
             lines.append("# context.%s = get_secret(dbutils, %s, env)  # enable if a non-Delta source needs it" % (k, py(k)))
     lines += ["", "# COMMAND ----------", ""]
+    return "\n".join(lines + body), g.stubs
+
+
+def gen_job_body(g, job):
+    lines = []
     pre = [s for s in job["subjobs"] if s["kind"] == "tPrejob"]
     post = [s for s in job["subjobs"] if s["kind"] == "tPostjob"]
     catchers = [s for s in job["subjobs"] if s["kind"] == "tLogCatcher"]
@@ -830,29 +916,27 @@ def gen_job(job, answers, todos):
         else:
             lines += gen_subjob(g, sj) + [""]
     entries = [s for s in job["subjobs"] if s["entry"]]
-    lines += ["", "# COMMAND ----------", "", "def main():", "    try:"]
-    for s in pre + entries:
-        lines.append("        %s()" % fn(s["start"]))
-    if not (pre + entries):
-        lines.append("        pass")
-    lines.append("    except Exception as _exc:")
+    # Talend's footer calls tPrejob and each root subjob in its own try/catch: a failure runs tLogCatcher and the
+    # next root subjob still runs; tPostjob follows, then the job fails. System.exit (JobExit) skips the rest.
+    lines += ["", "# COMMAND ----------", "", "def main():", "    _failed = []"]
+    lines.append("    for _sj in (%s):" % "".join("%s, " % fn(s["start"]) for s in pre + entries))
+    lines += ["        try:", "            _sj()", "        except Exception as _exc:"]
     for s in catchers:
-        lines.append("        %s(_exc)" % fn(s["start"]))
-    lines.append("        raise")
-    lines.append("    finally:")
+        lines.append("            %s(_exc)" % fn(s["start"]))
+    lines.append("            _failed.append(_exc)")
     for s in post:
-        lines.append("        %s()" % fn(s["start"]))
-    if not post:
-        lines.append("        pass")
+        lines.append("    %s()" % fn(s["start"]))
+    lines += ["    if _failed:", "        raise _failed[0]"]
     lines += ["", "", "run_job(main)", ""]
-    return "\n".join(lines), g.stubs
+    return lines
 
 
-def lakeflow_yaml(job, ctx):
+def lakeflow_yaml(job, ctx, keys):
     pipeline = (ctx.get("source_system") or job["folder"].split("/")[0]).strip().lower()
     pipeline = re.sub(r"[^a-z0-9]+", "_", pipeline).strip("_")
     key = re.sub(r"[^a-z0-9_]", "_", ("%s_%s" % (pipeline, job["job"])).lower())
-    params = [("env", "${var.env}")] + [(k, ctx.get(k) or "") for k in sorted(job["context_types"]) if not SECRET_CTX.search(k)]
+    # alert addresses differ per environment: bundle variables named after the context variable
+    params = [("env", "${var.env}")] + [(k, "${var.%s}" % k if is_email(ctx, k) else ctx.get(k) or "") for k in sorted(keys)]
     out = ["# Lakeflow job for Talend job %s (naming: nivabupa-<env>-<source/app>-<identifier>-<pipeline_type>)" % job["job"],
            "# Generated by niva_bupa_translator_engine; child jobs (tRunJob) run inside this notebook.",
            "resources:", "  jobs:", "    %s:" % key,
@@ -871,10 +955,27 @@ def main(argv):
     answers = json.loads(ANSWERS_FILE.read_text(encoding="utf-8")) if ANSWERS_FILE.exists() else {}
     todos = {}
     jobs = [load_job(a) for a in argv] if argv else list(load_jobs())
-    child_files = {c["file"] for j in load_jobs() for c in j["summary"]["children"] if c.get("file")}
+    by_file = {j["file"]: j for j in load_jobs()}
+    child_files = {c["file"] for j in by_file.values() for c in j["summary"]["children"] if c.get("file")}
+    needs = {}
+
+    def ctx_needs(f, seen=()):
+        """Context variables job f or any job below it reads (a tRunJob passes the parent's values down)."""
+        if f not in needs:
+            j = by_file.get(f)
+            if j is None or f in seen:
+                return set()
+            s = used_context(gen_job(j, answers, {})[0])
+            for c in j["summary"]["children"]:
+                if c.get("file"):
+                    s |= ctx_needs(c["file"], seen + (f,))
+            needs[f] = s
+        return needs[f]
+
     status = {"jobs": 0, "jobs_clean": 0, "stubs": 0, "syntax_errors": 0, "files": []}
     for job in jobs:
-        code, stubs = gen_job(job, answers, todos)
+        keep = set().union(*[ctx_needs(c["file"]) for c in job["summary"]["children"] if c.get("file")])
+        code, stubs = gen_job(job, answers, todos, keep)
         dest = OUTPUT / job["folder"] / (job["job"] + ".py")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(code, encoding="utf-8")
@@ -885,7 +986,8 @@ def main(argv):
             syntax_ok = False
             print("SYNTAX", dest, exc)
         if job["file"] not in child_files:
-            (dest.parent / (job["job"] + ".job.yml")).write_text(lakeflow_yaml(job, context_values(job)), encoding="utf-8")
+            keys = context_keys(job, used_context(code) | keep)
+            (dest.parent / (job["job"] + ".job.yml")).write_text(lakeflow_yaml(job, context_values(job), keys), encoding="utf-8")
         status["jobs"] += 1
         status["stubs"] += stubs
         status["syntax_errors"] += 0 if syntax_ok else 1

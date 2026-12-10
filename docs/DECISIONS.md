@@ -46,6 +46,12 @@ When a pending item is decided: move it to "Decided", note the date and who deci
 - **Alternative:** each child becomes its own Lakeflow task (depends_on / condition_task / for_each_task). That's better for monitoring and retries, but the parent notebook has to be split at each tRunJob call.
 - tParallelize branches currently run one after another (correct results, slower). Real parallelism can come later via threads or Lakeflow tasks.
 
+### P8. Column encryption (`pgp_sym_encrypt`)
+- 9 jobs encrypt PII columns on write in Talend: tPostgresqlOutput additional column `pgp_sym_encrypt(?, context.secretkey)::varchar` replacing the column (66 entries: Abacus partner/broker, Beacon AP invoices/suppliers, Godseye call data, LG master/RA, new lead details, old dialer). Until 2026-12-10 the translator ignored ADD_COLS, so the notebooks wrote these columns in clear text.
+- **Interim:** `pgp_encrypt_col()` = AES-GCM, 256-bit key = SHA-256 of secret `secretkey` in scope P4, base64 text; `pgp_decrypt_col()` reads it back. On Databricks the key is read inside Spark with `secret()`; never a parameter or default.
+- **Open:** not compatible with Postgres `pgp_sym_decrypt`. If anything downstream decrypts these columns with pgcrypto, or existing encrypted rows are migrated as they are, agree the method with Niva Bupa first. The old key value was in the artifacts repo history: rotate it.
+- Any other ADD_COLS SQL becomes a stub.
+
 ## Decided
 
 | # | Date | Who | Decision |
@@ -58,3 +64,6 @@ When a pending item is decided: move it to "Decided", note the date and who deci
 | D6 | 2026-12-09 | Chetan | Hardcoded UAT/preprod hosts are stale: all 923 active nodes use "existing connection" (host from context), 74 are inactive, 0 really connect. Translator ignores component host fields. Evidence: `metadata/hardcoded_hosts.json` |
 | D7 | 2026-12-09 | Chetan | Follow `naming_convention_pfl.xlsx` for Databricks object names (catalog, schema, secret scope, Lakeflow jobs) |
 | D8 | 2026-12-09 | Chetan | Jobs keep IST like Talend: every notebook calls `set_job_timezone()` (`Asia/Kolkata` for the Spark session time zone and the driver `TZ`), so timestamps and watermarks match existing data |
+| D9 | 2026-12-10 | Chetan | No connection settings in notebooks or job parameters: a server/port/url/host/driver/class/user context variable is kept only if the generated code (or a child job it passes its context to) reads it (today: "connectivity failed for : <server>" messages). `secretkey` counts as a secret. Alert addresses (`toemail`, `fromemail`, ...) have no notebook default; the job parameter is the bundle variable `${var.<name>}`, set per target. `tSendMail` with no recipients prints and skips |
+| D10 | 2026-12-10 | Chetan | Talend runtime semantics, checked in Studio 8.0.1's templates (`jet_stub/footer_java.skeleton`, `tDie_main.javajet`): tPrejob and each root subjob run in their own try/catch, so after a failure (tLogCatcher runs) the next root subjob still runs, then tPostjob, then the job fails. `System.exit` and tDie "Exit JVM" end the job at once: no tPostjob (tDie runs tLogCatcher first) |
+| D11 | 2026-12-10 | Chetan | tPostgresqlInput "Trim all String/Char columns" / per-column TRIM = Java `String.trim()` (strips chars up to U+0020), applied after the read by `java_trim()` (209 reads in 59 jobs) |

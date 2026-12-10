@@ -2,7 +2,15 @@
 
 Update this file before you stop, hit a usage limit, or pass the work to someone else. Keep it short. The next chat has no memory of earlier chats, so this file is its only history.
 
-Last updated: 2026-12-09 (evening), by: Claude (Opus 5.5) with Chetan
+Last updated: 2026-12-10, by: Claude (Opus 5.5) with Chetan
+
+## 2026-12-10: secrets clean-up and back-test of the translator
+
+- Notebooks / job .yml no longer carry connection settings, the `secretkey` value or alert emails (D9). IPs remain only where the code prints them ("connectivity failed for : <server>").
+- Back-test found translator gaps, all fixed with rules checked against Talend Studio 8.0.1's own templates: ADD_COLS encryption ignored (P8), `TRIM_ALL_COLUMN` ignored (D11), root-subjob failure / System.exit semantics (D10), tFixedFlowInput inline table.
+- Back-test tools: `tools/inventory/ignored_settings.py` (Talend settings no writer reads; review its output after adding writers), `tools/inventory/diff_regen.py OLD NEW` (classifies every changed line of a regeneration; anything UNEXPECTED is a regression to look at). Generate into a scratch folder first (`build/gen_new`, see the script docstring).
+- Tests take ~25 min (side-by-side tests run real Talend). Run them with `~/miniconda3/Scripts/conda.exe run -p .conda python -m pytest tests -q -p no:cacheprovider` (`conda` is not on the bash PATH; plain `.conda/python.exe` fails with JAVA_GATEWAY_EXITED because the env variables are missing).
+- `tools/mask_clean_repo.py` makes `talend_repo_clean_masked` (IPs, emails, hosts, leftover secrets replaced) for sharing.
 
 ## Where we are
 
