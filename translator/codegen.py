@@ -170,7 +170,7 @@ def w_db_input(g, name, node):
         except SqlUnsupported as exc:
             return g.stub_lines(tid, "sql", name, str(exc), q["template"])
     target = df(outs[0]["name"]) if outs else "_unused"
-    lines.append("%s = read_sql(%s).toDF(*%s)  # Talend maps result columns by position" % (target, sql_code, py(cols)))
+    lines.append("%s = by_position(read_sql(%s), %s)" % (target, sql_code, py(cols)))
     # ...and reads each one into its schema type (e.g. a date column into a String field)
     lines.append("%s = talend_schema(%s, %s)" % (target, target, py([(c["name"], c["type"]) for c in g.schema(name)])))
     for o in outs[1:]:
@@ -207,7 +207,8 @@ def w_db_output(g, name, node):
     lines = ["_t = %s" % t.code]
     tact = p.get("TABLE_ACTION", "NONE")
     if tact in ("CLEAR", "TRUNCATE"):
-        lines.append('run_sql(f"%s TABLE {_t}")' % ("DELETE FROM" if tact == "CLEAR" else "TRUNCATE"))
+        # DELETE FROM for both: same effect, and valid on any Delta (open-source Delta has no TRUNCATE)
+        lines.append('run_sql(f"DELETE FROM {_t}")')
         lines[-1] = lines[-1].replace("DELETE FROM TABLE", "DELETE FROM")
     elif tact == "CREATE_IF_NOT_EXISTS":
         lines.append("create_table_if_not_exists(%s.select(%s), _t)" % (df(ins[0]["name"]), ", ".join(
@@ -276,10 +277,14 @@ def w_java(g, name, node):
     code = node.get("params", {}).get("CODE", "")
     tid = snippet_id(code)
     ans = g.answer(tid)
+    # Talend runs tJava's code once, in its begin part, before an upstream input reads any row: a row it reads
+    # is still the empty struct (all null)
+    pre = ["%s = dict.fromkeys(%s)  # Talend: tJava runs before %s reads its rows"
+           % (l["name"], py([c["name"] for c in g.schema(l["from"])]), l["from"]) for l in g.inputs(name)]
     if ans is not None:
-        return ["# answer %s" % tid] + ans.splitlines()
+        return pre + ["# answer %s" % tid] + ans.splitlines()
     try:
-        return translate_block(code, g.env(flows=g.flows))
+        return pre + translate_block(code, g.env(flows=g.flows))
     except Unsupported as exc:
         return g.stub_lines(tid, "java_block", name, str(exc), code)
 

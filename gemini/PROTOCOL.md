@@ -27,7 +27,7 @@ If `STATUS` is anything except `ASSIGNED` or `IN_PROGRESS`, Gemini does nothing 
 
 ## Rules for Gemini
 
-1. Do only what TASK.md asks. Write only to the paths it names. Do not edit any other file in the repo (especially not `HANDOFF.md`, `.claude/`, `translator/`, or anything in `../translated_databricks_artifacts/`).
+1. Do only what TASK.md asks. Write only to the paths it names. Do not edit any other file in the repo (especially not `HANDOFF.md`, `.claude/`, `translator/`, or anything in `../niva_bupa_translated_artifacts/`).
 2. Read Talend sources only from `../talend_repo_clean/` (credential-free). Never open `../talend jobs*.zip`.
 3. Scripts: Python 3.12, standard library only unless the task allows a package, runnable as `python -I <script>` from the repo root, paths read from `config/paths.json`.
 4. Every generated data file starts with (or contains, for JSON, a top-level `"_meta"`) the following: `generated_by: gemini`, the date, the task ID, and `status: unverified`.

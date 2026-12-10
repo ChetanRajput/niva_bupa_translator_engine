@@ -52,7 +52,7 @@ When a pending item is decided: move it to "Decided", note the date and who deci
 |---|---|---|---|
 | D1 | 2026-12-09 | Chetan | Target is Databricks, PySpark, Delta on S3; Lakeflow Jobs orchestrate |
 | D2 | 2026-12-09 | Chetan | All Postgres connectors become Delta; non-Postgres sources become a todo (`non_delta_source`) |
-| D3 | 2026-12-09 | Chetan | Output goes in `translated_databricks_artifacts/`, mirroring the Talend folder structure |
+| D3 | 2026-12-09 | Chetan | Output goes in `translated_databricks_artifacts/`, mirroring the Talend folder structure (moved 2026-12-10 to its own repo, `../niva_bupa_translated_artifacts`) |
 | D4 | 2026-12-09 | Chetan | Shared helpers live in `common_artifacts/common_functions.py`, keeping Talend function names |
 | D5 | 2026-12-09 | Chetan | Credentials are removed from the working copy (`talend_repo_clean`); sharing code with Gemini is allowed |
 | D6 | 2026-12-09 | Chetan | Hardcoded UAT/preprod hosts are stale: all 923 active nodes use "existing connection" (host from context), 74 are inactive, 0 really connect. Translator ignores component host fields. Evidence: `metadata/hardcoded_hosts.json` |

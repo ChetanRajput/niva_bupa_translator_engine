@@ -16,8 +16,8 @@ Living skill: update the **Decisions** and **Learned rules** sections whenever a
 ## Locations (see `config/paths.json`)
 
 - Talend source: `../talend_repo_clean/<Repo_Folder>/{process,context,code/routines,metadata/connections}/` plus folder-level context files. Credential-free. Never read the original zip.
-- Output: `../translated_databricks_artifacts/<Repo_Folder>/`, same structure as the Talend repo.
-- Shared code: `../translated_databricks_artifacts/common_artifacts/common_functions.py` (hand-written).
+- Output: `../niva_bupa_translated_artifacts/<Repo_Folder>/`, same structure as the Talend repo.
+- Shared code: `../niva_bupa_translated_artifacts/common_artifacts/common_functions.py` (hand-written).
 - Tracker: `../Talend_Jobs_Inventory_v2.xlsx`, sheet `Assignment` (rebuild with `tools/make_assignment_sheet.py`, which keeps typed values).
 
 ## Decisions (do not reopen without a reason)

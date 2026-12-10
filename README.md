@@ -14,8 +14,8 @@ Translator that turns the Niva Bupa Talend jobs into PySpark for **Databricks** 
 |---|---|
 | `../talend jobs_without_lib.zip` | Original Talend export (contains credentials, do not share) |
 | `../talend_repo_clean/` | Credential-free working copy made by `tools/extract_clean_repo.py`; **the only Talend source used from here on** |
-| `../translated_databricks_artifacts/` | Generated PySpark + Lakeflow job files, same folder structure as the Talend repo |
-| `../translated_databricks_artifacts/common_artifacts/common_functions.py` | Hand-written shared helpers imported by generated jobs |
+| `../niva_bupa_translated_artifacts/` | Generated PySpark + Lakeflow job files, same folder structure as the Talend repo |
+| `../niva_bupa_translated_artifacts/common_artifacts/common_functions.py` | Hand-written shared helpers imported by generated jobs |
 | `../Talend_Jobs_Inventory_v2.xlsx` | Inventory; `Assignment` sheet tracks per-job progress |
 
 ## Rebuild the clean repo

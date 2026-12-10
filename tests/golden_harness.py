@@ -115,6 +115,9 @@ class GoldenRun:
             run.statements.append(q)
 
         orig_write, orig_create = cf.write_delta, cf.create_table_if_not_exists
+        orig_by_position = cf.by_position
+        mp.setattr(cf, "by_position",       # the fake query hands out rows by the Talend column list
+                   lambda q, cols: q.toDF(*cols) if isinstance(q, FakeQuery) else orig_by_position(q, cols))
         mp.setattr(cf, "read_sql", read_sql)
         mp.setattr(cf, "run_sql", run_sql)
         mp.setattr(cf, "write_delta", lambda df, t, *a, **k: orig_write(df, strip_catalog(t), *a, **k))

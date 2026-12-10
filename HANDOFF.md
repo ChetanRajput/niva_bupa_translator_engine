@@ -20,7 +20,7 @@ Last updated: 2026-12-09 (evening), by: Claude (Opus 5.5) with Chetan
 cd niva_bupa_translator_engine
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt     # once
 .venv/Scripts/python -m translator.extract       # talend_repo_clean -> build/compact/*.json (5 s)
-.venv/Scripts/python -m translator.codegen       # -> ../translated_databricks_artifacts + todo.json + status.json (15 s)
+.venv/Scripts/python -m translator.codegen       # -> ../niva_bupa_translated_artifacts + todo.json + status.json (15 s)
 .venv/Scripts/python -m translator.codegen <job_name>   # one job, prints its todos
 ```
 
@@ -50,11 +50,11 @@ See `docs/DECISIONS.md` (D1–D7) and the skill's "Decisions". New today: D6 har
 - `translator/`: `extract.py` (XML → compact JSON), `model.py`, `java_expr.py` (Java expr → Column/Python), `java_stmt.py` (tJava blocks), `sql.py` (sqlglot + UC mapping), `ids.py`, `codegen.py` (notebooks, Lakeflow yml, todo/status)
 - `config/uc_mapping.json` (interim P1/P2 rules), `config/context_fallbacks.json`, `requirements.txt` (sqlglot 30.30.0)
 - `tools/inventory/`: `hardcoded_hosts.py`, `expr_coverage.py`, `sql_coverage.py`; outputs in `metadata/`
-- `../translated_databricks_artifacts/`: 352 notebooks + Lakeflow `.job.yml` for non-child jobs; `common_artifacts/common_functions.py` grew to a full runtime (Talend scalar classes, Java helpers, fixed_flow, dedupe_lookup, log_catcher_row, run_child_job, ...)
+- `../niva_bupa_translated_artifacts/`: 352 notebooks + Lakeflow `.job.yml` for non-child jobs; `common_artifacts/common_functions.py` grew to a full runtime (Talend scalar classes, Java helpers, fixed_flow, dedupe_lookup, log_catcher_row, run_child_job, ...)
 - `docs/DECISIONS.md`: P1/P2 from the naming standard, P5 closed, INUBE finding, P7 added
 
 ## Notes for the next chat
 
 - Read this file, then the skill. Use `docs/analysis_README.md` and `metadata/*.json` instead of re-measuring.
-- Never hand-edit files in `translated_databricks_artifacts/` except `common_artifacts/`; fix the translator and re-run.
+- Never hand-edit files in `niva_bupa_translated_artifacts/` (its own git repo, github.com/ChetanRajput/niva_bupa_translated_artifacts) except `common_artifacts/`; fix the translator and re-run.
 - Write fix scripts to files (or use Edit) instead of bash heredocs: heredocs mangled `\b`, `\n`, `\$` several times today.

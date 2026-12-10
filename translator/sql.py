@@ -39,6 +39,68 @@ class SqlUnsupported(Exception):
     pass
 
 
+# Postgres to_char text tokens sqlglot does not map (they would reach Spark as pattern letters): parsed into
+# private-use markers, then written as Spark expressions with Postgres case and blank padding (Month/Day: 9).
+_PG_TEXT_TOKENS = {  # token: (marker, Spark pattern, case, pad)
+    "MONTH": ("", "MMMM", "upper", 9), "Month": ("", "MMMM", None, 9),
+    "month": ("", "MMMM", "lower", 9), "FMMONTH": ("", "MMMM", "upper", 0),
+    "FMMonth": ("", "MMMM", None, 0), "FMmonth": ("", "MMMM", "lower", 0),
+    "MON": ("", "MMM", "upper", 0), "Mon": ("", "MMM", None, 0), "mon": ("", "MMM", "lower", 0),
+    "DAY": ("", "EEEE", "upper", 9), "Day": ("", "EEEE", None, 9), "day": ("", "EEEE", "lower", 9),
+    "FMDay": ("", "EEEE", None, 0), "DY": ("", "EEE", "upper", 0), "Dy": ("", "EEE", None, 0),
+    "AM": ("", "a", "upper", 0), "PM": ("", "a", "upper", 0),
+    "am": ("", "a", "lower", 0), "pm": ("", "a", "lower", 0),
+}
+_PG_MARKERS = {m: (pat, case, pad) for m, pat, case, pad in _PG_TEXT_TOKENS.values()}
+_STRFTIME = {"MMMM": "%B", "MMM": "%b", "EEEE": "%A", "EEE": "%a", "a": "%p"}
+
+
+def _register_pg_text_tokens():
+    from sqlglot.dialects.postgres import Postgres
+    from sqlglot.trie import new_trie
+    hours = {"HH": "%I", "hh": "%I", "hh12": "%I", "hh24": "%H"}     # Postgres HH is the 12-hour clock
+    Postgres.TIME_MAPPING = {**Postgres.TIME_MAPPING, **hours, **{t: v[0] for t, v in _PG_TEXT_TOKENS.items()}}
+    Postgres.TIME_TRIE = new_trie(Postgres.TIME_MAPPING)
+    Postgres.INVERSE_TIME_MAPPING = {**Postgres.INVERSE_TIME_MAPPING, **{v[0]: t for t, v in _PG_TEXT_TOKENS.items()}}
+    Postgres.INVERSE_TIME_TRIE = new_trie(Postgres.INVERSE_TIME_MAPPING)
+
+
+_register_pg_text_tokens()
+
+
+def _to_char_text_tokens(node: exp.TimeToStr) -> None:
+    """to_char(x, 'DD-Mon-YYYY') -> CONCAT(DATE_FORMAT(x, 'dd-'), DATE_FORMAT(x, 'MMM'), DATE_FORMAT(x, '-yyyy'))
+    with UPPER/LOWER/RPAD where Postgres changes case or pads."""
+    fmt = node.args.get("format")
+    if not isinstance(fmt, exp.Literal) or not any(m in fmt.this for m in _PG_MARKERS):
+        return
+    if not isinstance(node, exp.TimeToStr):
+        # to_date / to_timestamp: parsing month and day names is case-insensitive and ignores the padding
+        node.set("format", exp.Literal.string("".join(_STRFTIME.get(_PG_MARKERS.get(c, (None,))[0], c)
+                                                      for c in fmt.this)))
+        return
+    x = node.this
+    parts, seg = [], ""
+    for ch in fmt.this + "\0":
+        if ch in _PG_MARKERS or ch == "\0":
+            if seg:
+                parts.append(exp.TimeToStr(this=x.copy(), format=exp.Literal.string(seg)))
+                seg = ""
+            if ch == "\0":
+                break
+            pat, case, pad = _PG_MARKERS[ch]
+            e = sqlglot.parse_one("DATE_FORMAT(__x, '%s')" % pat, read="databricks")
+            if pad:
+                e = exp.Anonymous(this="RPAD", expressions=[e, exp.Literal.number(pad), exp.Literal.string(" ")])
+            if case:
+                e = (exp.Upper if case == "upper" else exp.Lower)(this=e)
+            e = e.transform(lambda n: x.copy() if isinstance(n, exp.Column) and n.name == "__x" else n)
+            parts.append(e)
+        else:
+            seg += ch
+    node.replace(parts[0] if len(parts) == 1 else exp.Concat(expressions=parts))
+
+
 @dataclass
 class SqlResult:
     code: str                                  # Python expression producing the SQL string (an f-string)
@@ -148,6 +210,114 @@ def _update_from_to_merge(upd: exp.Update) -> exp.Expression:
         raise SqlUnsupported("UPDATE ... FROM rewrite: %s" % str(exc).splitlines()[0][:120])
 
 
+def _lateral_top_n_to_join(lat: exp.Lateral) -> None:
+    """Postgres "top rows per key":
+        [LEFT] JOIN LATERAL (SELECT p FROM t a WHERE a.k = outer.k AND cond ORDER BY o LIMIT n) b ON TRUE
+    -> [LEFT] JOIN (SELECT p, __lat_k0 FROM (SELECT p, a.k AS __lat_k0, ROW_NUMBER() OVER (PARTITION BY a.k
+                    ORDER BY o) AS __lat_rn FROM t a [JOIN ...] WHERE cond) __lat WHERE __lat_rn <= n) b
+                   ON b.__lat_k0 = outer.k
+    SELECT DISTINCT ON (d) ... ORDER BY o (first row per d, per outer row) is the same with PARTITION BY a.k, d
+    and n = 1. Spark 3.5 rejects both correlated forms. Other LATERAL shapes are left as they are."""
+    join = lat.parent
+    sub = lat.this
+    sel = sub.this if isinstance(sub, exp.Subquery) else sub
+    if not isinstance(join, exp.Join) or not isinstance(sel, exp.Select):
+        return
+    distinct = sel.args.get("distinct")
+    distinct_on = list(distinct.args["on"].expressions) if distinct is not None and distinct.args.get("on") else []
+    if not sel.args.get("limit") and not distinct_on:
+        return
+    if sel.args.get("limit") and distinct_on:
+        raise SqlUnsupported("LATERAL subquery with both DISTINCT ON and LIMIT")
+    on = join.args.get("on")
+    if on is not None and on.sql().upper() != "TRUE":
+        raise SqlUnsupported("LATERAL join with an ON condition other than TRUE")
+    frm = sel.args.get("from_") or sel.args.get("from")
+    joins = sel.args.get("joins") or []
+    if not frm or sel.args.get("group") or sel.args.get("having"):
+        raise SqlUnsupported("LATERAL subquery with LIMIT / DISTINCT ON and GROUP BY (or no FROM)")
+    sources = [frm.this] + [j.this for j in joins]
+    inner = {s.alias_or_name for s in sources}
+    if "" in inner:
+        raise SqlUnsupported("LATERAL subquery over an unnamed source")
+    order = sel.args.get("order")
+    if order is None:
+        raise SqlUnsupported("LATERAL subquery with LIMIT / DISTINCT ON but no ORDER BY (result row undefined)")
+    if distinct_on:
+        limit = exp.Literal.number(1)
+    else:
+        limit = sel.args["limit"].args.get("expression")
+    if not isinstance(limit, exp.Literal) or limit.is_string:
+        raise SqlUnsupported("LATERAL subquery with a non-literal LIMIT")
+    alias = lat.alias or (sub.alias if isinstance(sub, exp.Subquery) else "")
+    if not alias:
+        raise SqlUnsupported("LATERAL subquery without an alias")
+
+    def own(c):     # unqualified columns resolve to the subquery's own tables first (Postgres scoping)
+        return c.table in inner or c.table == ""
+
+    def is_inner(e):
+        return all(own(c) for c in e.find_all(exp.Column))
+
+    where = sel.args.get("where")
+    preds = list(where.this.flatten()) if where and isinstance(where.this, exp.And) else ([where.this] if where else [])
+    keys, rest = [], []
+    for p in preds:
+        if isinstance(p, exp.EQ) and isinstance(p.left, exp.Column) and isinstance(p.right, exp.Column) \
+                and own(p.left) != own(p.right):
+            ik, ok = (p.left, p.right) if own(p.left) else (p.right, p.left)
+            keys.append((ik, ok))
+        elif is_inner(p):
+            rest.append(p)
+        else:
+            raise SqlUnsupported("LATERAL subquery correlated other than by column equality")
+    if not keys:
+        raise SqlUnsupported("LATERAL subquery with LIMIT but no correlation key")
+    if not all(is_inner(e) for e in sel.expressions + [order] + distinct_on + [j for j in joins]):
+        raise SqlUnsupported("LATERAL subquery selects, joins or orders by an outer column")
+    names = []
+    for e in sel.expressions:
+        ident = e.args.get("alias") if isinstance(e, exp.Alias) else (e.this if isinstance(e, exp.Column) else None)
+        if not isinstance(ident, exp.Identifier) or isinstance(e.this, exp.Star) or isinstance(e, exp.Star):
+            raise SqlUnsupported("LATERAL subquery selecting * or an unnamed expression")
+        names.append(ident.copy())
+    if len({n.name for n in names}) != len(names):
+        raise SqlUnsupported("LATERAL subquery with duplicate output column names")
+    pg = lambda e: e.sql(dialect="postgres")
+    # rank in the subquery's own scope (its FROM and joins), keep the output names, project them outside
+    ranked = "SELECT %s, ROW_NUMBER() OVER (PARTITION BY %s %s) AS __lat_rn %s %s%s" % (
+        ", ".join([pg(e) for e in sel.expressions] + ["%s AS __lat_k%d" % (pg(k), i) for i, (k, _) in enumerate(keys)]),
+        ", ".join([pg(k) for k, _ in keys] + [pg(d) for d in distinct_on]), pg(order), pg(frm),
+        " ".join(pg(j) for j in joins), (" WHERE " + " AND ".join(pg(p) for p in rest)) if rest else "")
+    body = "SELECT %s FROM (%s) AS __lat WHERE __lat_rn <= %s" % (
+        ", ".join([pg(n) for n in names] + ["__lat_k%d" % i for i in range(len(keys))]), ranked, limit.this)
+    new = sqlglot.parse_one("SELECT 1 FROM (%s) AS %s" % (body, pg(exp.to_identifier(alias))), read="postgres")
+    join.set("this", new.args.get("from_", new.args.get("from")).this)
+    join.set("on", sqlglot.parse_one(" AND ".join("%s.__lat_k%d = %s" % (pg(exp.to_identifier(alias)), i, pg(o))
+                                                  for i, (_, o) in enumerate(keys)), read="postgres"))
+
+
+def _check_correlated_limit(tree: exp.Expression) -> None:
+    """A correlated expression subquery (scalar / IN / EXISTS) containing LIMIT: Spark only accepts correlated
+    scalar subqueries that aggregate, and fails at run time. Flag it at translation time (manual rewrite,
+    e.g. ROW_NUMBER join) instead."""
+    for sel in tree.find_all(exp.Select):
+        if sel is tree or not sel.args.get("limit"):
+            continue
+        sq = sel.parent
+        while sq is not None and not (isinstance(sq, exp.Subquery) and not isinstance(sq.parent, (exp.From, exp.Join))):
+            sq = sq.parent
+        if sq is None:
+            continue
+        defined = {t.alias_or_name for t in sq.find_all(exp.Table)} | \
+                  {s.alias for s in sq.find_all(exp.Subquery) if s.alias} | \
+                  {c.alias_or_name for c in tree.find_all(exp.CTE)}
+        outer = sorted({c.table for c in sq.find_all(exp.Column) if c.table and c.table not in defined})
+        if outer:
+            raise SqlUnsupported("correlated subquery with LIMIT (outer %s): Spark accepts only aggregating "
+                                 "correlated scalar subqueries" % ", ".join(outer))
+
+
 def _ident(e: exp.Expression | None) -> str | None:
     if e is None:
         return None
@@ -177,6 +347,16 @@ def convert(parts: list[dict], env: Env, ctx_values: dict, default_schema: str |
     if isinstance(tree, exp.Command):
         # sqlglot could not parse it and kept the raw Postgres text: never emit that silently
         raise SqlUnsupported("postgres-only statement: %s" % (tree.name or tree.sql()[:30]).upper())
+    for lat in list(tree.find_all(exp.Lateral)):
+        _lateral_top_n_to_join(lat)
+    for t2s in list(tree.find_all(exp.TimeToStr, exp.StrToTime, exp.StrToDate)):
+        _to_char_text_tokens(t2s)
+    _check_correlated_limit(tree)
+    for s in tree.find_all(exp.Select):
+        if s is not tree and s.args.get("limit") and not s.args.get("order"):
+            notes.append("REVIEW: LIMIT without ORDER BY in a subquery/CTE - which row is kept is arbitrary "
+                         "(Postgres and Spark may pick different rows when several match)")
+            break
 
     tables = []
     cte_names = {c.alias_or_name.lower() for c in tree.find_all(exp.CTE)}
@@ -219,6 +399,8 @@ def convert(parts: list[dict], env: Env, ctx_values: dict, default_schema: str |
         out = tree.sql(dialect="databricks", pretty=True)
     except Exception as exc:
         raise SqlUnsupported("sql generate: %s" % exc)
+    if any(m in out for m in _PG_MARKERS):
+        raise SqlUnsupported("Postgres date-format text token (Mon/Month/Day/AM) in an unhandled function")
 
     # 4. back to an f-string: escape backslashes, double quotes and braces, then put Python expressions back
     out = out.replace("\\", "\\\\").replace('"', '\\"')

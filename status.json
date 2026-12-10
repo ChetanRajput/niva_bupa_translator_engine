@@ -1,7 +1,7 @@
 {
  "jobs": 352,
- "jobs_clean": 201,
- "stubs": 631,
+ "jobs_clean": 200,
+ "stubs": 632,
  "syntax_errors": 0,
  "files": [
   {
@@ -1426,7 +1426,7 @@
   },
   {
    "job": "ohi_claim_tracker/process/ohi_claim_tracker_0.3.item",
-   "stubs": 0,
+   "stubs": 1,
    "syntax_ok": true
   },
   {

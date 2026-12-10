@@ -19,6 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -107,9 +108,10 @@ def stage_import(src: Path) -> Path:
     """Copy one exported folder into an importable layout. The import needs a talend.project at the root;
     the clean extract has none, so we use the local project's (its migrations are already done, so Studio
     does not try to migrate items that came from a newer 8.0.1 patch). Prod context files are left out."""
-    dst = WORK / "import" / src.name
+    # unique per source folder: two exported folders can share a name under different parents
+    dst = WORK / "import" / ("%s_%s" % (src.name.replace(" ", "_"), zlib.crc32(str(src).encode()) % 10 ** 6))
     shutil.rmtree(dst, ignore_errors=True)
-    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("context_*", "*_prod*"))
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("context_*", "*_prod*.csv", "*_prod*.txt"))
     shutil.copy(WORKSPACE / "LOCAL_PROJECT" / "talend.project", dst / "talend.project")
     # The clean extract replaced secrets with a bare marker, which is not valid Java in generated code.
     # Make it a Java string literal; the local runs supply their own credentials through context params.

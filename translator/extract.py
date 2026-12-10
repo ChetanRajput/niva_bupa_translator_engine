@@ -406,11 +406,11 @@ def job_model(item: Path) -> dict:
     groups = collections.defaultdict(list)
     for n in nodes:
         groups[uf.find(n)].append(n)
-    starts = set()
+    starts = {}                                     # subjob start -> position in the .item (Talend's run order)
     for sj in kids(root, "subjob"):
         for p in kids(sj, "elementParameter"):
             if p.get("name") == "UNIQUE_NAME":
-                starts.add(p.get("value"))
+                starts.setdefault(p.get("value"), len(starts))
     incoming_data = {l["to"] for l in links if l["type"] not in TRIGGERS}
     subjobs = []
     for members in groups.values():
@@ -424,12 +424,17 @@ def job_model(item: Path) -> dict:
                  **({"order": l["order"]} if "order" in l else {}),
                  **({"active": False} if l.get("active") is False else {})}
                 for l in links if l["type"] in TRIGGERS]
-    has_incoming_trigger = {t["to_subjob"] for t in triggers}
+    # Talend starts every subjob no active component triggers (a trigger from a deactivated component is
+    # dropped, so its target runs from the job's main method), in the .item's subjob order
+    has_incoming_trigger = {t["to_subjob"] for t in triggers
+                            if t.get("active") is not False and nodes[t["from"]].get("active", True)}
     special = {"tPrejob", "tPostjob", "tLogCatcher", "tStatCatcher", "tFlowMeterCatcher"}
     for sj in subjobs:
         types = {nodes[n]["type"] for n in sj["nodes"]}
-        sj["entry"] = (sj["start"] not in has_incoming_trigger) and not (types & special)
+        sj["entry"] = (sj["start"] not in has_incoming_trigger) and not (types & special) \
+            and nodes[sj["start"]].get("active", True)
         sj["kind"] = next((t for t in ("tPrejob", "tPostjob", "tLogCatcher") if t in types), "main")
+    subjobs.sort(key=lambda sj: starts.get(sj["start"], len(starts)))
     job["subjobs"] = subjobs
     job["triggers"] = triggers
 

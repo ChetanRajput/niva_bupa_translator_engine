@@ -20,6 +20,7 @@ from sqlglot.optimizer.scope import traverse_scope
 
 DATE_NAME = re.compile(r"(date|_dt$|_dtm$|datetime|timestamp|_time$|_on$)", re.I)
 TS0 = datetime.datetime(2026, 12, 1, 10, 0, 0)
+NOW = "@now"         # hint value: the column is compared with current_date / now() (dependency checks)
 NUMERIC_TALEND = {"Integer": "i32", "Long": "int", "Short": "i32", "BigDecimal": "num", "Double": "num", "Float": "num"}
 
 
@@ -30,6 +31,31 @@ class Table:
     cols: dict = field(default_factory=dict)       # column -> "text" | "int" | "num" | "ts" | "bool"
     hints: dict = field(default_factory=dict)      # column -> [literal values seen in = / IN]
     numeric_text: set = field(default_factory=set)  # text columns the SQL casts to a number
+    date_text: set = field(default_factory=set)     # text columns the SQL parses as a date
+    date_fmt: dict = field(default_factory=dict)    # date_text column -> strftime format of its TO_TIMESTAMP
+    single_match: bool = False                      # read by a LIMIT without ORDER BY: one row matches filters
+
+
+def _py_strftime(fmt):
+    """sqlglot's strftime form of a Postgres date format -> a Python strftime format. Text tokens the
+    translator registers as private-use markers (Mon, Month, AM, ...) become their strftime codes."""
+    try:
+        from translator.sql import _PG_MARKERS, _STRFTIME
+        fmt = "".join(_STRFTIME.get(_PG_MARKERS[ch][0], ch) if ch in _PG_MARKERS else ch for ch in fmt)
+    except ImportError:
+        pass
+    return fmt.replace("%f", "000000").replace("MS", "000")      # MS: Postgres milliseconds, unmapped
+
+
+def _drop_suffix(fmt, suffix):
+    """Remove from the end of a strftime format the tokens that render `suffix` (e.g. '%Y%m%d' - '01')."""
+    tokens = re.findall(r"%-?.|.", fmt, re.S)
+    width = {"%Y": 4, "%G": 4}
+    left = len(suffix)
+    while tokens and left > 0:
+        tok = tokens.pop()
+        left -= width.get(tok, 2) if tok.startswith("%") else 1
+    return "".join(tokens)
 
 
 def _ident(e):
@@ -60,6 +86,7 @@ class Schema:
     def __init__(self):
         self.tables: dict[tuple, Table] = {}
         self.join_groups: list[set] = []           # sets of (schema, table, col) compared with each other
+        self.fixed: set = set()                     # tables whose column types are known (Talend output schemas)
 
     def table(self, schema, name):
         key = (schema, name)
@@ -71,6 +98,10 @@ class Schema:
         return "ts" if DATE_NAME.search(col) else "text"
 
     def add_col(self, t: Table, col, typ=None, strong=False):
+        # one column per case-insensitive name: Spark/Delta cannot hold "ID" and "id" in the same table
+        col = next((c for c in t.cols if c.lower() == col.lower()), col)
+        if col in t.date_text or ((t.schema, t.name) in self.fixed and col in t.cols and not strong):
+            return
         cur = t.cols.get(col)
         if cur is None or strong or (cur == "text" and typ not in (None, "text")):
             t.cols[col] = typ or cur or self._col_type_guess(col)
@@ -97,6 +128,7 @@ class Schema:
         for scope in traverse_scope(tree):
             tables = {}
             selected = {a: src for a, (_, src) in scope.selected_sources.items()}   # not unreferenced CTEs
+            selected = {a.lower(): src for a, src in selected.items()}
             for alias, src in selected.items():
                 if isinstance(src, exp.Table):
                     schema = _ident(src.args.get("db")) or default_schema
@@ -105,6 +137,10 @@ class Schema:
             derived = {a: s for a, s in selected.items() if not isinstance(s, exp.Table)}
             if not tables and not derived:
                 continue
+            sel_ = scope.expression
+            if isinstance(sel_, exp.Select) and sel_.args.get("limit") and not sel_.args.get("order"):
+                for t in tables.values():           # LIMIT without ORDER BY: only one row may match the filter
+                    t.single_match = True
             first = next(iter(tables.values())) if tables else None
 
             def through(src, name, want_name=False):
@@ -119,7 +155,7 @@ class Schema:
                     sel = getattr(src, "expression", None)
                     if not isinstance(sel, exp.Select):
                         break
-                    inner = {a: s for a, (_, s) in src.selected_sources.items()}
+                    inner = {a.lower(): s for a, (_, s) in src.selected_sources.items()}
                     proj = next((p for p in sel.expressions if not isinstance(p, exp.Star)
                                  and p.alias_or_name.lower() == name.lower()), None)
                     if proj is not None:
@@ -130,26 +166,32 @@ class Schema:
                             break
                         name = _ident(e.this)
                         if e.table:
-                            src = inner.get(e.table)
+                            src = inner.get(e.table.lower())
                         elif len(inner) == 1:
                             src = next(iter(inner.values()))
                         else:
                             break
                         continue
-                    star = any(isinstance(p, exp.Star) or (isinstance(p, exp.Column) and isinstance(p.this, exp.Star))
-                               for p in sel.expressions)
-                    if not star or len(inner) != 1:
+                    star = any(isinstance(p, exp.Star) or (isinstance(p, exp.Column) and isinstance(p.this, exp.Star)
+                                                           and not p.table) for p in sel.expressions)
+                    qualified = [p.table.lower() for p in sel.expressions
+                                 if isinstance(p, exp.Column) and isinstance(p.this, exp.Star) and p.table]
+                    if star and len(inner) == 1:
+                        src = next(iter(inner.values()))
+                    elif len(qualified) == 1 and qualified[0] in inner:     # SELECT b.*, x.col ... FROM b JOIN x
+                        src = inner[qualified[0]]
+                    else:
                         break
-                    src = next(iter(inner.values()))
                 return (None, None) if want_name else None
 
             def res(c: exp.Column):
                 """(table, column name in that table) for a column of this scope, or (None, None)."""
                 name = _ident(c.this)
                 if c.table:
-                    if c.table in tables:
-                        return tables[c.table], name
-                    return through(derived[c.table], name, True) if c.table in derived else (None, None)
+                    a = c.table.lower()
+                    if a in tables:
+                        return tables[a], name
+                    return through(derived[a], name, True) if a in derived else (None, None)
                 if len(tables) == 1 and not derived:
                     return first, name
                 if not tables and len(derived) == 1:
@@ -169,6 +211,20 @@ class Schema:
                     name = _ident(c.this)
                     if not any(name in t.cols for t in tables.values()):
                         self.add_col(first, name)
+            # columns parsed with TO_TIMESTAMP / TO_DATE are text holding a date
+            for fn in scope.expression.find_all(exp.StrToTime, exp.StrToDate):
+                fmt = fn.args.get("format")
+                for c in fn.this.find_all(exp.Column):
+                    t, name = res(c)
+                    if t is not None:
+                        t.cols[name] = "text"
+                        t.date_text.add(name)
+                        if isinstance(fmt, exp.Literal) and fn.this is c:
+                            t.date_fmt[name] = _py_strftime(fmt.this)
+                        elif isinstance(fmt, exp.Literal) and isinstance(fn.this, exp.DPipe) \
+                                and fn.this.this is c and isinstance(fn.this.expression, exp.Literal):
+                            # TO_DATE(col || '01', 'YYYYMMDD'): col holds the format without the suffix's part
+                            t.date_fmt[name] = _drop_suffix(_py_strftime(fmt.this), fn.this.expression.this)
             # text columns cast to a number in the SQL need numeric-looking values ("12", not "col_12")
             for cast in scope.expression.find_all(exp.Cast):
                 if cast.to.is_type(*exp.DataType.NUMERIC_TYPES):
@@ -188,6 +244,16 @@ class Schema:
                     inner = proj.this if isinstance(proj, exp.Alias) else proj
                     while isinstance(inner, exp.Cast):
                         inner = inner.this
+                    if not isinstance(inner, exp.Column):
+                        # computed output: text columns inside must still parse as Talend's type
+                        for c in inner.find_all(exp.Column):
+                            t, name = res(c)
+                            if t is not None and t.cols.get(name, "text") == "text":
+                                if ttype in NUMERIC_TALEND:
+                                    t.numeric_text.add(name)
+                                elif ttype == "Date":
+                                    t.date_text.add(name)
+                        continue
                     if isinstance(inner, exp.Column):
                         t, name = res(inner)
                         if t is not None:
@@ -210,6 +276,8 @@ class Schema:
                 e = e.this
             if isinstance(e, exp.Literal):
                 return ("num", e.this) if not e.is_string else ("text", e.this)
+            if isinstance(e, (exp.CurrentDate, exp.CurrentTimestamp)) or                     (isinstance(e, exp.Anonymous) and e.name.lower() == "now"):
+                return ("now", NOW)
             return None
 
         if isinstance(node, exp.In):
@@ -234,7 +302,9 @@ class Schema:
             kind, val = lt
             if kind == "num":
                 self.add_col(c[0], c[1], "num" if "." in val else "int")
-            if isinstance(node, exp.EQ):
+            if kind == "now":
+                self.add_col(c[0], c[1], "ts", strong=True)
+            if isinstance(node, exp.EQ) or kind == "now":
                 c[0].hints.setdefault(c[1], []).append(val)
 
     # ---------------------------------------------------------------- types + rows
@@ -255,7 +325,8 @@ class Schema:
             order = ["ts", "num", "int", "i32", "bool"]
             typ = next((x for x in order if x in types), "text")
             for s, t, c in g:
-                self.tables[(s, t)].cols[c] = typ
+                if (s, t) not in self.fixed:
+                    self.tables[(s, t)].cols[c] = typ
         for (schema, name, col), typ in (overrides or {}).items():
             self.table(schema, name).cols[col] = typ
         for t in self.tables.values():
@@ -279,12 +350,18 @@ class Schema:
                         continue
                     hints = t.hints.get(c)
                     if hints:
-                        v = hints[(i - 1) % len(hints)] if not (n > 2 and i == n) else None
-                        r[c] = _cast(v if v is not None else _other(typ, i), typ)
+                        # the last row (or, under an unordered LIMIT, every row but the first) misses the filter:
+                        # which of several matching rows a LIMIT returns is arbitrary in Postgres and Spark alike
+                        miss = (n > 2 and i == n) or (t.single_match and i > 1)
+                        v = hints[(i - 1) % len(hints)] if not miss else None
+                        other = str(900 + i) if c in t.numeric_text else _other(typ, i)   # text holding numbers
+                        r[c] = _cast(v if v is not None else other, typ)
                     elif (t.schema, t.name, c) in key_cols:
                         r[c] = _cast(i, typ)
                     elif c in t.numeric_text and typ == "text":
                         r[c] = str(i)
+                    elif c in t.date_text and typ == "text":
+                        r[c] = (TS0 + datetime.timedelta(hours=i)).strftime(t.date_fmt.get(c, "%Y-%m-%d %H:%M:%S"))
                     else:
                         r[c] = _default(c, typ, i)
                 rows.append(r)
@@ -293,6 +370,10 @@ class Schema:
 
 
 def _other(typ, i):
+    if typ == "ts":
+        return datetime.datetime(2001, 1, 1) + datetime.timedelta(days=i)
+    if typ == "bool":
+        return False
     return 900 + i if typ in ("int", "i32", "num") else "zz_other_%d" % i
 
 
@@ -304,6 +385,8 @@ def _cast(v, typ):
     if typ == "num":
         return Decimal(str(v))
     if typ == "ts":
+        if v == NOW:
+            return datetime.datetime.now().replace(microsecond=0)
         if isinstance(v, datetime.datetime):
             return v
         if str(v).isdigit():

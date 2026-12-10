@@ -11,7 +11,7 @@ from sbs_harness import SideBySide, lt
 
 
 def built(job):
-    return pytest.mark.skipif(not list(lt.OUT.glob(job + "_*.zip")), reason="Talend build of %s missing" % job)
+    return pytest.mark.skipif(not lt.builds(job), reason="Talend build of %s missing" % job)
 
 
 def assert_same(sbs, **kw):

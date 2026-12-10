@@ -49,11 +49,20 @@ LOCAL_OK = re.compile(r"^(localhost|127\.0\.0\.1|jdbc:postgresql://localhost:\d+
 def psql(sql, db=PG_DB, csv_out=False):
     cmd = [str(PG_BIN / "psql.exe"), "-h", "127.0.0.1", "-p", str(PG_PORT), "-U", PG_USER, "-d", db,
            "-v", "ON_ERROR_STOP=1", "-q", "-X"]
-    cmd += ["--csv", "-c", sql] if csv_out else ["-c", sql]
-    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+    # SQL on stdin as UTF-8: a Windows command line reaches psql in the ANSI code page (an em dash -> 0x97)
+    cmd += ["--csv", "-f", "-"] if csv_out else ["-f", "-"]
+    r = subprocess.run(cmd, input=sql, capture_output=True, text=True, encoding="utf-8",
+                       env=dict(os.environ, PGCLIENTENCODING="UTF8"))
     if r.returncode:
         raise RuntimeError("psql failed: %s\n%s" % (r.stderr.strip(), sql[:500]))
-    return list(csv.DictReader(io.StringIO(r.stdout))) if csv_out else r.stdout
+    if not csv_out:
+        return r.stdout
+    # csv.DictReader skips blank lines, but psql writes a one-column NULL row as a blank line: keep it
+    rows = list(csv.reader(io.StringIO(r.stdout)))
+    if not rows:
+        return []
+    header = rows[0]
+    return [dict(zip(header, row if row else [None] * len(header))) for row in rows[1:]]
 
 
 def pg_running():
@@ -172,10 +181,15 @@ def extract(zip_path, job):
     return dst
 
 
+def builds(job):
+    """Build zips of exactly this job (<job>_<version>.zip; not <job>_log_1.9.zip of another job)."""
+    return [p for p in OUT.glob(job + "_*.zip") if re.fullmatch(re.escape(job) + r"_\d+(\.\d+)*\.zip", p.name)]
+
+
 def run_job(job, context_params, zip_path=None, timeout=600):
     """Run a built job under the network guard. Returns (exit_code, output, blocked_attempts)."""
     guard_selftest()
-    zip_path = zip_path or max(OUT.glob(job + "_*.zip"), key=os.path.getmtime)
+    zip_path = zip_path or max(builds(job), key=os.path.getmtime)
     root = extract(zip_path, job)
     job_dir = root / job
     bat = (job_dir / (job + "_run.bat")).read_text(encoding="utf-8", errors="replace")
